@@ -1,5 +1,6 @@
 """Canonical state-data loading, normalization, validation, and import reporting."""
 
+import html
 import json
 import re
 import unicodedata
@@ -26,6 +27,8 @@ HTML_TAG = re.compile(r'<[^>]*>')
 ORPHAN_TAG_FRAGMENT = re.compile(r'^\s*">\s*')
 UNCLOSED_HTML_TAG = re.compile(r'</?[A-Za-z][^>]*$')
 EXCESS_BLANK_LINES = re.compile(r'\n{3,}')
+HTML_ENTITY = re.compile(r'&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);')
+ODD_CHARACTERS = re.compile(r'[\ufeff\u00ad]')
 INDIA_BOUNDS = (6.0, 38.5, 68.0, 98.5)
 
 
@@ -49,6 +52,8 @@ def normalize_text(value):
     if not isinstance(value, str):
         return value
     value = unicodedata.normalize('NFC', value)
+    value = html.unescape(value).replace('\u00b4', "'")
+    value = ODD_CHARACTERS.sub('', value)
     value = sanitize_text(value)
     return DASH_CORRUPTION.sub(lambda match: match.group().replace('\u2013', ''), value).strip()
 
@@ -60,6 +65,17 @@ def asset_path(static_dir, url):
 
 def state_manifest_paths():
     return sorted(STATE_DATA_DIR.glob('*.json')) if STATE_DATA_DIR.exists() else []
+
+
+def canonical_districts_by_state():
+    """Map both state names and state slugs to the canonical district list."""
+    source = json.loads((DATA_DIR / 'india-states-districts.json').read_text(encoding='utf-8'))
+    by_state = {item['state']: {name.casefold() for name in item['districts']} for item in source}
+    for path in state_manifest_paths():
+        manifest = json.loads(path.read_text(encoding='utf-8'))
+        if manifest.get('name') in by_state:
+            by_state[path.stem] = by_state[manifest['name']]
+    return by_state
 
 
 def dataset_version_bytes():
@@ -134,6 +150,7 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
         return [f'{state}: places must be a list'], warnings
     slugs = Counter()
     coordinates = Counter()
+    canonical_districts = canonical_districts_by_state().get(state)
     image_sources_path = static_dir / 'assets' / 'places' / 'sources.json'
     image_sources = json.loads(image_sources_path.read_text(encoding='utf-8')) if image_sources_path.exists() else {}
     for index, place in enumerate(places):
@@ -144,10 +161,14 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
             continue
         slug = place['slug']
         slugs[slug] += 1
+        if canonical_districts and str(place.get('district_name', '')).casefold() not in canonical_districts:
+            errors.append(f'{label}: district_name not in canonical directory: {place.get("district_name")}')
         for field in TEXT_FIELDS:
             value = place.get(field, '')
             if not isinstance(value, str) or DASH_CORRUPTION.search(value) or MOJIBAKE.search(value):
                 errors.append(f'{label}: invalid text in {field}')
+            elif HTML_ENTITY.search(value) or ODD_CHARACTERS.search(value) or '\u00b4' in value:
+                errors.append(f'{label}: unclean text in {field}')
             elif not value:
                 warnings.append(f'{label}: missing {field}')
         parsed = urlparse(place['source_url'])
@@ -237,6 +258,8 @@ def validate_database(db, static_dir=ROOT / 'public'):
             value = place[field]
             if DASH_CORRUPTION.search(value) or MOJIBAKE.search(value):
                 errors.append(f'{label}: invalid place {field}')
+            elif HTML_ENTITY.search(value) or ODD_CHARACTERS.search(value) or '\u00b4' in value:
+                errors.append(f'{label}: unclean place {field}')
             elif not value:
                 warnings.append(f'{label}: missing place {field}')
         if not place['category']:

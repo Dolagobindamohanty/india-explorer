@@ -2,6 +2,7 @@ import io
 import json
 import sqlite3
 import re
+from datetime import date
 from collections import Counter
 from pathlib import Path
 
@@ -428,6 +429,48 @@ def test_month_calendar_does_not_invent_annual_dates(client):
     assert bali['districts'] == [{'name': 'Cuttack', 'slug': 'cuttack', 'state': 'Odisha', 'state_slug': 'odisha'}]
 
 
+def test_festival_date_status_uses_each_occurrence_independently():
+    today = date(2026, 11, 29)
+    mixed = {
+        'months': [],
+        'occurrences': [
+            {'starts_on': '2026-11-01', 'ends_on': '2026-11-10', 'source_url': 'https://example.test/past'},
+            {'starts_on': '2026-12-01', 'ends_on': '2026-12-10', 'source_url': 'https://example.test/future'},
+        ],
+    }
+    assert app_module.festival_date_status(mixed, today)['status'] == 'upcoming'
+    assert app_module.festival_date_status(
+        {**mixed, 'occurrences': mixed['occurrences'][:1]}, today
+    )['status'] == 'past'
+
+
+def test_festival_dates_are_labelled_by_status(client, monkeypatch):
+    monkeypatch.setattr(app_module, 'india_today', lambda: date(2026, 11, 29))
+    festivals = {f['name']: f for f in client.get('/api/festivals').json()}
+
+    assert festivals['Rann Utsav']['date_status'] == 'ongoing'
+    assert festivals['Rann Utsav']['date_label'].startswith('Ongoing:')
+    assert festivals['Hornbill Festival']['date_status'] == 'upcoming'
+    assert festivals['Hornbill Festival']['date_label'].startswith('Upcoming:')
+    assert festivals['Pongal']['date_status'] == 'past'
+    assert festivals['Pongal']['date_label'].startswith('Past confirmed date:')
+    assert all(len(f['occurrences']) <= 1 for f in festivals.values())
+
+    undated = next(f for f in festivals.values() if not f['months'] and not f['occurrences'])
+    assert undated['date_status'] == 'undated'
+    assert 'exact dates not announced' in undated['date_label']
+
+    december = client.get('/festivals?month=12').text
+    assert 'Upcoming:' in december
+    assert 'Official tourism schedule' not in december
+    assert 'Source ↗' in december
+    assert 'Date not yet recorded' in client.get('/festivals').text
+
+    november = client.get('/festivals?month=11').text
+    assert '"startDate": "2026-11-08"' not in november
+    assert '"startDate": "2026-11-01"' in november
+
+
 @pytest.mark.parametrize('url', ['/api/places?month=13', '/api/festivals?month=0'])
 def test_invalid_month(client, url):
     assert client.get(url).status_code == 422
@@ -603,6 +646,18 @@ def test_startup_repairs_all_legacy_odisha_text_fields(tmp_path):
     assert re.search(r'(?:\u2013.){3,}', client.get('/state/odisha').text) is None
 
 
+def test_gujarat_import_truncations_are_trimmed():
+    places = json.loads((Path(__file__).resolve().parents[1] / 'data' / 'gujarat-places.json').read_text(encoding='utf-8'))
+    by_slug = {place['slug']: place for place in places}
+    for slug in ('aalloa-hills-resort', 'champaner-pavagadh', 'lothal',
+                 'palitana-shatrunjaya-hill', 'swaminarayan-temple'):
+        assert by_slug[slug]['description'].endswith('.')
+    for slug in ('dholavira', 'lothal', 'statue-of-unity'):
+        assert by_slug[slug]['entry_fee'] == 'Check locally'
+        assert 'ticket using' not in by_slug[slug]['practical_notes']
+    assert by_slug['champaner-pavagadh']['entry_fee'] == 'Check locally'
+
+
 def test_canonical_data_and_seeded_catalogue_validate(tmp_path):
     errors, warnings = validate_all_state_data()
     assert errors == []
@@ -746,6 +801,12 @@ def test_trail_slideshows_are_wired_for_client_routes():
     assert 'stopPictureSlideshows(root)' in app_js
     assert 'initPictureSlideshows(root)' in app_js
     assert 'function charDhamShrinesHtml(c)' in app_js
+    assert 'f.date_label' in app_js
+    assert 'Official tourism reference' not in app_js
+    assert 'Getting there:' in app_js
+    assert 'Different region — verify this leg' in app_js
+    assert 'Times exclude travel; distances are straight-line estimates' in app_js
+    assert "(ordered[i].state || '') === state" in app_js
     css = (ASSETS / 'style.css').read_text(encoding='utf-8')
     assert '.circuit-art .hero-art-place-link' in css
     assert '.circuit-visual .hero-art-place-link' in css
@@ -783,6 +844,24 @@ def test_profile_upgrades_have_shells_and_accessible_drawer(client):
     # Drawer behaves like a modal dialog and can receive focus itself.
     assert 'role="dialog" aria-modal="true"' in home
     assert 'id="profile-drawer"' in home and 'tabindex="-1"' in home
+
+
+def test_hidden_interactive_containers_are_inert(client):
+    home = client.get('/').text
+    assert re.search(r'<div class="hero-slide[^"]*"[^>]*aria-hidden="true"[^>]*\binert\b', home)
+    assert re.search(r'id="profile-drawer"[^>]*aria-hidden="true"[^>]*\binert\b', home)
+    assert re.search(r'id="spotlight-overlay"[^>]*aria-hidden="true"[^>]*\binert\b', home)
+    assert re.search(r'id="theme-toggle"[^>]*aria-label="Light theme"', home)
+
+    kerala_page = client.get('/state/kerala').text
+    assert re.search(r'class="state-marquee-item"[^>]*aria-hidden="true"[^>]*\binert\b', kerala_page)
+
+    app_js = (ASSETS / 'app.js').read_text(encoding='utf-8')
+    assert 's.inert = i !== current' in app_js
+    assert 'drawer.inert = !open' in app_js
+    assert 'overlay.inert = false' in app_js
+    assert 'overlay.inert = true' in app_js
+    assert "navTheme.setAttribute('aria-label', dark ? 'Light theme' : 'Dark theme')" in app_js
 
 
 def test_saved_page_accepts_shared_collection_query(client):
@@ -968,6 +1047,7 @@ def test_legacy_html_is_stripped_from_imported_place_text(client):
     assert '<!--' not in normalize_text('By Road\nAhmedabad is 45 km away.\n\n<!-- Start')
     assert normalize_text('">\n\n<a class="scrollLink" href="#whereToStay" title="') == ''
     assert normalize_text('imated fadeInUpShort" data-id="1">\n\nAbout Place: Somnath Temple.').startswith('About Place:')
+    assert normalize_text('India´s &#215; &#8230;\ufeff\u00ad') == "India's × …"
 
     for slug in ('aalloa-hills-resort', 'champaner-pavagadh', 'dwarkadhish-temple',
                  'rukmini-temple', 'meenakshi-temple', 'somnath-temple'):
@@ -1214,7 +1294,9 @@ def test_audit_fixes_and_structured_data(client):
     assert 'og:image' in trails
 
     char_dham = client.get('/circuit/char-dham').text
-    assert '10–12 Days · Allow a flight and recovery day between regions' in char_dham
+    assert 'Thematic collection — plan each shrine separately' in char_dham
+    assert 'No shrine-to-shrine through route is asserted.' in char_dham
+    assert 'multi-region — plan separate legs' in client.get('/circuits').text
     assert '<h1 class="region-title">Char Dham</h1>' in char_dham
     assert 'Four cardinal-direction shrines' in char_dham
     assert 'Adi Shankaracharya' in char_dham
@@ -1240,6 +1322,23 @@ def test_audit_fixes_and_structured_data(client):
         'Shree Jagannath Temple, Puri', 'Rameswaram',
     ]
     assert all('Dedicated to' in s['notes'] for s in char_api['stops'])
+    assert 'Getting there:' in char_dham
+    assert 'Dashed lines connect stop coordinates in straight lines' in char_dham
+    assert 'Nearby places are sorted by straight-line distance' in client.get('/place/amber-fort').text
+
+    chota = client.get('/api/circuits/chota-char-dham-uttarakhand').json()
+    assert [s['slug'] for s in chota['stops']] == [
+        'yamunotri-temple', 'gangotri-temple', 'kedarnath-temple', 'badrinath-temple'
+    ]
+    assert 'Chota Char Dham, Uttarakhand' in client.get('/circuit/chota-char-dham-uttarakhand').text
+
+    island = client.get('/api/circuits/tropical-island-corals').json()
+    assert all(s['state'] == 'Andaman and Nicobar Islands' for s in island['stops'])
+    lacc = client.get('/api/circuits/lakshadweep-atolls').json()
+    assert [s['slug'] for s in lacc['stops']] == [
+        'agatti-island-lagoon', 'bangaram-atoll', 'kadmat-island-diving'
+    ]
+    assert 'no rail or road link' in client.get('/circuit/lakshadweep-atolls').text
 
     circuit = client.get('/circuit/golden-triangle').text
     assert 'Suggested Transport' in circuit

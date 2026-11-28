@@ -6,9 +6,9 @@
   --surface-2: #c5e0cf;
   --ink: #173d3d;
   --heading: #0b4144;
-  --muted: #416766;
+  --muted: #3d6160;
   --line: #7baea5;
-  --orange: #bc472d;
+  --orange: #a53a22;
   --green: #146a68;
   --radius: 10px;
   --shadow: 0 18px 38px -22px rgba(11, 65, 68, 0.42);
@@ -127,9 +127,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute;
   top: 0;
   bottom: -1px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
+  left: 0;
+  width: 100%;
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -472,8 +471,10 @@ body[data-theme="dark"] .hero-art {
 .hero-art-state-link,
 .hero-art-place-link {
   text-decoration: none;
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
+  min-height: 24px;
 }
 
 .hero-art-state-link {
@@ -516,15 +517,15 @@ body[data-theme="dark"] .hero-art {
 
 .hero-dots {
   display: flex;
-  gap: 0;
+  gap: 2px;
   margin-top: 12px;
   flex-wrap: wrap;
 }
 
 .hero-dot {
   position: relative;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border: 0;
   padding: 0;
   background: transparent;
@@ -771,6 +772,7 @@ body[data-theme="dark"] .card:hover {
   margin-bottom: 12px;
 }
 
+.card h2,
 .card h3 {
   font-size: 17px;
   font-weight: 600;
@@ -2014,6 +2016,21 @@ body[data-theme="dark"] .prerender-links a {
   color: var(--orange);
 }
 
+@media(min-width: 761px) and (max-width: 1100px) {
+  .nav {
+    padding-inline: 3%;
+    gap: 12px;
+  }
+
+  .nav-left {
+    flex: 0 0 auto;
+  }
+
+  .kbd-hint {
+    display: none;
+  }
+}
+
 @media(max-width: 760px) {
   .nav {
     flex-direction: row;
@@ -2154,12 +2171,12 @@ body[data-theme="dark"] .prerender-links a {
 
 .circuit-art .hero-dots {
   margin-top: 6px;
-  gap: 0;
+  gap: 2px;
 }
 
 .circuit-art .hero-dot {
-  width: 16px;
-  height: 16px;
+  width: 26px;
+  height: 26px;
 }
 
 .circuit-art .hero-dot::after {
@@ -3266,6 +3283,18 @@ body[data-theme="dark"] .profile-list li a {
   .profile-toggle-bars span {
     transition: none;
   }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Personalised home row */

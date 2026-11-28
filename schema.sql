@@ -104,6 +104,8 @@ CREATE TABLE IF NOT EXISTS festival_occurrences (
     verified_at TEXT NOT NULL,
     CHECK(starts_on <= ends_on)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS festival_occurrences_identity
+    ON festival_occurrences(festival_id, starts_on, ends_on, source_url);
 
 CREATE TABLE IF NOT EXISTS circuits (
     id INTEGER PRIMARY KEY,

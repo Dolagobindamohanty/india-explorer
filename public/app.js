@@ -227,6 +227,7 @@ function setProfileOpen(open) {
   if (open === drawer.classList.contains('open')) return;
   drawer.classList.toggle('open', open);
   drawer.setAttribute('aria-hidden', String(!open));
+  drawer.inert = !open;
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close traveler profile' : 'Open traveler profile');
   document.body.classList.toggle('profile-open', open);
@@ -251,7 +252,10 @@ function updateProfileThemeLabel() {
 function updateThemeButtons() {
   const dark = document.body.dataset.theme === 'dark';
   const navTheme = document.querySelector('#theme-toggle');
-  if (navTheme) navTheme.innerHTML = dark ? '☀ <span>Light</span>' : '☾ <span>Dark</span>';
+  if (navTheme) {
+    navTheme.innerHTML = dark ? '☀ <span>Light</span>' : '☾ <span>Dark</span>';
+    navTheme.setAttribute('aria-label', dark ? 'Light theme' : 'Dark theme');
+  }
   updateProfileThemeLabel();
 }
 function categoryLabel(value) { return categories.find(item => item[0] === value)?.[2] || value || 'Destination'; }
@@ -296,9 +300,9 @@ function categoryChips() { return categories.map(([value, icon, label]) => `<a c
 function festivalCards(items) {
   return items.length ? `<div class="cards two">${items.map(f => {
     const locations = (f.districts || []).map(d => `<span class="festival-location">📍 <strong>${esc(d.state || '')}</strong>: <a href="/district/${esc(d.slug)}">${esc(d.name)}</a></span>`).join(' ');
-    const sourceLink = f.source_url ? `<a class="source" href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">Official tourism reference ↗</a>` : '';
-    const monthsStr = (f.months || []).map(shortMonth).join(' / ');
-    return `<article class="card festival-card"><div class="card-body"><div class="meta">${locations || '<span class="festival-location">📍 Pan-India</span>'}</div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="card-bottom"><span>🗓 Typically in ${esc(monthsStr)}</span>${sourceLink}</div></div></article>`;
+    const sourceLink = f.source_url ? `<a class="source" href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : '';
+    const dateLabel = f.date_label || 'Recurring seasonal window; exact dates not announced';
+    return `<article class="card festival-card"><div class="card-body"><div class="meta">${locations || '<span class="festival-location">📍 Pan-India</span>'}</div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="card-bottom"><span>🗓 ${esc(dateLabel)}</span>${sourceLink}</div></div></article>`;
   }).join('')}</div>` : '<p class="empty">No festivals recorded for this selection yet.</p>';
 }
 function breadcrumb(items) { return `<div class="breadcrumb"><a href="/">Home</a>${items.map(([label, link]) => ` / ${link ? `<a href="${link}">${esc(label)}</a>` : esc(label)}`).join('')}</div>`; }
@@ -321,7 +325,7 @@ function correctionFormHtml(slug) {
     ['accommodation_notes', 'Accommodation notes'],
   ];
   const options = fields.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join('');
-  return `<details class="correction-panel"><summary>Suggest a correction</summary><form id="correction-form" data-slug="${esc(slug)}"><p class="notice">Submit a specific change with a source link. Edits are reviewed before publication; nothing here changes the page instantly.</p><label>Field<select name="field" required>${options}</select></label><label>Suggested text<textarea name="value" rows="3" maxlength="2000" required></textarea></label><label>Why this is wrong (optional)<textarea name="reason" rows="2" maxlength="500"></textarea></label><label>Source URL (optional)<input type="url" name="source_url" maxlength="500" placeholder="https://..."></label><div class="correction-honeypot" aria-hidden="true"><label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><button class="button" type="submit">Submit correction</button><p class="correction-status" role="status" aria-live="polite"></p></form></details>`;
+  return `<details class="correction-panel"><summary>Suggest a correction</summary><form id="correction-form" data-slug="${esc(slug)}"><p class="notice">Submit a specific change with a source link. Edits are reviewed before publication; nothing here changes the page instantly.</p><label>Field<select name="field" required>${options}</select></label><label>Suggested text<textarea name="value" rows="3" maxlength="2000" required></textarea></label><label>Why this is wrong (optional)<textarea name="reason" rows="2" maxlength="500"></textarea></label><label>Source URL (optional)<input type="url" name="source_url" maxlength="500" placeholder="https://..."></label><div class="correction-honeypot" aria-hidden="true" inert><label>Leave this blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div><button class="button" type="submit">Submit correction</button><p class="correction-status" role="status" aria-live="polite"></p></form></details>`;
 }
 
 async function loadPlaceWeather(box) {
@@ -394,7 +398,7 @@ function pictureSlideshowHtml(slides, options = {}) {
   const { id = '', className = 'hero-art', label = 'Picture slideshow', badge = '' } = options;
   const safeSlides = slides.length ? slides : [{ img: '/assets/state-cover.svg', sub: 'India', title: 'India', href: '/explore', stateHref: '/area' }];
   const idAttr = id ? ` id="${esc(id)}"` : '';
-  const slidesHtml = safeSlides.map((s, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image:linear-gradient(180deg,rgba(20,38,32,0.15) 0%,rgba(20,38,32,0.85) 100%),url('${esc(s.img)}')" data-href="${esc(s.href)}" data-picture-slide="true" aria-hidden="${i === 0 ? 'false' : 'true'}"><div class="hero-art-caption"><a class="hero-art-state-link" href="${esc(s.stateHref)}">${esc(s.sub)}</a><a class="hero-art-place-link" href="${esc(s.href)}">${esc(s.title)}</a><div class="hero-dots" aria-label="Slideshow navigation">${safeSlides.map((slide, index) => `<button type="button" class="hero-dot ${i === index ? 'active' : ''}" data-slide-index="${index}" data-picture-slide-dot="true" aria-label="Show slide ${index + 1}: ${esc(slide.title)}"></button>`).join('')}</div></div></div>`).join('');
+  const slidesHtml = safeSlides.map((s, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image:linear-gradient(180deg,rgba(20,38,32,0.15) 0%,rgba(20,38,32,0.85) 100%),url('${esc(s.img)}')" data-href="${esc(s.href)}" data-picture-slide="true" aria-hidden="${i === 0 ? 'false' : 'true'}"${i === 0 ? '' : ' inert'}><div class="hero-art-caption"><a class="hero-art-state-link" href="${esc(s.stateHref)}">${esc(s.sub)}</a><a class="hero-art-place-link" href="${esc(s.href)}">${esc(s.title)}</a><div class="hero-dots" aria-label="Slideshow navigation">${safeSlides.map((slide, index) => `<button type="button" class="hero-dot ${i === index ? 'active' : ''}" data-slide-index="${index}" data-picture-slide-dot="true" aria-label="Show slide ${index + 1}: ${esc(slide.title)}"></button>`).join('')}</div></div></div>`).join('');
   return `<div${idAttr} class="${esc(className)}" data-picture-slideshow="true" role="region" aria-label="${esc(label)}"><div class="hero-slides">${slidesHtml}</div>${badge}</div>`;
 }
 
@@ -427,6 +431,7 @@ function initPictureSlideshows(scope = document) {
       slides.forEach((s, i) => {
         s.classList.toggle('active', i === current);
         s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        s.inert = i !== current;
       });
       dots.forEach(dot => {
         const isActive = Number(dot.dataset.slideIndex) === current;
@@ -524,7 +529,7 @@ async function statePage(slug) {
       items = items.concat(placesWithImages.slice(0, 24));
     }
     const marqueeCard = (p, hidden) => `
-      <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1"' : ''} title="${esc(p.name)}">
+      <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1" inert' : ''} title="${esc(p.name)}">
         <img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">
         <div class="state-marquee-meta">
           <span class="state-marquee-title">${esc(p.name)}</span>
@@ -556,7 +561,7 @@ async function districtPage(slug) {
       items = items.concat(placesWithImages.slice(0, 24));
     }
     const districtCard = (p, hidden) => `
-      <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1"' : ''} title="${esc(p.name)}">
+      <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1" inert' : ''} title="${esc(p.name)}">
         <img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">
         <div class="state-marquee-meta">
           <span class="state-marquee-title">${esc(p.name)}</span>
@@ -643,7 +648,7 @@ async function explorePage(query) {
     district: p.district,
     state: p.state
   })));
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><div id="explore-grid-container">${cards(places)}</div>`;
+  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(places)}</div>`;
 }
 
 function circuitSlides(c) {
@@ -677,7 +682,7 @@ async function circuitsPage() {
         <div class="meta">Trail · ${c.stops.length} curated stops · ${esc(c.best_season)}</div>
         <h3><a href="/circuit/${esc(c.slug)}">${esc(c.name)} <span class="arrow">↗</span></a></h3>
         <p>${esc(c.description)}</p>
-        <div class="circuit-route-preview"><strong>Stops:</strong> ${c.stops.slice(0, 3).map(s => esc(s.name)).join(' → ')}${c.stops.length > 3 ? ` and ${c.stops.length - 3} more` : ''}</div>
+        <div class="circuit-route-preview"><strong>Stops:</strong> ${c.stops.slice(0, 3).map(s => esc(s.name)).join(' → ')}${c.stops.length > 3 ? ` and ${c.stops.length - 3} more` : ''}${c.slug === 'char-dham' ? ' · multi-region — plan separate legs' : ''}</div>
         <div class="card-bottom">
           <span>🗓 Best: ${esc(c.best_season)}</span>
           <a class="button secondary compact" href="/circuit/${esc(c.slug)}">Explore trail ↗</a>
@@ -699,7 +704,7 @@ function charDhamShrinesHtml(c) {
     const [label, direction, state, deity] = details[s.slug];
     return `<li><strong>${esc(label)}</strong> (${esc(direction)}, ${esc(state)}) – Dedicated to ${esc(deity)}.</li>`;
   }).join('');
-  return `<section class="section char-dham-shrines"><h2>Four cardinal-direction shrines</h2><p class="lead">Established across India’s four cardinal directions and associated with Adi Shankaracharya, these four shrines are:</p><ul class="char-dham-list">${items}</ul><p class="muted">This is not the Chota Char Dham yatra in Uttarakhand (Yamunotri → Gangotri → Kedarnath → Badrinath).</p></section>`;
+  return `<section class="section char-dham-shrines"><h2>Four cardinal-direction shrines</h2><p class="lead">Established across India’s four cardinal directions and associated with Adi Shankaracharya, these four shrines are:</p><ul class="char-dham-list">${items}</ul><p class="muted">This is not the Chota Char Dham yatra in Uttarakhand (Yamunotri → Gangotri → Kedarnath → Badrinath). For the compact Himalayan route, see <a href="/circuit/chota-char-dham-uttarakhand">Chota Char Dham, Uttarakhand</a>.</p></section>`;
 }
 
 async function circuitPage(slug) {
@@ -713,6 +718,7 @@ async function circuitPage(slug) {
       <div class="circuit-meta-pill"><strong>Stops:</strong> ${c.stops.length} destinations</div>
     </div>
     <p class="lead">${esc(c.description)}</p>
+    <p class="notice">Trail notes and “Getting there” lines are editorial guidance; confirm current routes with the linked sources.</p>
     ${charDhamShrinesHtml(c)}
     <section class="section">
       <h2>Itinerary & stops</h2>
@@ -725,6 +731,7 @@ async function circuitPage(slug) {
               <div class="meta">${esc(s.district)} · ${esc(s.state)} · ${esc(s.category.toUpperCase())}</div>
               <p>${esc(s.description)}</p>
               <div class="stop-note">💡 <strong>Trail note:</strong> ${esc(s.notes)}</div>
+              <div class="stop-note">🚆 <strong>Getting there:</strong> ${esc(s.how_to_reach || 'Check locally for current transport guidance.')}</div>
             </div>
           </div>
         `).join('')}
@@ -823,7 +830,14 @@ function planDays(places, plan) {
     ordered.push(remaining.splice(nearestIdx, 1)[0]);
   }
   const autoDays = [];
-  for (let i = 0; i < ordered.length; i += 2) autoDays.push(ordered.slice(i, i + 2));
+  for (let i = 0; i < ordered.length;) {
+    const day = [];
+    const state = ordered[i].state || '';
+    while (day.length < 2 && i < ordered.length && (ordered[i].state || '') === state) {
+      day.push(ordered[i++]);
+    }
+    autoDays.push(day);
+  }
   return autoDays;
 }
 
@@ -843,7 +857,7 @@ function stopTime(meta, dayIndex, stopIndex) {
 }
 
 function itineraryShareText(days, meta, shareUrl) {
-  let text = `*My India Travel Itinerary*\nGenerated with India Explorer (${shareUrl})\n\n`;
+  let text = `*My India Travel Itinerary*\nGenerated with India Explorer (${shareUrl})\nTimes exclude travel; distances are straight-line estimates. Confirm transport between stops.\n\n`;
   days.forEach((dayPlaces, dayIdx) => {
     text += `*Day ${dayIdx + 1} · from ${dayStartValue(meta, dayIdx)}*\n`;
     dayPlaces.forEach((p, idx) => {
@@ -872,7 +886,7 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
         <div>
           <span class="eyebrow">Route planner</span>
           <h2>Your Custom ${days.length}-Day Route</h2>
-          <p>${totalStops} destinations · estimated times assume 90 minutes per stop and straight-line distances only.</p>
+          <p>${totalStops} destinations · estimated times assume 90 minutes per stop and straight-line distances only; travel time between stops is not included.</p>
         </div>
         <div class="itinerary-actions">
           <a class="button" id="itinerary-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 Share to WhatsApp</a>
@@ -883,6 +897,7 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
         ${days.map((dayPlaces, dIdx) => `
           <div class="itinerary-day-block">
             <div class="day-badge">Day ${dIdx + 1} · from ${esc(dayStartValue(plan.meta, dIdx))}</div>
+            ${dayPlaces.some(p => (p.state || '') !== (dayPlaces[0].state || '')) ? '<p class="day-note">Different region — verify this leg before relying on the day plan.</p>' : ''}
             ${(plan.meta && plan.meta[dIdx] && plan.meta[dIdx].note) ? `<p class="day-note">${esc(plan.meta[dIdx].note)}</p>` : ''}
             <div class="day-places">
               ${dayPlaces.map((p, pIdx) => {
@@ -1576,6 +1591,7 @@ function openSpotlight(initialQuery = '') {
   if (!overlay || !input) return;
   overlay.style.display = 'flex';
   overlay.setAttribute('aria-hidden', 'false');
+  overlay.inert = false;
   document.body.style.overflow = 'hidden';
   loadSpotlightData();
   if (initialQuery) {
@@ -1593,6 +1609,7 @@ function closeSpotlight() {
   if (!overlay) return;
   overlay.style.display = 'none';
   overlay.setAttribute('aria-hidden', 'true');
+  overlay.inert = true;
   document.body.style.overflow = '';
 }
 
