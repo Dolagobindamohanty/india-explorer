@@ -947,6 +947,22 @@ def test_odisha_uses_only_verified_official_destination_records(client):
     assert_asset_exists('/assets/states/odisha.jpg')
 
 
+def test_dwarka_and_jagannath_descriptions_are_clean_and_detailed(client):
+    dwarka = client.get('/api/places/dwarkadhish-temple').json()
+    assert 'class=' not in dwarka['description']
+    assert '<!--' not in dwarka['description']
+    assert '2,500 years' in dwarka['description']
+    assert 'Vajranabh' in dwarka['description']
+    assert '43 m' in dwarka['description']
+    assert 'Char Dham' in dwarka['description']
+    assert '<!--' not in dwarka['how_to_reach']
+
+    jagannath = client.get('/api/places/puri-jagannath-temple').json()
+    for phrase in ('12th century', 'Balabhadra', 'Subhadra', 'Rath Yatra',
+                   'Gundicha Temple', 'Char Dham', 'Vishnu'):
+        assert phrase in jagannath['description']
+
+
 def test_lakshadweep_uses_only_verified_official_destination_records(client):
     places = client.get('/api/states/lakshadweep').json()['places']
     assert len(places) == 10
