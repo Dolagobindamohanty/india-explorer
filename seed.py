@@ -1393,13 +1393,13 @@ def seed(db):
           ('chandratal-lake', 4, 'Spiti: High-altitude crescent glacial lake at 4,250 m; strictly summer 4x4 access only'),
           ('rohtang-pass', 5, 'Pir Panjal: Cross the 3,978 m pass into Solang Valley (NGT vehicle permit required)'),
           ('hidimba-devi-temple', 6, 'Manali: 1553 AD pagoda-style wooden temple inside deodar cedar forests')]),
-        (9, 'char-dham', 'Char Dham', 'Puri, Matabari, Namchi & Madurai: A Curated Comparison',
-         'This curated route compares one of the four pan-Indian Char Dham shrines — Lord Jagannath at Puri — with major Shakti temples at Matabari and Madurai and the modern Char Dham replica complex at Solophok. It is not the Chota Char Dham yatra in Uttarakhand; that separate Himalayan circuit follows Yamunotri → Gangotri → Kedarnath → Badrinath and is not included here.',
-         '10–12 Days', 'October to March', '/assets/places/puri-jagannath-temple.jpg',
-         [('puri-jagannath-temple', 1, 'Pan-Indian Char Dham shrine of Lord Jagannath on the Bay of Bengal in Odisha'),
-          ('tripura-sundari-temple', 2, 'Shakti Peetha tradition at Matabari beside sacred Kalyan Sagar lake in Tripura'),
-          ('solophok-char-dham', 3, 'Modern replica complex with a 108-foot Shiva statue and four Char Dham replicas in Namchi, Sikkim'),
-          ('meenakshi-temple', 4, 'Major Shakti temple with Dravidian gopurams and a thousand-pillar hall in Madurai, Tamil Nadu')]),
+        (9, 'char-dham', 'Char Dham', 'Four Cardinal-Direction Shrines Across India',
+         'Established across India’s four cardinal directions and associated with Adi Shankaracharya, the Char Dham comprises Badrinath in the north (Lord Vishnu), Dwarka in the west (Lord Krishna), Puri in the east (Lord Jagannath, a form of Krishna) and Rameswaram in the south (Lord Shiva). This is distinct from the Chota Char Dham yatra in Uttarakhand, which follows Yamunotri → Gangotri → Kedarnath → Badrinath.',
+         '10–12 Days', 'May to October for Badrinath; the other three shrines are generally open year-round', '/assets/places/badrinath-temple.jpg',
+         [('badrinath-temple', 1, 'North, Uttarakhand · Dedicated to Lord Vishnu; one of the four pan-Indian Char Dham shrines'),
+          ('dwarkadhish-temple', 2, 'West, Gujarat · Dedicated to Lord Krishna'),
+          ('puri-jagannath-temple', 3, 'East, Odisha · Dedicated to Lord Jagannath, a form of Krishna'),
+          ('rameswaram', 4, 'South, Tamil Nadu · Dedicated to Lord Shiva; home to the Ramanathaswamy Temple')]),
         (10, 'paradise-kashmir-trail', 'Paradise Valley & Mountain Peaks of Kashmir', 'Srinagar to Gulmarg, Pahalgam & Katra',
          'Experience the eternal beauty of Jammu and Kashmir: houseboats and Mughal gardens on Dal Lake, alpine meadows and gondola ascents at Gulmarg, ancient Sun Temple ruins at Martand, and the sacred mountain shrine of Mata Vaishno Devi.',
          '6–7 Days', 'April to October & December to February for skiing', '/assets/places/dal-lake.jpg',
@@ -1513,6 +1513,8 @@ def seed(db):
                    [(c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[0]) for c in circuits_data])
 
     place_ids = {row[0]: row[1] for row in db.execute('SELECT slug, id FROM places')}
+    # Rebuild stop links so corrected trail definitions replace older seed data.
+    db.execute('DELETE FROM circuit_places')
     circuit_place_rows = []
     for c in circuits_data:
         cid = c[0]

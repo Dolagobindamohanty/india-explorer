@@ -2200,6 +2200,23 @@ body[data-theme="dark"] .prerender-links a {
   overflow: visible;
 }
 
+.char-dham-list {
+  margin: 12px 0 0;
+  padding-left: 24px;
+  line-height: 1.8;
+}
+
+.char-dham-list li {
+  margin-bottom: 6px;
+}
+
+.char-dham-shrines .muted {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
 .circuit-route-preview {
   font-size: 12px;
   color: var(--muted);

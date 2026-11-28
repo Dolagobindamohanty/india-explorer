@@ -681,6 +681,21 @@ async function circuitsPage() {
   `).join('')}</div>`;
 }
 
+function charDhamShrinesHtml(c) {
+  if (c.slug !== 'char-dham') return '';
+  const details = {
+    'badrinath-temple': ['Badrinath', 'North', 'Uttarakhand', 'Lord Vishnu'],
+    'dwarkadhish-temple': ['Dwarka', 'West', 'Gujarat', 'Lord Krishna'],
+    'puri-jagannath-temple': ['Puri', 'East', 'Odisha', 'Lord Jagannath (Krishna)'],
+    'rameswaram': ['Rameswaram', 'South', 'Tamil Nadu', 'Lord Shiva'],
+  };
+  const items = c.stops.filter(s => details[s.slug]).map(s => {
+    const [label, direction, state, deity] = details[s.slug];
+    return `<li><strong>${esc(label)}</strong> (${esc(direction)}, ${esc(state)}) – Dedicated to ${esc(deity)}.</li>`;
+  }).join('');
+  return `<section class="section char-dham-shrines"><h2>Four cardinal-direction shrines</h2><p class="lead">Established across India’s four cardinal directions and associated with Adi Shankaracharya, these four shrines are:</p><ul class="char-dham-list">${items}</ul><p class="muted">This is not the Chota Char Dham yatra in Uttarakhand (Yamunotri → Gangotri → Kedarnath → Badrinath).</p></section>`;
+}
+
 async function circuitPage(slug) {
   const c = await api('circuits/' + encodeURIComponent(slug));
   const headerHtml = `<header class="region-header"><div class="region-header-top"><span class="region-badge-pill">Curated Trail · ${esc(c.duration)}</span></div><h1 class="region-title">${esc(c.name)}</h1><p class="region-lead">${esc(c.tagline)}</p><div class="region-meta-bar"><span class="region-meta-item">🗓 Best season: <strong>${esc(c.best_season)}</strong></span><span class="region-meta-item">🧭 <strong>${c.stops.length}</strong> curated stops</span><span class="region-meta-item">⏱ <strong>${esc(c.duration)}</strong></span></div></header>`;
@@ -692,6 +707,7 @@ async function circuitPage(slug) {
       <div class="circuit-meta-pill"><strong>Stops:</strong> ${c.stops.length} destinations</div>
     </div>
     <p class="lead">${esc(c.description)}</p>
+    ${charDhamShrinesHtml(c)}
     <section class="section">
       <h2>Itinerary & stops</h2>
       <div class="circuit-timeline">

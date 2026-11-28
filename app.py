@@ -1208,6 +1208,21 @@ def create_app(database_path=None):
         })
         logistics_html = f'''<div class="trail-logistics-bar"><div class="trail-logistics-card"><span class="logistics-icon">🚆</span><div><strong>Suggested Transport</strong><p>{escape(logistics['transport'])}</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">💳</span><div><strong>Estimated Trip Budget</strong><p>{escape(logistics['budget'])}</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">⏱</span><div><strong>Suggested Pace</strong><p>{escape(logistics['pace'])}</p></div></div></div>'''
 
+        char_dham_html = ''
+        if slug == 'char-dham':
+            shrine_details = {
+                'badrinath-temple': ('Badrinath', 'North', 'Uttarakhand', 'Lord Vishnu'),
+                'dwarkadhish-temple': ('Dwarka', 'West', 'Gujarat', 'Lord Krishna'),
+                'puri-jagannath-temple': ('Puri', 'East', 'Odisha', 'Lord Jagannath (Krishna)'),
+                'rameswaram': ('Rameswaram', 'South', 'Tamil Nadu', 'Lord Shiva'),
+            }
+            shrine_items = ''.join(
+                f'<li><strong>{escape(label)}</strong> ({escape(direction)}, {escape(state)}) – Dedicated to {escape(deity)}.</li>'
+                for s in c['stops'] if s['slug'] in shrine_details
+                for label, direction, state, deity in [shrine_details[s['slug']]]
+            )
+            char_dham_html = f'''<section class="section char-dham-shrines"><h2>Four cardinal-direction shrines</h2><p class="lead">Established across India’s four cardinal directions and associated with Adi Shankaracharya, these four shrines are:</p><ul class="char-dham-list">{shrine_items}</ul><p class="muted">This is not the Chota Char Dham yatra in Uttarakhand (Yamunotri → Gangotri → Kedarnath → Badrinath).</p></section>'''
+
         stops_json = json.dumps([
             {
                 'order': s['stop_order'],
@@ -1224,7 +1239,7 @@ def create_app(database_path=None):
         ])
         map_html = f'''<section class="section"><h2>Route trail map</h2><div class="circuit-map-wrap"><div id="circuit-leaflet-map" class="circuit-leaflet-map" data-stops="{escape(stops_json, quote=True)}" style="height:380px;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,0.06);"></div></div></section>'''
 
-        content = f'''{breadcrumb_html(c['name'], 'Travel trails', '/circuits')}{header_html}{visual_html}{logistics_html}<p class="lead">{escape(c['description'])}</p>{map_html}<section class="section"><h2>Itinerary & stops</h2><div class="circuit-timeline">{''.join(stops_html)}</div></section><section class="section"><h2>Destinations on this trail</h2>{server_cards([dict(s, district_slug='', state_slug=s.get('state_slug','')) for s in c['stops']])}</section>'''
+        content = f'''{breadcrumb_html(c['name'], 'Travel trails', '/circuits')}{header_html}{visual_html}{logistics_html}<p class="lead">{escape(c['description'])}</p>{char_dham_html}{map_html}<section class="section"><h2>Itinerary & stops</h2><div class="circuit-timeline">{''.join(stops_html)}</div></section><section class="section"><h2>Destinations on this trail</h2>{server_cards([dict(s, district_slug='', state_slug=s.get('state_slug','')) for s in c['stops']])}</section>'''
         trip_schema = {
             "@context": "https://schema.org",
             "@type": "TouristTrip",

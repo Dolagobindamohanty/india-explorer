@@ -745,10 +745,12 @@ def test_trail_slideshows_are_wired_for_client_routes():
     assert 'function initPictureSlideshows' in app_js
     assert 'stopPictureSlideshows(root)' in app_js
     assert 'initPictureSlideshows(root)' in app_js
+    assert 'function charDhamShrinesHtml(c)' in app_js
     css = (ASSETS / 'style.css').read_text(encoding='utf-8')
     assert '.circuit-art .hero-art-place-link' in css
     assert '.circuit-visual .hero-art-place-link' in css
     assert 'touch-action: manipulation' in css
+    assert '.char-dham-list' in css
 
 
 def test_traveler_profile_shell_is_present_on_every_page(client):
@@ -1110,14 +1112,30 @@ def test_audit_fixes_and_structured_data(client):
     char_dham = client.get('/circuit/char-dham').text
     assert '10–12 Days · Allow a flight and recovery day between regions' in char_dham
     assert '<h1 class="region-title">Char Dham</h1>' in char_dham
+    assert 'Four cardinal-direction shrines' in char_dham
+    assert 'Adi Shankaracharya' in char_dham
+    assert '<strong>Badrinath</strong> (North, Uttarakhand) – Dedicated to Lord Vishnu.' in char_dham
+    assert '<strong>Dwarka</strong> (West, Gujarat) – Dedicated to Lord Krishna.' in char_dham
+    assert '<strong>Puri</strong> (East, Odisha) – Dedicated to Lord Jagannath (Krishna).' in char_dham
+    assert '<strong>Rameswaram</strong> (South, Tamil Nadu) – Dedicated to Lord Shiva.' in char_dham
     assert 'not the Chota Char Dham yatra in Uttarakhand' in char_dham
     assert 'Yamunotri → Gangotri → Kedarnath → Badrinath' in char_dham
     assert 'Sacred Char Dham & Shakti Peethas' not in char_dham
+    assert 'Matabari' not in char_dham
+    assert 'Solophok' not in char_dham
+    assert 'Meenakshi Temple' not in char_dham
+    assert char_dham.count('data-picture-slide="true"') == 4
     assert client.get('/circuit/sacred-char-dham-shakti-peethas',
                       follow_redirects=False).status_code == 308
     trails = client.get('/api/circuits').json()
     assert trails[0]['slug'] == 'char-dham'
     assert trails[0]['name'] == 'Char Dham'
+    char_api = client.get('/api/circuits/char-dham').json()
+    assert [s['name'] for s in char_api['stops']] == [
+        'Badrinath Temple', 'Dwarkadhish Temple Devbhoomi Dwarka',
+        'Shree Jagannath Temple, Puri', 'Rameswaram',
+    ]
+    assert all('Dedicated to' in s['notes'] for s in char_api['stops'])
 
     circuit = client.get('/circuit/golden-triangle').text
     assert 'Suggested Transport' in circuit
