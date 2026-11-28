@@ -18,14 +18,38 @@ PLACE_FIELDS = (
 TEXT_FIELDS = ('name', 'description', 'how_to_reach', 'practical_notes', 'entry_fee', 'address')
 DASH_CORRUPTION = re.compile(r'(?:\u2013.){3,}\u2013?')
 MOJIBAKE = re.compile(r'(?:Ã.|Â.|â.|\ufffd)')
+LEGACY_HTML_PREFIX = re.compile(r'^\s*class="tab-pane[^"]*"\s+data-id="[^"]*">\s*', re.I)
+LEADING_TAG_FRAGMENT = re.compile(r'^\s*[^>\n]{0,160}data-id="[^"]*">\s*', re.I)
+HTML_COMMENT = re.compile(r'<!--[\s\S]*?-->')
+UNCLOSED_HTML_COMMENT = re.compile(r'<!--[^>]*$')
+HTML_TAG = re.compile(r'<[^>]*>')
+ORPHAN_TAG_FRAGMENT = re.compile(r'^\s*">\s*')
+UNCLOSED_HTML_TAG = re.compile(r'</?[A-Za-z][^>]*$')
+EXCESS_BLANK_LINES = re.compile(r'\n{3,}')
 INDIA_BOUNDS = (6.0, 38.5, 68.0, 98.5)
 
 
+def sanitize_text(value):
+    """Remove legacy HTML fragments left by the original tourism-site import."""
+    if not isinstance(value, str):
+        return value
+    value = LEGACY_HTML_PREFIX.sub('', value)
+    value = LEADING_TAG_FRAGMENT.sub('', value)
+    value = HTML_COMMENT.sub(' ', value)
+    value = UNCLOSED_HTML_COMMENT.sub(' ', value)
+    value = HTML_TAG.sub(' ', value)
+    value = ORPHAN_TAG_FRAGMENT.sub(' ', value)
+    value = UNCLOSED_HTML_TAG.sub(' ', value)
+    value = EXCESS_BLANK_LINES.sub('\n\n', value)
+    return value.strip()
+
+
 def normalize_text(value):
-    """Normalize Unicode and repair the known legacy dash-import corruption."""
+    """Normalize Unicode, strip imported markup and repair dash corruption."""
     if not isinstance(value, str):
         return value
     value = unicodedata.normalize('NFC', value)
+    value = sanitize_text(value)
     return DASH_CORRUPTION.sub(lambda match: match.group().replace('\u2013', ''), value).strip()
 
 
@@ -156,8 +180,19 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
 def validate_all_state_data():
     """Validate every canonical manifest; Odisha remains the first migrated state."""
     errors, warnings = [], []
+    slug_owners = {}
     for path in state_manifest_paths():
         dataset = load_state_dataset(path.stem)
+        state = dataset.get('slug', path.stem)
+        for place in dataset.get('places', []):
+            slug = place.get('slug')
+            owner = slug_owners.get(slug)
+            if owner and owner != state:
+                errors.append(
+                    f'cross-state duplicate place slug: {slug} ({owner}, {state})'
+                )
+            else:
+                slug_owners[slug] = state
         state_errors, state_warnings = validate_state_dataset(dataset)
         errors.extend(state_errors)
         warnings.extend(state_warnings)

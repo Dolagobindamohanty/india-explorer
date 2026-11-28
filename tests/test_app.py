@@ -13,6 +13,7 @@ from app import create_app, distance
 from data_pipeline import (
     dataset_version_bytes,
     import_report,
+    normalize_text,
     validate_all_state_data,
     validate_database,
 )
@@ -64,7 +65,7 @@ def test_full_destination_journey(client):
     assert place['last_verified_at'] is None
     assert place['image_url'] == '/assets/places/alappuzha-beach.jpg'
     all_places = client.get('/api/places').json()
-    assert len(all_places) == 3567
+    assert len(all_places) == 3568
     assert all(item['image_url'].startswith('/assets/places/') for item in all_places)
     place_images = [item['image_url'] for item in all_places]
     assert len(place_images) == len(set(place_images))
@@ -101,7 +102,7 @@ def test_full_destination_journey(client):
     assert tawang['district'] == 'Tawang'
     assert tawang['image_url'] == '/assets/places/tawang-monastery.jpg'
     assert_asset_exists(tawang['image_url'])
-    assert {1, 10}.issubset(tawang['best_months'])
+    assert tawang['best_months'] == []
     nagaland = client.get('/api/states/nagaland').json()
     assert len(nagaland['districts']) == 17
     assert len(nagaland['places']) == 80
@@ -395,11 +396,10 @@ def test_full_destination_journey(client):
 
 def test_filters_combine_and_heritage_links(client):
     result = client.get('/api/places', params={'state': 'rajasthan', 'month': 1, 'unesco': 'true'}).json()
-    assert {p['slug'] for p in result} == {'amber-fort', 'jantar-mantar', 'jaisalmer-fort'}
-    assert all(p['unesco_url'].startswith('https://whc.unesco.org/en/list/') for p in result)
+    assert result == []
     assert client.get('/api/places?state=kerala&unesco=true').json() == []
-    assert len(client.get('/api/places?month=7').json()) == 11
-    assert len(client.get('/api/places?month=6').json()) == 89
+    assert len(client.get('/api/places?month=7').json()) == 13
+    assert len(client.get('/api/places?month=6').json()) == 16
     assert len(client.get('/api/places?q=Kochi').json()) == 7
     assert client.get('/api/places', params={'q': "' OR 1=1 --"}).json() == []
     percent = client.get('/api/places', params={'q': '%'}).json()
@@ -443,7 +443,7 @@ def test_seed_is_persistent_and_idempotent(tmp_path):
     create_app(path)
     create_app(path)
     with sqlite3.connect(path) as db:
-        assert db.execute('SELECT COUNT(*) FROM places').fetchone()[0] == 3567
+        assert db.execute('SELECT COUNT(*) FROM places').fetchone()[0] == 3568
         assert db.execute('PRAGMA foreign_key_check').fetchall() == []
         db.execute('PRAGMA foreign_keys=ON')
         with pytest.raises(sqlite3.IntegrityError):
@@ -549,7 +549,7 @@ def test_vercel_database_path_is_versioned(monkeypatch):
     monkeypatch.setenv('VERCEL', '1')
     app = create_app()
     response = TestClient(app).get('/healthz')
-    assert response.json() == {'status': 'ok', 'places': 3567}
+    assert response.json() == {'status': 'ok', 'places': 3568}
 
 
 def test_rendering_repairs_legacy_odisha_dash_corruption(tmp_path):
@@ -666,7 +666,7 @@ def test_website_and_health(client):
     assert client.get('/assets/states/odisha.jpg').status_code == 200
     assert client.get('/assets/states/haryana.jpg').status_code == 200
     assert client.get('/assets/states/uttar-pradesh.jpg').status_code == 200
-    assert client.get('/healthz').json() == {'status': 'ok', 'places': 3567}
+    assert client.get('/healthz').json() == {'status': 'ok', 'places': 3568}
     assert distance({'latitude': 0, 'longitude': 0}, {'latitude': 0, 'longitude': 0}) == 0
 
 
@@ -691,7 +691,7 @@ def test_server_rendered_routes_are_crawlable(client):
     assert 'Festival calendar' in client.get('/month/8').text
     assert 'Festivals in August' in client.get('/month/8').text
     assert 'Typically in August' in client.get('/district/alappuzha').text
-    assert 'January, February, March, October' in client.get('/place/alappuzha-beach').text
+    assert 'Not yet documented' in client.get('/place/alappuzha-beach').text
     assert 'Saved places' in client.get('/saved').text
     area = client.get('/area').text
     assert 'Choose a state' in area
@@ -963,6 +963,94 @@ def test_dwarka_and_jagannath_descriptions_are_clean_and_detailed(client):
         assert phrase in jagannath['description']
 
 
+def test_legacy_html_is_stripped_from_imported_place_text(client):
+    assert normalize_text('class="tab-pane active animated fadeInUpShort" data-id="1">\n\nAalloa Hills Resort.').startswith('Aalloa Hills Resort.')
+    assert '<!--' not in normalize_text('By Road\nAhmedabad is 45 km away.\n\n<!-- Start')
+    assert normalize_text('">\n\n<a class="scrollLink" href="#whereToStay" title="') == ''
+    assert normalize_text('imated fadeInUpShort" data-id="1">\n\nAbout Place: Somnath Temple.').startswith('About Place:')
+
+    for slug in ('aalloa-hills-resort', 'champaner-pavagadh', 'dwarkadhish-temple',
+                 'rukmini-temple', 'meenakshi-temple', 'somnath-temple'):
+        place = client.get('/api/places/' + slug).json()
+        for field in ('description', 'how_to_reach', 'practical_notes'):
+            text = place[field]
+            assert '<' not in text and '>' not in text, (slug, field)
+            assert '<!--' not in text, (slug, field)
+            assert not text.startswith('class='), (slug, field)
+            assert 'data-id=' not in text, (slug, field)
+
+    meenakshi = client.get('/api/places/meenakshi-temple').json()
+    assert meenakshi['description'].endswith('It was a nominee for the "New Seven Wonders of The World".')
+    assert '11 km' in meenakshi['how_to_reach']
+    palace = client.get('/api/places/thirumalai-nayak-palace').json()
+    assert palace['description'].endswith("It's thought that the king hired an Italian architect to create the palace's design.")
+
+
+def test_no_generic_seasonal_recommendation_is_published(client):
+    places = client.get('/api/places').json()
+    forbidden = {1, 2, 10, 11, 12}
+    assert all(set(place['best_months']) != forbidden for place in places)
+    assert client.get('/api/places/alappuzha-beach').json()['best_months'] == []
+
+    page = client.get('/place/alappuzha-beach').text
+    assert 'Not yet documented' in page
+    assert 'January, February, October, November, December' not in page
+    assert 'Peak Season' not in page
+
+
+def test_homepage_and_explore_use_the_same_place_count(client):
+    places = client.get('/api/places').json()
+    count = len(places)
+    assert client.get('/healthz').json()['places'] == count
+    explore = client.get('/explore').text
+    assert f'<strong>{count}</strong> detailed places found' in explore
+    homepage = client.get('/').text
+    assert f'{count} detailed places' in homepage
+
+
+def test_placeholder_addresses_display_verified_district_and_state(client):
+    achabal = client.get('/api/places/achabal-gardens').json()
+    assert achabal['address'].startswith('Check locally')
+    page = client.get('/place/achabal-gardens').text
+    assert 'Location / Address</h3><p>📍 Anantnag, Jammu and Kashmir</p>' in page
+    assert '📍 Check locally' not in page
+
+    ladakh = client.get('/place/pangong-tso').text
+    assert '📍 Check locally' not in ladakh
+
+
+def test_andhra_pradesh_places_use_district_names_from_their_own_addresses(client):
+    expected = {
+        'talakona-waterfalls': 'Tirupati',
+        'raghavendra-swamy-matha-mantralayam': 'Kurnool',
+        'ahobilam-nava-narasimha-temples': 'Nandyal',
+        'ramakrishna-beach': 'Visakhapatnam',
+        'prasanthi-nilayam-puttaparthi': 'Sri Sathya Sai',
+        'prakasam-barrage': 'Ntr',
+        'lambasingi-hill-station': 'Alluri Sitharama Raju',
+        'ubbalamadugu-waterfalls': 'Sri Potti Sriramulu Nellore',
+    }
+    for slug, district in expected.items():
+        assert client.get('/api/places/' + slug).json()['district'] == district
+
+
+def test_cross_state_deogarh_entries_are_kept_separate(client):
+    up = client.get('/api/places/deogarh').json()
+    chhattisgarh = client.get('/api/places/deogarh-surajpur').json()
+    assert up['state'] == 'Uttar Pradesh'
+    assert up['district'] == 'Lalitpur'
+    assert chhattisgarh['state'] == 'Chhattisgarh'
+    assert chhattisgarh['district'] == 'Surajpur'
+
+    sources = json.loads((ASSETS / 'assets' / 'places' / 'sources.json').read_text(encoding='utf-8'))
+    source = sources['deogarh-surajpur']
+    assert source['content_type'].startswith('image/')
+    assert source['source_page'] == 'https://surajpur.nic.in/en/gallery/mahamaya-temple/'
+    assert source['download_url'].startswith('https://cdn.s3waas.gov.in/')
+    assert source['sha256_download'] == source['sha256_local']
+    assert_asset_exists(chhattisgarh['image_url'])
+
+
 def test_lakshadweep_uses_only_verified_official_destination_records(client):
     places = client.get('/api/states/lakshadweep').json()['places']
     assert len(places) == 10
@@ -1062,9 +1150,9 @@ def test_dynamic_content_is_never_cached():
 
 def test_editorial_status(client):
     assert client.get('/api/editorial-status').json() == {
-        'detailed_places': 3567,
+        'detailed_places': 3568,
         'reviewed_places': 330,
-        'unreviewed_places': 3237,
+        'unreviewed_places': 3238,
         'confirmed_festival_dates': 23,
     }
 
@@ -1354,7 +1442,7 @@ def test_weather_endpoint_uses_open_meteo_and_is_cached(client, monkeypatch):
     detail = client.get('/place/taj-mahal').text
     assert 'id="weather-box"' in detail
     assert 'Live weather' in detail
-    assert 'typical best months are listed separately' in detail
+    assert 'seasonal guidance is listed separately' in detail
 
 
 def test_source_checked_stay_notes_are_only_shown_where_confirmed(client):

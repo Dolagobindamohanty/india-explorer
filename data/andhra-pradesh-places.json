@@ -652,7 +652,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AManasa_Teertham_Waterfalls_Near_Talakona.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Tirupati"
   },
   {
     "id": 259,
@@ -683,7 +684,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AThe_President%2C_Shri_Ram_Nath_Kovind_visiting_Sri_Padmavathi_Ammavaru%2C_at_Tiruchanur%2C_Andhra_Pradesh_on_September_01%2C_2017.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Tirupati"
   },
   {
     "id": 260,
@@ -714,7 +716,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AShri_Raghavendra_Math_04.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Kurnool"
   },
   {
     "id": 261,
@@ -731,7 +734,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/srivari-mettu.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Srinivasa Mangapuram Road, Tirupati District, Andhra Pradesh 517102"
+    "address": "Srinivasa Mangapuram Road, Tirupati District, Andhra Pradesh 517102",
+    "district_name": "Tirupati"
   },
   {
     "id": 262,
@@ -748,7 +752,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/bhu-varaha-swamy-temple-tirumala.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Near Swami Pushkarini, Tirumala, Tirupati District, Andhra Pradesh 517504"
+    "address": "Near Swami Pushkarini, Tirumala, Tirupati District, Andhra Pradesh 517504",
+    "district_name": "Tirupati"
   },
   {
     "id": 263,
@@ -765,7 +770,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/ahobilam-nava-narasimha-temples.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Ahobilam, Allagadda Mandal, Nandyal District, Andhra Pradesh 518543"
+    "address": "Ahobilam, Allagadda Mandal, Nandyal District, Andhra Pradesh 518543",
+    "district_name": "Nandyal"
   },
   {
     "id": 264,
@@ -796,7 +802,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AEast_gopuram_at_Annavaram_Temple_02.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Kakinada"
   },
   {
     "id": 265,
@@ -813,7 +820,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/mangalagiri-panakala-narasimha-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Mangalagiri Hill, Guntur District, Andhra Pradesh 522503"
+    "address": "Mangalagiri Hill, Guntur District, Andhra Pradesh 522503",
+    "district_name": "Guntur"
   },
   {
     "id": 266,
@@ -830,7 +838,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/ramakrishna-beach.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017"
+    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 267,
@@ -847,7 +856,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/yarada-beach.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Yarada, Visakhapatnam District, Andhra Pradesh 530005"
+    "address": "Yarada, Visakhapatnam District, Andhra Pradesh 530005",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 268,
@@ -878,7 +888,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3ACaitanyajyoti.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Sri Sathya Sai"
   },
   {
     "id": 269,
@@ -895,7 +906,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/rollapadu-bird-sanctuary.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Rollapadu, Kurnool District, Andhra Pradesh 518218"
+    "address": "Rollapadu, Kurnool District, Andhra Pradesh 518218",
+    "district_name": "Kurnool"
   },
   {
     "id": 270,
@@ -926,7 +938,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AMAREDUMILLI_-_waterfalls.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "East Godavari"
   },
   {
     "id": 271,
@@ -943,7 +956,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/kanipakam-vinayaka-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Kanipakam, Chittoor District, Andhra Pradesh 517131"
+    "address": "Kanipakam, Chittoor District, Andhra Pradesh 517131",
+    "district_name": "Chittoor"
   },
   {
     "id": 272,
@@ -960,7 +974,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/kalyana-venkateswara-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Srinivasa Mangapuram, Tirupati District, Andhra Pradesh 517102"
+    "address": "Srinivasa Mangapuram, Tirupati District, Andhra Pradesh 517102",
+    "district_name": "Tirupati"
   },
   {
     "id": 273,
@@ -977,7 +992,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/iskcon-tirupati.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Hare Krishna Road, Tirupati, Andhra Pradesh 517507"
+    "address": "Hare Krishna Road, Tirupati, Andhra Pradesh 517507",
+    "district_name": "Tirupati"
   },
   {
     "id": 274,
@@ -994,7 +1010,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/govindaraja-swamy-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Tirupati, Andhra Pradesh 517501"
+    "address": "Tirupati, Andhra Pradesh 517501",
+    "district_name": "Tirupati"
   },
   {
     "id": 275,
@@ -1011,7 +1028,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/prakasam-barrage.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Krishna River, Vijayawada, NTR District, Andhra Pradesh 520001"
+    "address": "Krishna River, Vijayawada, NTR District, Andhra Pradesh 520001",
+    "district_name": "Ntr"
   },
   {
     "id": 276,
@@ -1028,7 +1046,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/prasanna-venkateswara-appalayagunta.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Appalayagunta, Tirupati District, Andhra Pradesh 517551"
+    "address": "Appalayagunta, Tirupati District, Andhra Pradesh 517551",
+    "district_name": "Tirupati"
   },
   {
     "id": 277,
@@ -1045,7 +1064,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/kapila-tirtham.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Kapila Theertham Road, Tirupati, Andhra Pradesh 517507"
+    "address": "Kapila Theertham Road, Tirupati, Andhra Pradesh 517507",
+    "district_name": "Tirupati"
   },
   {
     "id": 278,
@@ -1062,7 +1082,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/lambasingi-hill-station.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Lambasingi, Alluri Sitharama Raju District, Andhra Pradesh 531116"
+    "address": "Lambasingi, Alluri Sitharama Raju District, Andhra Pradesh 531116",
+    "district_name": "Alluri Sitharama Raju"
   },
   {
     "id": 279,
@@ -1079,7 +1100,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/silathoranam-natural-arch.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Tirumala, Tirupati District, Andhra Pradesh 517504"
+    "address": "Tirumala, Tirupati District, Andhra Pradesh 517504",
+    "district_name": "Tirupati"
   },
   {
     "id": 280,
@@ -1096,7 +1118,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/venkateswara-zoological-park.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Tirupati, Andhra Pradesh 517507"
+    "address": "Tirupati, Andhra Pradesh 517507",
+    "district_name": "Tirupati"
   },
   {
     "id": 281,
@@ -1113,7 +1136,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/chandragiri-fort.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Chandragiri, Tirupati District, Andhra Pradesh 517101"
+    "address": "Chandragiri, Tirupati District, Andhra Pradesh 517101",
+    "district_name": "Tirupati"
   },
   {
     "id": 282,
@@ -1130,7 +1154,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/bugga-ramalingeswara-swamy-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Tadipatri, Kurnool District, Andhra Pradesh 515411"
+    "address": "Tadipatri, Kurnool District, Andhra Pradesh 515411",
+    "district_name": "Kurnool"
   },
   {
     "id": 283,
@@ -1147,7 +1172,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/tenneti-park.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Beach Road, Jodugullapalem, Visakhapatnam, Andhra Pradesh 530043"
+    "address": "Beach Road, Jodugullapalem, Visakhapatnam, Andhra Pradesh 530043",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 284,
@@ -1164,7 +1190,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/bhavani-island.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Krishna River, Vijayawada, NTR District, Andhra Pradesh 520004"
+    "address": "Krishna River, Vijayawada, NTR District, Andhra Pradesh 520004",
+    "district_name": "Ntr"
   },
   {
     "id": 285,
@@ -1181,7 +1208,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/dolphins-nose-lighthouse.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Dolphin’s Nose, Visakhapatnam, Andhra Pradesh 530005"
+    "address": "Dolphin’s Nose, Visakhapatnam, Andhra Pradesh 530005",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 286,
@@ -1198,7 +1226,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/indira-gandhi-zoological-park.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Kambalakonda Eco Tourism Park Road, Visakhapatnam, Andhra Pradesh 530040"
+    "address": "Kambalakonda Eco Tourism Park Road, Visakhapatnam, Andhra Pradesh 530040",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 287,
@@ -1215,7 +1244,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/gooty-fort.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Gooty, Ananthapuramu District, Andhra Pradesh 515401"
+    "address": "Gooty, Ananthapuramu District, Andhra Pradesh 515401",
+    "district_name": "Ananthapuramu"
   },
   {
     "id": 288,
@@ -1246,7 +1276,8 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3AThotlakonda_Buddhist_Complex_in_Visakhapatnam_in_2024%2C_March_03.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 289,
@@ -1264,7 +1295,8 @@
     "image_url": "/assets/places/kanaka-mahalakshmi-temple.jpg",
     "entry_fee": "See current operator or temple authority schedule",
     "address": "Burujupeta, Visakhapatnam, Andhra Pradesh 530003",
-    "gallery_images": []
+    "gallery_images": [],
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 290,
@@ -1281,7 +1313,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/vmrda-city-central-park.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Srinivasa Nagar, Visakhapatnam, Andhra Pradesh 530016"
+    "address": "Srinivasa Nagar, Visakhapatnam, Andhra Pradesh 530016",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 291,
@@ -1298,7 +1331,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/victory-at-sea-war-memorial.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017"
+    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 292,
@@ -1315,7 +1349,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/visakha-museum.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017"
+    "address": "Beach Road, Visakhapatnam, Andhra Pradesh 530017",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 293,
@@ -1332,7 +1367,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/vizag-fishing-harbour.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Fishing Harbour, Visakhapatnam, Andhra Pradesh 530001"
+    "address": "Fishing Harbour, Visakhapatnam, Andhra Pradesh 530001",
+    "district_name": "Visakhapatnam"
   },
   {
     "id": 294,
@@ -1349,7 +1385,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/ubbalamadugu-waterfalls.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Ubbalamadugu, Sri Potti Sriramulu Nellore District, Andhra Pradesh 524404"
+    "address": "Ubbalamadugu, Sri Potti Sriramulu Nellore District, Andhra Pradesh 524404",
+    "district_name": "Sri Potti Sriramulu Nellore"
   },
   {
     "id": 295,
@@ -1366,7 +1403,8 @@
     "source_url": "https://tourism.ap.gov.in/",
     "image_url": "/assets/places/godavari-arch-bridge.jpg",
     "entry_fee": "See current operator or temple authority schedule",
-    "address": "Godavari River, Rajamahendravaram, East Godavari District, Andhra Pradesh 533101"
+    "address": "Godavari River, Rajamahendravaram, East Godavari District, Andhra Pradesh 533101",
+    "district_name": "East Godavari"
   },
   {
     "id": 296,
@@ -1397,6 +1435,7 @@
         "source_page": "https://commons.wikimedia.org/wiki/File%3ABeachMusic.jpg",
         "sort_order": 2
       }
-    ]
+    ],
+    "district_name": "Sri Potti Sriramulu Nellore"
   }
 ]

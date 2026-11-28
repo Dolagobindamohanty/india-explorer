@@ -884,6 +884,38 @@ def seed(db):
         99: [10, 11, 12, 1, 2, 3, 4, 5],  # Agatti
         100: [10, 11, 12, 1, 2, 3, 4, 5],  # Kavaratti
         101: [10, 11, 12, 1, 2, 3, 4, 5],  # Kadmat
+        # Slug keys survive district and place-ID renumbering. Numeric IDs above
+        # are retained only for historical reference and are no longer applied.
+        'chandratal-lake': [7, 8, 9],
+        'rohtang-pass': [6, 7, 8, 9, 10],
+        'gurudongmar-lake': [4, 5, 10, 11],
+        'yumthang-valley': [4, 5, 6, 10, 11],
+        'khangchendzonga-national-park': [4, 5, 10, 11],
+        'dudhsagar-falls': [10, 11, 12, 1, 2, 3, 4, 5],
+        'pangong-tso': [5, 6, 7, 8, 9, 10],
+        'thiksey-monastery': [4, 5, 6, 7, 8, 9, 10],
+        'diskit-monastery': [5, 6, 7, 8, 9, 10],
+        'gulmarg-gondola': [12, 1, 2, 3, 4, 5, 6],
+        'dal-lake': [4, 5, 6, 7, 8, 9, 10],
+        'martand-sun-temple': [4, 5, 6, 9, 10],
+        'radhanagar-beach': [10, 11, 12, 1, 2, 3, 4],
+        'cellular-jail': [10, 11, 12, 1, 2, 3, 4],
+        'bangaram-atoll': [10, 11, 12, 1, 2, 3, 4, 5],
+        'vaishno-devi': [3, 4, 5, 9, 10, 11],
+        'pahalgam-betaab-valley': [4, 5, 6, 7, 8, 9, 10],
+        'shankaracharya-temple': [4, 5, 6, 7, 8, 9, 10],
+        'nishat-shalimar-gardens': [4, 5, 6, 7, 8, 9, 10, 11],
+        'leh-palace': [4, 5, 6, 7, 8, 9, 10],
+        'shanti-stupa': [4, 5, 6, 7, 8, 9, 10],
+        'khardung-la-pass': [5, 6, 7, 8, 9, 10],
+        'hemis-monastery': [5, 6, 7, 8, 9, 10],
+        'ross-and-smith-islands': [10, 11, 12, 1, 2, 3, 4],
+        'elephant-beach': [10, 11, 12, 1, 2, 3, 4],
+        'baratang-island': [10, 11, 12, 1, 2, 3, 4],
+        'rose-garden-chandigarh': [12, 1, 2, 3],
+        'agatti-island-lagoon': [10, 11, 12, 1, 2, 3, 4, 5],
+        'kavaratti-island': [10, 11, 12, 1, 2, 3, 4, 5],
+        'kadmat-island-diving': [10, 11, 12, 1, 2, 3, 4, 5],
         130: [10, 11, 12, 1, 2, 3, 4],  # Bhitarkanika (closed May 1 to July 31 for crocodile breeding season)
         131: [11, 12, 1, 2, 3, 4, 5, 6],  # Similipal (closed monsoon)
         134: [10, 11, 12, 1, 2, 3],  # Deomali (cool winter and spring)
@@ -900,30 +932,20 @@ def seed(db):
         'satkosia-gorge': [10, 11, 12, 1, 2, 3, 4, 5],
     }
 
-    for place in places:
-        # A seeded catalogue can be upgraded from releases with different numeric
-        # IDs. Resolve the row that actually survived INSERT OR IGNORE by slug
-        # before creating foreign-keyed month records.
-        persisted = db.execute('SELECT id FROM places WHERE slug=?', (place[2],)).fetchone()
+    # A district-level or catch-all winter window is not evidence about an
+    # individual waterfall, beach or high-altitude route. Clear rows inherited
+    # from earlier releases so unknown seasons display as not documented.
+    db.execute('DELETE FROM place_months')
+    for slug, months in custom_months.items():
+        if isinstance(slug, int):
+            continue
+        persisted = db.execute('SELECT id FROM places WHERE slug=?', (slug,)).fetchone()
         if not persisted:
             continue
-        pid = persisted[0]
-        months = custom_months.get(pid, custom_months.get(place[2]))
-        if months is not None:
-            pass
-        elif place[1] in (29, 30, 31, 32, 33, 34):
-            months = [3, 4, 5, 10, 11, 12]
-        elif 121 <= place[1] <= 146:
-            months = [10, 11, 12, 1, 2, 3, 4]
-        elif place[1] in (7, 8, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53):
-            months = [4, 5, 6, 9, 10, 11]
-        elif place[1] in (35, 36, 37, 38, 39, 40, 41, 42):
-            months = [10, 11, 12, 1, 2, 3]
-        elif place[1] in (1, 2, 3, 4, 5, 6, 9, 10, 15, 21, 27, 28) or (542 <= place[1] <= 569):
-            months = [10, 11, 12, 1, 2, 3]
-        else:
-            months = [10, 11, 12, 1, 2]
-        db.executemany('INSERT OR IGNORE INTO place_months VALUES (?,?)', [(pid, m) for m in months])
+        db.executemany(
+            'INSERT OR IGNORE INTO place_months VALUES (?,?)',
+            [(persisted[0], month) for month in months],
+        )
     tags = ['heritage', 'culture', 'nature', 'beach', 'spiritual']
     db.executemany('INSERT OR IGNORE INTO tags(id,name) VALUES (?,?)', [(i, tag) for i, tag in enumerate(tags, 1)])
     db.executemany('INSERT OR IGNORE INTO place_tags SELECT id, ? FROM places WHERE category = ?', [(i, tag) for i, tag in enumerate(tags, 1)])

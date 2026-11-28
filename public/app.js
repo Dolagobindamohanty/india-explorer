@@ -256,6 +256,14 @@ function updateThemeButtons() {
 }
 function categoryLabel(value) { return categories.find(item => item[0] === value)?.[2] || value || 'Destination'; }
 function saveButton(p) { return `<button class="save" data-save="${esc(p.slug)}" aria-pressed="${saved.has(p.slug)}" aria-label="Save ${esc(p.name)}">${saved.has(p.slug) ? '♥ Saved' : '♡ Save'}</button>`; }
+function displayLocation(p) {
+  const address = (p.address || '').trim();
+  if (address && !/^Check locally\b/i.test(address)) return address;
+  const district = (p.district || '').trim();
+  const state = (p.state || '').trim();
+  if (district && state && district.toLowerCase() !== state.toLowerCase()) return `${district}, ${state}`;
+  return district || state || '';
+}
 function placeCard(p) {
   let badge = categoryLabel(p.category);
   if (p.heritage_designation === 'world_heritage_site') badge = 'UNESCO World Heritage';
@@ -269,14 +277,8 @@ function placeCard(p) {
   const accessibilityBadge = accessibilityLabels[p.accessibility_status]
     ? `<span class="badge accessibility-badge">${accessibilityLabels[p.accessibility_status]}</span>`
     : '';
-  let locationDisplay = '';
-  if (p.address) {
-    locationDisplay = `📍 ${esc(p.address)}`;
-  } else if (p.district && p.state && p.district.toLowerCase() === p.state.toLowerCase()) {
-    locationDisplay = `📍 ${esc(p.district)}`;
-  } else if (p.district && p.state) {
-    locationDisplay = `📍 ${esc(p.district)} · ${esc(p.state)}`;
-  }
+  const locationText = displayLocation(p);
+  const locationDisplay = locationText ? `📍 ${esc(locationText)}` : '';
   return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art" aria-label="Explore ${esc(p.name)}"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
 }
 function regionCard(r, kind) {
@@ -364,7 +366,7 @@ async function loadPlaceWeather(box) {
     attribution.appendChild(link);
     box.appendChild(attribution);
   } catch (error) {
-    box.innerHTML = '<h3>Live weather</h3><p class="weather-unavailable">Live conditions are unavailable right now. Typical best months and official travel advice remain above.</p>';
+    box.innerHTML = '<h3>Live weather</h3><p class="weather-unavailable">Live conditions are unavailable right now. Seasonal guidance and official travel advice remain above.</p>';
   }
 }
 
@@ -574,10 +576,10 @@ async function districtPage(slug) {
 async function placePage(slug) {
   const p = await api('places/' + encodeURIComponent(slug));
   saveRecent(p.slug);
-  const monthPills = months.map((m, idx) => {
+  const monthPills = (p.best_months || []).length ? months.map((m, idx) => {
     const isBest = (p.best_months || []).includes(idx + 1);
-    return `<span class="season-pill ${isBest ? 'pill-best' : 'pill-off'}" title="${m}: ${isBest ? 'Peak season' : 'Low/Monsoon'}">${m.slice(0, 3)}</span>`;
-  }).join('');
+    return `<span class="season-pill ${isBest ? 'pill-best' : 'pill-off'}" title="${m}: ${isBest ? 'Curated peak window' : 'Outside curated window'}">${m.slice(0, 3)}</span>`;
+  }).join('') : '';
   const catTips = {
     heritage: 'Wear comfortable walking shoes with grip. A licensed monument guide helps unearth historical details.',
     beach: 'Swim only in designated lifeguard-patrolled zones. High-SPF sunscreen and light cottons recommended.',
@@ -597,18 +599,22 @@ async function placePage(slug) {
   }
 
   const feeBox = p.entry_fee ? `<div class="aside-box"><h3>Official Entry Fee</h3><p class="entry-fee-highlight">🎟 <strong>${esc(p.entry_fee)}</strong></p></div>` : '';
-  const addrBox = p.address ? `<div class="aside-box"><h3>Location / Address</h3><p>📍 ${esc(p.address)}</p></div>` : '';
+  const locationText = displayLocation(p);
+  const addrBox = locationText ? `<div class="aside-box"><h3>Location / Address</h3><p>📍 ${esc(locationText)}</p></div>` : '';
   const accessibilityLabels = { accessible: 'Wheelchair accessible', partial: 'Partial / assisted access', not_accessible: 'Not wheelchair accessible', unknown: 'Not yet documented' };
   const accessibilityStatus = p.accessibility_status || 'unknown';
   const accessibilityLabel = accessibilityLabels[accessibilityStatus] || 'Not yet documented';
   const accessibilityBox = `<div class="aside-box"><h3>Accessibility</h3><p><strong>${esc(accessibilityLabel)}</strong></p><p>${esc(p.accessibility_notes || 'Confirm step-free access, ramps and facilities with the official source before travelling.')}</p></div>`;
   const accommodationBox = p.accommodation_notes ? `<div class="aside-box accommodation-box"><h3>Stay information</h3><p>${esc(p.accommodation_notes)}</p><p class="meta">Only details confirmed on the official destination page.${p.accommodation_verified_at ? ` Source checked: ${esc(p.accommodation_verified_at)}.` : ''}</p>${p.accommodation_source_url && p.accommodation_source_url.startsWith('https://') ? `<a class="source" href="${esc(p.accommodation_source_url)}" target="_blank" rel="noopener noreferrer">Stay details on the official page ↗</a>` : ''}</div>` : '';
-  const weatherBox = `<div class="aside-box weather-box" id="weather-box" data-lat="${esc(p.latitude)}" data-lon="${esc(p.longitude)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; typical best months are listed separately.</p></div>`;
+  const weatherBox = `<div class="aside-box weather-box" id="weather-box" data-lat="${esc(p.latitude)}" data-lon="${esc(p.longitude)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>`;
   const imgUrl = p.image_url || fallbackImage(p.state_slug);
   const feePill = p.entry_fee ? `<span class="place-meta-item">🎟 <strong>${esc(p.entry_fee)}</strong></span>` : '';
-  const addrPill = `<span class="place-meta-item">📍 ${esc(p.address || p.district + ', ' + p.state)}</span>`;
+  const addrPill = `<span class="place-meta-item">📍 ${esc(locationText)}</span>`;
   const monthsText = p.best_months && p.best_months.length ? p.best_months.map(n => months[n-1]).join(', ') : '';
-  const seasonPill = monthsText ? `<span class="place-meta-item">🗓 Best in <strong>${esc(monthsText)}</strong></span>` : '';
+  const seasonPill = monthsText ? `<span class="place-meta-item">🗓 Best in <strong>${esc(monthsText)}</strong></span>` : '<span class="place-meta-item">🗓 Seasonal guidance: Not yet documented</span>';
+  const seasonBox = monthsText
+    ? `<div class="aside-box"><h3>Best time to visit</h3><p>Curated peak window: <strong>${esc(monthsText)}</strong></p><div class="season-pill-strip">${monthPills}</div><div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>`
+    : '<div class="aside-box"><h3>Best time to visit</h3><p>Not yet documented. Check current official or local guidance before travelling.</p></div>';
 
   const placeHeader = `<header class="place-header"><div class="place-header-top"><span class="place-badge-pill">${esc(categoryLabel(p.category))}</span><span class="place-region-text"><a href="/state/${esc(p.state_slug)}">${esc(p.state)}</a> · <a href="/district/${esc(p.district_slug)}">${esc(p.district)}</a></span></div><h1 class="place-page-title">${esc(p.name)}</h1><div class="place-meta-bar">${addrPill}${feePill}${seasonPill}<button class="save" data-save="${esc(p.slug)}">♡ Save</button></div></header>`;
 
@@ -622,7 +628,7 @@ async function placePage(slug) {
     const mainImg = galleryImages[0];
     gallery = `<section class="place-gallery place-gallery-single" aria-label="Photo of ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(mainImg.image_url)}" alt="${esc(mainImg.alt_text)}" loading="eager"></a></section>`;
   }
-  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h3>How to reach</h3><p>${esc(p.how_to_reach)}</p><h3>Before you go & practical notes</h3><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the official source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Official reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}<div class="aside-box"><h3>Best time to visit</h3><p>Typical peak months: <strong>${p.best_months.map(n => months[n-1]).join(', ')}</strong></p><div class="season-pill-strip">${monthPills}</div><div class="season-legend"><span class="legend-dot best"></span> Peak Season <span class="legend-dot off"></span> Low/Monsoon</div></div>${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section>`;
+  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h3>How to reach</h3><p>${esc(p.how_to_reach)}</p><h3>Before you go & practical notes</h3><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section>`;
 }
 async function explorePage(query) {
   const params = new URLSearchParams(query || '');

@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse,
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from data_pipeline import dataset_version_bytes
+from data_pipeline import dataset_version_bytes, normalize_text
 from seed import STATE_COVER_IMAGES, seed
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +28,7 @@ MONTH_NAMES = ('January', 'February', 'March', 'April', 'May', 'June',
                'July', 'August', 'September', 'October', 'November', 'December')
 SITE_URL = os.getenv('SITE_URL', 'https://traveling-ketch.vercel.app').rstrip('/')
 DASH_CORRUPTION = re.compile(r'(?:–.){3,}–?')
+PLACEHOLDER_ADDRESS = re.compile(r'^Check locally\b', re.I)
 
 
 def repair_dash_corruption(value):
@@ -76,8 +77,20 @@ def repair_display_text(items, fields):
     for item in items:
         for field in fields:
             if item.get(field):
-                item[field] = repair_dash_corruption(item[field])
+                item[field] = normalize_text(item[field])
     return items
+
+
+def display_location(item):
+    """Show a real address when present, otherwise the verified district/state."""
+    address = (item.get('address') or '').strip()
+    if address and not PLACEHOLDER_ADDRESS.match(address):
+        return address
+    district = (item.get('district') or '').strip()
+    state = (item.get('state') or '').strip()
+    if district and state and district.casefold() != state.casefold():
+        return f'{district}, {state}'
+    return district or state or ''
 
 
 CORRECTION_FIELDS = (
@@ -733,14 +746,8 @@ def create_app(database_path=None):
             badge = labels.get(item.get('category'), category)
         fee_text = item.get('entry_fee') or 'No standard entry fee'
         fee_badge = f'<span class="badge fee-badge">🎟 {escape(fee_text)}</span>'
-        if item.get('address'):
-            location_display = f'📍 {escape(item["address"])}'
-        elif item.get('district') and item.get('state') and item['district'].lower() == item['state'].lower():
-            location_display = f'📍 {escape(item["district"])}'
-        elif item.get('district') and item.get('state'):
-            location_display = f'📍 {escape(item["district"])} · {escape(item["state"])}'
-        else:
-            location_display = ''
+        location = display_location(item)
+        location_display = f'📍 {escape(location)}' if location else ''
         months = ', '.join(MONTH_NAMES[month - 1] for month in item.get('best_months', []))
         generic_winter_months = {1, 2, 3, 10, 11, 12}
         timing = f'Best in {escape(months)}' if months and set(item.get('best_months', [])) != generic_winter_months else ''
@@ -1011,12 +1018,13 @@ def create_app(database_path=None):
         image_url = escape(result.get('image_url') or fallback_image(result.get('state_slug')), quote=True)
         months_text = ', '.join(MONTH_NAMES[item - 1] for item in result['best_months'])
         month_pills = []
-        for m in range(1, 13):
-            is_best = m in result['best_months']
-            label = MONTH_NAMES[m - 1][:3]
-            cls = 'pill-best' if is_best else 'pill-off'
-            month_pills.append(f'<span class="season-pill {cls}" title="{MONTH_NAMES[m-1]}: {"Ideal time to visit" if is_best else "Low / off season"}">{label}</span>')
-        season_bar_html = f'<div class="season-pill-strip">{"".join(month_pills)}</div>'
+        if result['best_months']:
+            for m in range(1, 13):
+                is_best = m in result['best_months']
+                label = MONTH_NAMES[m - 1][:3]
+                cls = 'pill-best' if is_best else 'pill-off'
+                month_pills.append(f'<span class="season-pill {cls}" title="{MONTH_NAMES[m-1]}: {"Curated peak window" if is_best else "Outside curated window"}">{label}</span>')
+        season_bar_html = f'<div class="season-pill-strip">{"".join(month_pills)}</div>' if month_pills else ''
 
         cat = result.get('category')
         cat_tips = {
@@ -1038,10 +1046,14 @@ def create_app(database_path=None):
             unesco_badge = f'''<div class="unesco-detail-box"><span class="badge">UNESCO Tentative List</span><p>Nominated on UNESCO’s Tentative List: <a class="source" href="{escape(result['unesco_url'], quote=True)}" target="_blank" rel="noopener noreferrer">{escape(result['heritage_name'])} ↗</a></p></div>'''
 
         fee_box = f'''<div class="aside-box"><h3>Official Entry Fee</h3><p class="entry-fee-highlight">🎟 <strong>{escape(result['entry_fee'])}</strong></p></div>''' if result.get('entry_fee') else ''
-        addr_box = f'''<div class="aside-box"><h3>Location / Address</h3><p>📍 {escape(result['address'])}</p></div>''' if result.get('address') else ''
+        location = display_location(result)
+        addr_box = f'''<div class="aside-box"><h3>Location / Address</h3><p>📍 {escape(location)}</p></div>''' if location else ''
         fee_pill = f'''<span class="place-meta-item">🎟 <strong>{escape(result["entry_fee"])}</strong></span>''' if result.get('entry_fee') else ''
-        addr_pill = f'''<span class="place-meta-item">📍 {escape(result["address"] or result["district"] + ", " + result["state"])}</span>'''
-        season_pill = f'''<span class="place-meta-item">🗓 Best in <strong>{escape(months_text)}</strong></span>''' if months_text else ''
+        addr_pill = f'''<span class="place-meta-item">📍 {escape(location)}</span>'''
+        season_pill = (
+            f'''<span class="place-meta-item">🗓 Best in <strong>{escape(months_text)}</strong></span>'''
+            if months_text else '<span class="place-meta-item">🗓 Seasonal guidance: Not yet documented</span>'
+        )
         if result.get('verification_status') == 'verified' and result.get('last_verified_at'):
             verification_note = f'Official-source verified · Last checked: {escape(result["last_verified_at"])}'
         else:
@@ -1072,7 +1084,11 @@ def create_app(database_path=None):
             )
             accommodation_box = f'''<div class="aside-box accommodation-box"><h3>Stay information</h3><p>{accommodation_notes}</p><p class="meta">Only details confirmed on the official destination page.{checked}</p>{source_link}</div>'''
 
-        weather_box = f'''<div class="aside-box weather-box" id="weather-box" data-lat="{escape(str(result['latitude']), quote=True)}" data-lon="{escape(str(result['longitude']), quote=True)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; typical best months are listed separately.</p></div>'''
+        if months_text:
+            season_box = f'''<div class="aside-box"><h3>Best time to visit</h3><p>Curated peak window: <strong>{escape(months_text)}</strong></p>{season_bar_html}<div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>'''
+        else:
+            season_box = '<div class="aside-box"><h3>Best time to visit</h3><p>Not yet documented. Check current official or local guidance before travelling.</p></div>'
+        weather_box = f'''<div class="aside-box weather-box" id="weather-box" data-lat="{escape(str(result['latitude']), quote=True)}" data-lon="{escape(str(result['longitude']), quote=True)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>'''
 
         header_html = f'''<header class="place-header"><div class="place-header-top"><span class="place-badge-pill">{escape(result['category'].title())}</span><span class="place-region-text"><a href="/state/{escape(result['state_slug'])}">{escape(result['state'])}</a> · <a href="/district/{escape(result['district_slug'])}">{escape(result['district'])}</a></span></div><h1 class="place-page-title">{escape(result['name'])}</h1><div class="place-meta-bar">{addr_pill}{fee_pill}{season_pill}<button class="save" data-save="{escape(result['slug'])}">♡ Save</button></div></header>'''
 
@@ -1089,7 +1105,7 @@ def create_app(database_path=None):
             fallback_img = image_url
             gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{fallback_img}" target="_blank" rel="noopener noreferrer"><img src="{fallback_img}" alt="{escape(result['name'])} destination photo" loading="eager"></a></section>'''
 
-        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h3>How to reach</h3><p>{escape(result['how_to_reach'])}</p><h3>Before you go & practical notes</h3><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the official source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Official reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}<div class="aside-box"><h3>Best time to visit</h3><p>Typical peak months: <strong>{escape(months_text)}</strong></p>{season_bar_html}<div class="season-legend"><span class="legend-dot best"></span> Peak Season <span class="legend-dot off"></span> Low/Monsoon</div></div>{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}">♡ Save to Favorites</button></div></aside></div><section class="section"><h2>A little further along</h2>{server_cards(result['nearby'])}</section>'''
+        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h3>How to reach</h3><p>{escape(result['how_to_reach'])}</p><h3>Before you go & practical notes</h3><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}">♡ Save to Favorites</button></div></aside></div><section class="section"><h2>A little further along</h2>{server_cards(result['nearby'])}</section>'''
         place_schema = {
             "@context": "https://schema.org",
             "@type": "TouristAttraction",

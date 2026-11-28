@@ -71,7 +71,7 @@ FastAPI deployment, so no CORS configuration is needed.
 - Light/dark mode, hover-enhanced destination cards, favorites and recently viewed places stored in the browser.
 - Server-rendered HTML routes for the homepage, destinations, states, districts, places, festival months and saved-place guidance; JavaScript adds navigation, theme and save interactions without replacing server-rendered route content.
 - Home with **Explore** and region directory entry points.
-- 28 state pages and 8 union-territory pages, a district directory with 792 districts, and 3,567 detailed place pages.
+- 28 state pages and 8 union-territory pages, a district directory with 792 districts, and 3,568 detailed place pages.
 - Month-based festival calendar and seasonal place recommendations, with source-backed `Event` markup only for dated occurrences.
 - Search and combinable state, month, category, accessibility and UNESCO filters. Spotlight search (Ctrl/⌘+K or `/`) also finds district food notes.
 - District food notes, access guidance, official reference links and map links.
@@ -123,7 +123,7 @@ Serial UNESCO properties can include multiple attractions through `heritage_site
 
 ## Data and assets
 
-This is an expanding editorial pilot, covering 3,567 destinations, 295
+This is an expanding editorial pilot, covering 3,568 destinations, 295
 traditional celebrations and festivals (after removing one duplicate and one
 mis-sourced entry), and 792 district directory entries
 across all 28 states and 8 union territories. Provenance for the place images
@@ -153,7 +153,7 @@ the rest of the annual dates remain unpopulated. Seasonal guidance and
 coordinates are approximate. Fees and opening times are deliberately not
 invented. Add confirmed information with sources before publishing.
 
-The website stores a destination-specific image URL for every place. All 3,567 canonical dataset place cards use locally stored photographs selected for the named destination and category. Region pages use iconic landmark cover photographs representing each state and union territory. Attribution/source records are in `public/assets/places/sources.json`; verify each file's current license and attribution requirements before a public commercial launch. Google Fonts is optional; system-font fallbacks and coloured backgrounds remain usable offline. Dynamic pages and APIs use `no-store` cache headers so count changes appear on the next request; only `/assets/` files are cached immutably and need a version query when replaced.
+The website stores a destination-specific image URL for every place. All 3,568 canonical dataset place cards use locally stored photographs selected for the named destination and category. Region pages use iconic landmark cover photographs representing each state and union territory. Attribution/source records are in `public/assets/places/sources.json`; verify each file's current license and attribution requirements before a public commercial launch. Google Fonts is optional; system-font fallbacks and coloured backgrounds remain usable offline. Dynamic pages and APIs use `no-store` cache headers so count changes appear on the next request; only `/assets/` files are cached immutably and need a version query when replaced.
 
 ## APIs
 

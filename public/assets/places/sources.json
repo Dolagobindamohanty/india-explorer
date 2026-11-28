@@ -5551,6 +5551,18 @@
     "provider": "Uttar Pradesh Eco-Tourism Development Board (official)",
     "source_page": "https://upecoboard.up.gov.in/dest-images/dest_Betwa_River.jpg"
   },
+  "deogarh-surajpur": {
+    "content_type": "image/jpeg",
+    "creator": "Government of Chhattisgarh — District Surajpur",
+    "download_url": "https://cdn.s3waas.gov.in/s345645a27c4f1adc8a7a835976064a86d/uploads/2018/09/2018100188-576x1024.jpg",
+    "file": "2018100188-576x1024.jpg",
+    "license": "Government of Chhattisgarh — District Surajpur (see source page)",
+    "note": "No freely licensed photograph of Deogarh itself could be verified. This shows the premises of the Mahamaya Temple in Surajpur district, not the Deogarh pilgrimage site.",
+    "provider": "Government of Chhattisgarh — District Surajpur",
+    "sha256_download": "247a89d71bf54d97725006118237506ff596aa0e7cd8d8cf626a961759ecdabb",
+    "sha256_local": "247a89d71bf54d97725006118237506ff596aa0e7cd8d8cf626a961759ecdabb",
+    "source_page": "https://surajpur.nic.in/en/gallery/mahamaya-temple/"
+  },
   "deokuli-dham": {
     "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Bihar_Museum_-_Patna_41.jpg/960px-Bihar_Museum_-_Patna_41.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "file": "960px-Bihar_Museum_-_Patna_41.jpg",
