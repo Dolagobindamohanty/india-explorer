@@ -748,6 +748,7 @@ def test_trail_slideshows_are_wired_for_client_routes():
     css = (ASSETS / 'style.css').read_text(encoding='utf-8')
     assert '.circuit-art .hero-art-place-link' in css
     assert '.circuit-visual .hero-art-place-link' in css
+    assert 'touch-action: manipulation' in css
 
 
 def test_traveler_profile_shell_is_present_on_every_page(client):
