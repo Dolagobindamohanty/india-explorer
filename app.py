@@ -801,7 +801,7 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261129-qa4"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261129-qa5"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body data-app="india-explorer" data-server-rendered="true"><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
@@ -820,7 +820,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Spotlight search"><div class="spotlight-input-wrap"><span class="spotlight-icon">⌕</span><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip"><span>Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261129-qa4"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Spotlight search"><div class="spotlight-input-wrap"><span class="spotlight-icon">⌕</span><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip"><span>Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261129-qa5"></script></body></html>'''
 
     def server_place_card(item):
         image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)
@@ -957,9 +957,9 @@ def create_app(database_path=None):
             stops_preview += f' and {stops_count - 3} more'
         if c['slug'] == 'char-dham':
             stops_preview += ' · multi-region — plan separate legs'
-        badge = f'<a class="badge" href="/circuit/{escape(c["slug"], quote=True)}">🧭 {escape(c["duration"])}</a>'
+        badge = f'<a class="badge" href="/circuit/{escape(c["slug"], quote=True)}">🧭 {stops_count} stops</a>'
         art = picture_slideshow_html(server_circuit_slides(c), 'art circuit-art', f'{c["name"]} trail photo slideshow', badge=badge)
-        return f'''<article class="card circuit-card">{art}<div class="card-body"><div class="meta">Trail · {stops_count} curated stops · {escape(c['best_season'])}</div><h2><a href="/circuit/{escape(c['slug'])}">{escape(c['name'])} <span class="arrow">↗</span></a></h2><p>{escape(c['description'])}</p><div class="circuit-route-preview"><strong>Stops:</strong> {stops_preview}</div><div class="card-bottom"><span>🗓 Best: {escape(c['best_season'])}</span><a class="button secondary compact" href="/circuit/{escape(c['slug'])}">Explore trail ↗</a></div></div></article>'''
+        return f'''<article class="card circuit-card">{art}<div class="card-body"><div class="meta">Trail · {stops_count} curated stops</div><h2><a href="/circuit/{escape(c['slug'])}">{escape(c['name'])} <span class="arrow">↗</span></a></h2><p>{escape(c['description'])}</p><div class="circuit-route-preview"><strong>Stops:</strong> {stops_preview}</div><div class="card-bottom"><span>Confirm route details locally</span><a class="button secondary compact" href="/circuit/{escape(c['slug'])}">Explore trail ↗</a></div></div></article>'''
 
     def month_tabs_html(active_month=None):
         tabs = [f'<a href="/festivals" class="month-tab {"active" if active_month is None else ""}">All Months</a>']
@@ -1247,81 +1247,23 @@ def create_app(database_path=None):
         c = api_circuit(slug)
         stops_html = []
         for s in c['stops']:
-            stops_html.append(f'''<div class="timeline-stop"><div class="stop-badge">Stop {s['stop_order']}</div><div class="stop-content"><h3><a href="/place/{escape(s['slug'])}">{escape(s['name'])} ↗</a></h3><div class="meta">{escape(s['district'])} · {escape(s['state'])} · {escape(s['category'].title())}</div><p>{escape(s['description'])}</p><div class="stop-note">💡 <strong>Trail note:</strong> {escape(s['notes'])}</div><div class="stop-note">🚆 <strong>Getting there:</strong> {escape(s['how_to_reach'] or 'Check locally for current transport guidance.')}</div></div></div>''')
-        header_html = f'''<header class="region-header"><div class="region-header-top"><span class="region-badge-pill">Curated Trail · {escape(c['duration'])}</span></div><h1 class="region-title">{escape(c['name'])}</h1><p class="region-lead">{escape(c['tagline'])}</p><div class="region-meta-bar"><span class="region-meta-item">🗓 Best season: <strong>{escape(c['best_season'])}</strong></span><span class="region-meta-item">🧭 <strong>{len(c['stops'])}</strong> curated stops</span><span class="region-meta-item">⏱ <strong>{escape(c['duration'])}</strong></span></div></header>'''
+            stops_html.append(f'''<div class="timeline-stop"><div class="stop-badge">Stop {s['stop_order']}</div><div class="stop-content"><h3><a href="/place/{escape(s['slug'])}">{escape(s['name'])} ↗</a></h3><div class="meta">{escape(s['district'])} · {escape(s['state'])} · {escape(s['category'].title())}</div><p>{escape(s['description'])}</p><div class="stop-note">💡 <strong>Trail note:</strong> {escape(s['notes'])}</div><div class="stop-note">🚆 <strong>Getting there:</strong> Check locally for current transport guidance.</div></div></div>''')
+        header_html = f'''<header class="region-header"><div class="region-header-top"><span class="region-badge-pill">Curated Trail</span></div><h1 class="region-title">{escape(c['name'])}</h1><p class="region-lead">{escape(c['tagline'])}</p><div class="region-meta-bar"><span class="region-meta-item">🧭 <strong>{len(c['stops'])}</strong> curated stops</span><span class="region-meta-item">Confirm route details locally</span></div></header>'''
         visual_badge = f'<span class="region-visual-caption">📍 {escape(c["name"])} · {len(c["stops"])} stops</span>'
         visual_html = picture_slideshow_html(server_circuit_slides(c), 'region-visual circuit-visual', f'{c["name"]} trail photo slideshow', badge=visual_badge)
 
-        trail_logistics = {
-            'golden-triangle': {
-                'transport': 'Vande Bharat / Gatimaan Express rail & Yamuna Expressway taxis',
-                'budget': '₹18,000–₹35,000 per person (mid-range stays, monument tickets & express rail)',
-                'pace': '5–6 Days · Fast rail transit between capitals',
-            },
-            'rajasthan-desert-trail': {
-                'transport': 'AC Sleeper Express rail & private highway taxi hire',
-                'budget': '₹20,000–₹38,000 per person (heritage havelis, camel safari & monument passes)',
-                'pace': '5–6 Days · Overnight desert rail from Jaipur',
-            },
-            'kalinga-coastal-odisha': {
-                'transport': 'Marine Drive taxi, coastal express rail & Chilika motorized boat',
-                'budget': '₹14,000–₹25,000 per person (beachfront stays, seafood & lagoon boat hire)',
-                'pace': '4–5 Days · Relaxed coastal exploration',
-            },
-            'sikkim-himalayan-ascent': {
-                'transport': 'High-clearance 4WD / SUV with Sikkim Protected Area Permits',
-                'budget': '₹25,000–₹45,000 per person (mountain taxi, alpine permits & eco-resorts)',
-                'pace': '6–7 Days · High-altitude acclimation recommended',
-            },
-            'tripura-royal-rock-art': {
-                'transport': 'Agartala city taxi, local cabs & unpaved hill-road vehicles',
-                'budget': '₹12,000–₹22,000 per person (palace entries, boat rides & local guides)',
-                'pace': '4–5 Days · Quiet northeast heritage route',
-            },
-            'goa-colonial-coastal': {
-                'transport': 'Self-drive rental car, two-wheeler scooter or local taxi network',
-                'budget': '₹15,000–₹28,000 per person (beach shacks, heritage Latin Quarter stays)',
-                'pace': '4–5 Days · Flexible coastal hops',
-            },
-            'kerala-backwaters-and-coast': {
-                'transport': 'State ferry, private houseboat / shikara boat & local auto-rickshaws',
-                'budget': '₹16,000–₹32,000 per person (traditional houseboat night & coastal dining)',
-                'pace': '3–4 Days · Gentle waterway cruising',
-            },
-            'spiti-valley-expedition': {
-                'transport': 'Sturdy 4x4 high-clearance SUV with experienced mountain driver',
-                'budget': '₹28,000–₹50,000 per person (homestays, oxygen canister & mountain fuel)',
-                'pace': '7–9 Days · Gradual mountain pass ascents',
-            },
-            'char-dham': {
-                'transport': 'Plan four separate legs: Badrinath via Jolly Grant Airport or Rishikesh rail, Dwarka via rail or Porbandar/Jamnagar airports, Puri via Odisha road and rail, and Rameswaram via buses from major Tamil Nadu cities. No shrine-to-shrine through route is asserted.',
-                'budget': 'Illustrative only — plan each regional pilgrimage separately.',
-                'pace': 'Thematic collection — plan each shrine separately.',
-            },
-            'chota-char-dham-uttarakhand': {
-                'transport': 'Check locally for the current Himalayan road route, seasonal opening and any registration requirements.',
-                'budget': 'Not estimated — confirm current transport, stay and permit costs locally.',
-                'pace': 'Seasonal yatra — confirm current route and opening locally.',
-            },
-            'tropical-island-corals': {
-                'transport': 'Check locally for current ferry and island road arrangements; there is no rail link to the Andamans.',
-                'budget': 'Not estimated — confirm current ferry, stay and activity costs locally.',
-                'pace': '5–6 Days · Allow buffer time for ferry schedules.',
-            },
-            'lakshadweep-atolls': {
-                'transport': 'Fly from Kochi to Agatti, then continue by helicopter or vessel; there is no rail or road link to Lakshadweep.',
-                'budget': 'Not estimated — confirm current flight, vessel, stay and activity costs locally.',
-                'pace': '4–5 Days · Allow buffer time for vessel and weather disruptions.',
-            },
+        route_notes = {
+            'char-dham': 'Plan four separate legs: Badrinath via Jolly Grant Airport or Rishikesh rail, Dwarka via rail or Porbandar/Jamnagar airports, Puri via Odisha road and rail, and Rameswaram via buses from major Tamil Nadu cities. No shrine-to-shrine through route is asserted.',
+            'chota-char-dham-uttarakhand': 'Check locally for the current Himalayan road route, seasonal opening and any registration requirements.',
+            'tropical-island-corals': 'Check locally for current ferry and island road arrangements; there is no rail link to the Andamans.',
+            'lakshadweep-atolls': 'Fly from Kochi to Agatti, then continue by helicopter or vessel; there is no rail or road link to Lakshadweep.',
         }
-        logistics = trail_logistics.get(slug, {
-            'transport': 'Transport not documented for this trail. Check each stop’s Getting there note and confirm current routes with the linked source.',
-            'budget': 'Not estimated — confirm current costs with local operators.',
-            'pace': f'{c["duration"]} · Plan transit between stops ahead of time',
-        })
-        estimate_note = '<p class="muted">Editorial guidance only; confirm current fares, schedules and access with the linked sources.</p>'
+        transport_note = route_notes.get(
+            slug,
+            'Confirm current transport options with the linked official sources before travel.',
+        )
         validation_note = '<p class="notice">Route distances, road conditions, travel times, seasonal closures and transport options have not been validated; confirm them with official sources before travel.</p>'
-        logistics_html = f'''<div class="trail-logistics-bar"><div class="trail-logistics-card"><span class="logistics-icon">🚆</span><div><strong>Suggested Transport</strong><p>{escape(logistics['transport'])}</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">💳</span><div><strong>Estimated Trip Budget</strong><p>{escape(logistics['budget'])}</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">⏱</span><div><strong>Suggested Pace</strong><p>{escape(logistics['pace'])}</p></div></div></div>{estimate_note}'''
+        logistics_html = f'''<div class="trail-logistics-bar"><div class="trail-logistics-card"><span class="logistics-icon">🚆</span><div><strong>Transport</strong><p>{escape(transport_note)}</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">💳</span><div><strong>Trip costs</strong><p>Not estimated — confirm current costs with local operators.</p></div></div><div class="trail-logistics-card"><span class="logistics-icon">⏱</span><div><strong>Pace</strong><p>Not estimated — plan the pace of this trail locally.</p></div></div></div><p class="muted">Confirm current routes, costs, schedules and access with the linked official sources before travel.</p>'''
 
         char_dham_html = ''
         if slug == 'char-dham':

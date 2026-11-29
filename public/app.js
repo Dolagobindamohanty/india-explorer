@@ -684,14 +684,14 @@ async function circuitsPage() {
   const circuits = await api('circuits');
   return `${breadcrumb([['Curated travel circuits']])}<p class="eyebrow">Themed journeys</p><h1>Curated travel trails.</h1><p class="lead">Follow hand-crafted routes connecting iconic landmarks, sacred heritage, clifftop sea bastions, and high Himalayan valleys across India.</p><div class="cards two">${circuits.map(c => `
     <article class="card circuit-card">
-      ${circuitSlideshowHtml(c, 'art circuit-art', `<a class="badge" href="/circuit/${esc(c.slug)}">🧭 ${esc(c.duration)}</a>`)}
+      ${circuitSlideshowHtml(c, 'art circuit-art', `<a class="badge" href="/circuit/${esc(c.slug)}">🧭 ${c.stops.length} stops</a>`)}
       <div class="card-body">
-        <div class="meta">Trail · ${c.stops.length} curated stops · ${esc(c.best_season)}</div>
+        <div class="meta">Trail · ${c.stops.length} curated stops</div>
         <h3><a href="/circuit/${esc(c.slug)}">${esc(c.name)} <span class="arrow">↗</span></a></h3>
         <p>${esc(c.description)}</p>
         <div class="circuit-route-preview"><strong>Stops:</strong> ${c.stops.slice(0, 3).map(s => esc(s.name)).join(' → ')}${c.stops.length > 3 ? ` and ${c.stops.length - 3} more` : ''}${c.slug === 'char-dham' ? ' · multi-region — plan separate legs' : ''}</div>
         <div class="card-bottom">
-          <span>🗓 Best: ${esc(c.best_season)}</span>
+          <span>Confirm route details locally</span>
           <a class="button secondary compact" href="/circuit/${esc(c.slug)}">Explore trail ↗</a>
         </div>
       </div>
@@ -716,12 +716,11 @@ function charDhamShrinesHtml(c) {
 
 async function circuitPage(slug) {
   const c = await api('circuits/' + encodeURIComponent(slug));
-  const headerHtml = `<header class="region-header"><div class="region-header-top"><span class="region-badge-pill">Curated Trail · ${esc(c.duration)}</span></div><h1 class="region-title">${esc(c.name)}</h1><p class="region-lead">${esc(c.tagline)}</p><div class="region-meta-bar"><span class="region-meta-item">🗓 Best season: <strong>${esc(c.best_season)}</strong></span><span class="region-meta-item">🧭 <strong>${c.stops.length}</strong> curated stops</span><span class="region-meta-item">⏱ <strong>${esc(c.duration)}</strong></span></div></header>`;
+  const headerHtml = `<header class="region-header"><div class="region-header-top"><span class="region-badge-pill">Curated Trail</span></div><h1 class="region-title">${esc(c.name)}</h1><p class="region-lead">${esc(c.tagline)}</p><div class="region-meta-bar"><span class="region-meta-item">🧭 <strong>${c.stops.length}</strong> curated stops</span><span class="region-meta-item">Confirm route details locally</span></div></header>`;
   const visualHtml = circuitSlideshowHtml(c, 'region-visual circuit-visual', `<span class="region-visual-caption">📍 ${esc(c.name)} · ${c.stops.length} stops</span>`);
   return `${breadcrumb([['Travel trails', '/circuits'], [c.name]])}${headerHtml}${visualHtml}
     <div class="circuit-detail-header">
-      <div class="circuit-meta-pill"><strong>Duration:</strong> ${esc(c.duration)}</div>
-      <div class="circuit-meta-pill"><strong>Best season:</strong> ${esc(c.best_season)}</div>
+      <div class="circuit-meta-pill"><strong>Route details:</strong> confirm locally</div>
       <div class="circuit-meta-pill"><strong>Stops:</strong> ${c.stops.length} destinations</div>
     </div>
     <p class="lead">${esc(c.description)}</p>
@@ -738,7 +737,7 @@ async function circuitPage(slug) {
               <div class="meta">${esc(s.district)} · ${esc(s.state)} · ${esc(s.category.toUpperCase())}</div>
               <p>${esc(s.description)}</p>
               <div class="stop-note">💡 <strong>Trail note:</strong> ${esc(s.notes)}</div>
-              <div class="stop-note">🚆 <strong>Getting there:</strong> ${esc(s.how_to_reach || 'Check locally for current transport guidance.')}</div>
+              <div class="stop-note">🚆 <strong>Getting there:</strong> Check locally for current transport guidance.</div>
             </div>
           </div>
         `).join('')}

@@ -1326,7 +1326,7 @@ def test_audit_fixes_and_structured_data(client):
     assert 'og:image' in trails
 
     char_dham = client.get('/circuit/char-dham').text
-    assert 'Thematic collection — plan each shrine separately' in char_dham
+    assert 'Not estimated' in char_dham
     assert 'No shrine-to-shrine through route is asserted.' in char_dham
     assert 'multi-region — plan separate legs' in client.get('/circuits').text
     assert '<h1 class="region-title">Char Dham</h1>' in char_dham
@@ -1373,8 +1373,13 @@ def test_audit_fixes_and_structured_data(client):
     assert 'no rail or road link' in client.get('/circuit/lakshadweep-atolls').text
 
     circuit = client.get('/circuit/golden-triangle').text
-    assert 'Suggested Transport' in circuit
-    assert 'Estimated Trip Budget' in circuit
+    assert 'Transport' in circuit
+    assert 'Trip costs' in circuit
+    assert 'Not estimated' in circuit
+    assert 'Estimated Trip Budget' not in circuit
+    assert '5–6 Days' not in circuit
+    assert 'Best season' not in circuit
+    assert '₹' not in circuit
     assert 'Route distances, road conditions, travel times, seasonal closures and transport options have not been validated' in circuit
     assert 'circuit-leaflet-map' in circuit
     assert '"@type": "TouristTrip"' in circuit
