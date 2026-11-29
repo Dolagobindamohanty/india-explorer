@@ -1444,7 +1444,8 @@ function initCircuitMap() {
       iconSize: [26, 26],
       iconAnchor: [13, 13]
     });
-    const marker = L.marker([s.lat, s.lon], { icon: stopIcon }).addTo(circuitMapInstance);
+    // Markers are visual; the stop list below provides the keyboard-accessible route to each place.
+    const marker = L.marker([s.lat, s.lon], { icon: stopIcon, keyboard: false }).addTo(circuitMapInstance);
     const popupContent = `
       <div class="map-popup-card">
         <img src="${s.image_url}" alt="${esc(s.name)}">

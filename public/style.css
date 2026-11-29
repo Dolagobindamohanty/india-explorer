@@ -207,6 +207,9 @@ body[data-theme="dark"] .back-to-top:hover {
   color: var(--muted);
   font-weight: 500;
   transition: color 0.2s ease;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .footer-links a:hover {
@@ -278,6 +281,13 @@ body[data-theme="dark"] nav span {
 }
 
 .nav-links {
+  align-items: center;
+}
+
+/* Keep primary navigation controls at least 24px high for touch targeting. */
+.nav-links a, .nav-links button {
+  min-height: 24px;
+  display: inline-flex;
   align-items: center;
 }
 
@@ -1115,6 +1125,11 @@ body[data-theme="dark"] .filters .button:hover {
   color: var(--muted);
   margin-bottom: 30px;
   font-weight: 500;
+}
+
+/* Inline padding enlarges the tap area without changing the line box. */
+.breadcrumb a {
+  padding: 6px 0;
 }
 
 .districts {
@@ -2314,6 +2329,10 @@ body[data-theme="dark"] .prerender-links a {
   margin: 0 0 6px;
 }
 
+.stop-content h3 a, .card h3 a {
+  padding: 2px 0;
+}
+
 .stop-note {
   margin-top: 10px;
   padding: 10px 14px;
@@ -2372,6 +2391,10 @@ body[data-theme="dark"] .view-toggle.active {
 .explore-leaflet-map {
   width: 100%;
   height: 560px;
+}
+
+.leaflet-control-attribution a {
+  padding: 6px 0;
 }
 
 .map-popup-card {
@@ -3386,6 +3409,7 @@ body[data-theme="dark"] .profile-list li a {
   width: 100%;
   max-width: 170px;
   font-size: 11px;
+  min-height: 24px;
 }
 
 .profile-avatar-hint,
