@@ -2,6 +2,7 @@ import io
 import json
 import sqlite3
 import re
+import urllib.parse
 from datetime import date
 from collections import Counter
 from pathlib import Path
@@ -469,6 +470,37 @@ def test_festival_dates_are_labelled_by_status(client, monkeypatch):
     november = client.get('/festivals?month=11').text
     assert '"startDate": "2026-11-08"' not in november
     assert '"startDate": "2026-11-01"' in november
+
+
+def test_festival_source_links_are_labelled_by_kind(client):
+    festivals = client.get('/api/festivals').json()
+    assert all('source_label' in f and 'source_kind' in f for f in festivals)
+    by_id = {f['id']: f for f in festivals}
+    assert by_id[1]['source_kind'] == 'official_festival'
+    assert by_id[1]['source_label'] == 'Official festival page ↗'
+    assert by_id[1]['source_url'].endswith('/onam-festival')
+    retained = [f for f in festivals if f['source_kind'] == 'state_tourism']
+    assert retained
+    assert all(f['source_label'] == 'State tourism site ↗' for f in retained)
+    assert all(
+        urllib.parse.urlparse(f['source_url']).path.rstrip('/') in ('', '/festivals', '/festival')
+        for f in retained
+    )
+    festivals_page = client.get('/festivals').text
+    assert 'State tourism site ↗' in festivals_page
+    assert 'general portal, not a festival-specific announcement' in festivals_page
+    script = (ASSETS / 'app.js').read_text(encoding='utf-8')
+    assert 'general portal, not a festival-specific announcement' in script
+    assert "state_tourism: 'State tourism site ↗'" in script
+    assert 'festivalSourceLabel(f)' in script
+
+
+def test_footer_and_spotlight_counts_match_places(client):
+    places = client.get('/healthz').json()['places']
+    for path in ('/', '/explore', '/about'):
+        html = client.get(path).text
+        assert f'{places} detailed places' in html, path
+        assert f'all {places} destinations' in html, path
 
 
 @pytest.mark.parametrize('url', ['/api/places?month=13', '/api/festivals?month=0'])
@@ -1343,8 +1375,11 @@ def test_audit_fixes_and_structured_data(client):
     circuit = client.get('/circuit/golden-triangle').text
     assert 'Suggested Transport' in circuit
     assert 'Estimated Trip Budget' in circuit
+    assert 'Route distances, road conditions, travel times, seasonal closures and transport options have not been validated' in circuit
     assert 'circuit-leaflet-map' in circuit
     assert '"@type": "TouristTrip"' in circuit
+    app_js = (ASSETS / 'app.js').read_text(encoding='utf-8')
+    assert 'Route distances, road conditions, travel times, seasonal closures and transport options have not been validated' in app_js
 
     area = client.get('/area').text
     assert 'state-sort-select' in area

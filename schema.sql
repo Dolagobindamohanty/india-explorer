@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS festivals (
     description TEXT NOT NULL,
     date_type TEXT NOT NULL CHECK(date_type IN ('fixed', 'lunar', 'seasonal', 'varies_annually')),
     source_url TEXT NOT NULL,
+    source_kind TEXT NOT NULL DEFAULT '',
     last_verified_at TEXT
 );
 -- Festivals can span several districts. Months can cross the year boundary.

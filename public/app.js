@@ -297,10 +297,17 @@ function regionCard(r, kind) {
 function cards(items) { return items.length ? `<div class="cards">${items.map(placeCard).join('')}</div>` : '<p class="empty">No places match yet. Try another month or filter. Our pilot directory is still small.</p>'; }
 function skeletonCards(count = 3) { return `<div class="cards skeleton-cards">${Array.from({length: count}, () => '<div class="skeleton-card"><div class="skeleton skeleton-image"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>').join('')}</div>`; }
 function categoryChips() { return categories.map(([value, icon, label]) => `<a class="category-chip" href="/explore?category=${value}"><span>${icon}</span>${label}</a>`).join(''); }
+const FESTIVAL_SOURCE_LABELS = {
+  official_festival: 'Official festival page ↗',
+  official_announcement: 'Official announcement ↗',
+  reference: 'Reference ↗',
+  state_tourism: 'State tourism site ↗'
+};
+function festivalSourceLabel(f) { return f.source_label || FESTIVAL_SOURCE_LABELS[f.source_kind || ''] || 'Source ↗'; }
 function festivalCards(items) {
   return items.length ? `<div class="cards two">${items.map(f => {
     const locations = (f.districts || []).map(d => `<span class="festival-location">📍 <strong>${esc(d.state || '')}</strong>: <a href="/district/${esc(d.slug)}">${esc(d.name)}</a></span>`).join(' ');
-    const sourceLink = f.source_url ? `<a class="source" href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : '';
+    const sourceLink = f.source_url ? `<a class="source" href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">${esc(festivalSourceLabel(f))}</a>` : '';
     const dateLabel = f.date_label || 'Recurring seasonal window; exact dates not announced';
     return `<article class="card festival-card"><div class="card-body"><div class="meta">${locations || '<span class="festival-location">📍 Pan-India</span>'}</div><h3>${esc(f.name)}</h3><p>${esc(f.description)}</p><div class="card-bottom"><span>🗓 ${esc(dateLabel)}</span>${sourceLink}</div></div></article>`;
   }).join('')}</div>` : '<p class="empty">No festivals recorded for this selection yet.</p>';
@@ -718,7 +725,7 @@ async function circuitPage(slug) {
       <div class="circuit-meta-pill"><strong>Stops:</strong> ${c.stops.length} destinations</div>
     </div>
     <p class="lead">${esc(c.description)}</p>
-    <p class="notice">Trail notes and “Getting there” lines are editorial guidance; confirm current routes with the linked sources.</p>
+    <p class="notice">Trail notes and “Getting there” lines are editorial guidance. Route distances, road conditions, travel times, seasonal closures and transport options have not been validated; confirm them with official sources before travel.</p>
     ${charDhamShrinesHtml(c)}
     <section class="section">
       <h2>Itinerary & stops</h2>
@@ -1004,7 +1011,7 @@ async function festivalsPage(selectedMonth) {
   const activeTitle = (monthNum && monthNum >= 1 && monthNum <= 12) ? `Festivals in ${months[monthNum - 1]}` : 'Festivals Across India';
   const activeHeading = (monthNum && monthNum >= 1 && monthNum <= 12) ? `Festivals in ${months[monthNum - 1]}.` : 'Celebrations across India.';
   const tabs = `<nav class="month-selector-tabs" aria-label="Filter festivals by month"><a href="/festivals" class="month-tab ${!monthNum ? 'active' : ''}">All Months</a>${months.map((m, i) => `<a href="/festivals?month=${i + 1}" class="month-tab ${monthNum === (i + 1) ? 'active' : ''}">${m.slice(0, 3)}</a>`).join('')}</nav>`;
-  const notice = '<p class="notice">Festival months represent recurring seasonal windows. Always verify exact dates, venues and schedules with official state tourism authorities.</p>';
+  const notice = '<p class="notice">Festival months represent recurring seasonal windows. Always verify exact dates, venues and schedules with the linked source. Links labelled “State tourism site” lead to a general portal, not a festival-specific announcement.</p>';
   return `${breadcrumb([['Festival calendar']])}<p class="eyebrow">${activeTitle}</p><h1>${activeHeading}</h1><p class="lead">Select a month to explore vibrant traditional festivals, fairs and celebrations across Indian states and districts.</p>${tabs}${notice}<p><strong>${festList.length}</strong> celebrations found across India</p>${festivalCards(festList)}`;
 }
 
