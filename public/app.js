@@ -5,6 +5,15 @@ const categories = [
   ['spiritual', '🙏', 'Spiritual'], ['culture', '🎨', 'Culture'], ['wildlife', '🦁', 'Wildlife'],
   ['adventure', '🧗', 'Adventure'], ['landmark', '🏟', 'Landmarks']
 ];
+// Area-style records are not single-sight attractions; keep them explicitly labelled.
+const localityBadgeLabels = {
+  'town-and-regional-attraction': 'Town / locality', 'local-attraction': 'Locality / area',
+  'city': 'City / town', 'hill-station': 'Hill station', 'attraction': 'Attraction / area'
+};
+const localityFilterLabels = {
+  'town-and-regional-attraction': '🏙 Towns & localities', 'local-attraction': '🏙 Localities & areas',
+  'city': '🏙 Cities & towns', 'hill-station': '⛰ Hill stations', 'attraction': '📍 General attractions'
+};
 const shortMonth = n => months[n - 1].slice(0, 3);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallbackImage = state => state ? `/assets/states/${state}.jpg` : '/assets/state-cover.svg';
@@ -258,10 +267,18 @@ function updateThemeButtons() {
   }
   updateProfileThemeLabel();
 }
-function categoryLabel(value) { return categories.find(item => item[0] === value)?.[2] || value || 'Destination'; }
+function categoryLabel(value) { return categories.find(item => item[0] === value)?.[2] || localityBadgeLabels[value] || value || 'Destination'; }
 function saveButton(p) { return `<button class="save" data-save="${esc(p.slug)}" aria-pressed="${saved.has(p.slug)}" aria-label="Save ${esc(p.name)}">${saved.has(p.slug) ? '♥ Saved' : '♡ Save'}</button>`; }
+function collapseAddressRepeats(address) {
+  const parts = [];
+  address.split(',').forEach(part => {
+    const cleaned = part.trim();
+    if (cleaned && (!parts.length || cleaned.toLowerCase() !== parts[parts.length - 1].toLowerCase())) parts.push(cleaned);
+  });
+  return parts.join(', ');
+}
 function displayLocation(p) {
-  const address = (p.address || '').trim();
+  const address = collapseAddressRepeats((p.address || '').trim());
   if (address && !/^Check locally\b/i.test(address)) return address;
   const district = (p.district || '').trim();
   const state = (p.state || '').trim();
@@ -493,7 +510,11 @@ async function home() {
 function categoryFilterHtml(placesList) {
   if (placesList.length < 4) return '';
   const cats = [...new Set(placesList.map(p => p.category).filter(Boolean))].sort();
-  const catLabels = { heritage: '🏛 Heritage & Monuments', nature: '🌿 Nature & Gardens', culture: '🎨 Culture & City', spiritual: '🙏 Spiritual', beach: '🏖 Beaches' };
+  const catLabels = {
+    heritage: '🏛 Heritage & Monuments', nature: '🌿 Nature & Gardens', culture: '🎨 Culture & City',
+    spiritual: '🙏 Spiritual', beach: '🏖 Beaches', wildlife: '🦁 Wildlife',
+    adventure: '🧗 Adventure', landmark: '🏟 Landmarks', ...localityFilterLabels
+  };
   const pills = [`<button type="button" class="cat-pill active" data-filter="all">All (${placesList.length})</button>`];
   cats.forEach(c => {
     const cnt = placesList.filter(p => p.category === c).length;

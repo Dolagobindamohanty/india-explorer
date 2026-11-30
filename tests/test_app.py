@@ -1120,6 +1120,28 @@ def test_homepage_and_explore_use_the_same_place_count(client):
     assert f'{count} detailed places' in homepage
 
 
+def test_arunachal_state_page_labels_area_records_and_cleans_addresses(client):
+    arunachal = client.get('/api/states/arunachal-pradesh').json()
+    assert len(arunachal['districts']) == 28
+    assert len(arunachal['places']) == 97
+    assert client.get('/api/places/golden-pagoda-namsai').json()['address'] == 'Golden Pagoda, Namsai, Arunachal Pradesh'
+    assert client.get('/api/places/namsai').json()['address'] == 'Namsai, Arunachal Pradesh'
+    assert app_module.collapse_address_repeats('A, A, B') == 'A, B'
+
+    page = client.get('/state/arunachal-pradesh').text
+    assert '<strong>28</strong> administrative districts' in page
+    assert '<strong>97</strong> curated attractions' in page
+    assert len(re.findall(r'<a href="/district/', page)) == 28
+    assert page.count('<article class="card place-card"') == 97
+    assert 'Namsai, Namsai' not in page
+    assert '📍 Golden Pagoda, Namsai, Arunachal Pradesh' in page
+    assert '📍 Namsai, Arunachal Pradesh' in page
+    assert 'Town / locality' in page
+    assert 'Towns & localities' in page
+    assert 'Locality / area' in page
+    assert 'Hill station' in page
+
+
 def test_placeholder_addresses_display_verified_district_and_state(client):
     achabal = client.get('/api/places/achabal-gardens').json()
     assert achabal['address'].startswith('Check locally')
