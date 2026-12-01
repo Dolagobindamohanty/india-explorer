@@ -28,6 +28,20 @@ MONTH_NAMES = ('January', 'February', 'March', 'April', 'May', 'June',
                'July', 'August', 'September', 'October', 'November', 'December')
 IST = timezone(timedelta(hours=5, minutes=30))
 SITE_URL = os.getenv('SITE_URL', 'https://traveling-ketch.vercel.app').rstrip('/')
+UNKNOWN_VALUE = 'Not yet documented.'
+
+
+def is_documented(value):
+    """True when an editorial field has a sourced value rather than a sentinel."""
+    return bool(value) and value.strip() != UNKNOWN_VALUE
+
+
+# District slugs that predate the canonical directory naming.
+DISTRICT_SLUG_ALIASES = {
+    'chandigarh-district': 'chandigarh',
+    'puducherry-district': 'puducherry',
+    'lakshadweep-district': 'lakshadweep',
+}
 
 
 def india_today():
@@ -849,7 +863,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Spotlight search"><div class="spotlight-input-wrap"><span class="spotlight-icon">⌕</span><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip"><span>Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261130-qa3"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261130-qa3"></script></body></html>'''
 
     def server_place_card(item):
         image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)
@@ -863,14 +877,14 @@ def create_app(database_path=None):
             badge = 'UNESCO Tentative List'
         else:
             badge = CATEGORY_BADGE_LABELS.get(item.get('category'), category)
-        fee_text = item.get('entry_fee') or 'No standard entry fee'
-        fee_badge = f'<span class="badge fee-badge">🎟 {escape(fee_text)}</span>'
+        fee_text = item.get('entry_fee') or ''
+        fee_badge = f'<span class="badge fee-badge">🎟 {escape(fee_text)}</span>' if is_documented(fee_text) else ''
         location = display_location(item)
         location_display = f'📍 {escape(location)}' if location else ''
         months = ', '.join(MONTH_NAMES[month - 1] for month in item.get('best_months', []))
         generic_winter_months = {1, 2, 3, 10, 11, 12}
         timing = f'Best in {escape(months)}' if months and set(item.get('best_months', [])) != generic_winter_months else ''
-        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art"><img src="{image_url}" alt="{escape(item['name'])} destination photo" loading="lazy"><span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3><p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
+        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art"><img src="{image_url}" alt="{escape(item['name'])} destination photo" loading="lazy"><span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3><p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" data-name="{escape(item['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
 
     def category_filter_strip(places_list):
         if len(places_list) < 4:
@@ -1022,7 +1036,13 @@ def create_app(database_path=None):
         query = {'q': q, 'state': state, 'month': str(month) if month else '', 'category': category, 'unesco': 'true' if unesco else ''}
         result = query_places(q=q, state=state, month=month, category=category, unesco=unesco)
         places_json = json.dumps([{'slug': p['slug'], 'name': p['name'], 'category': p['category'], 'lat': p['latitude'], 'lon': p['longitude'], 'image_url': p.get('image_url') or fallback_image(p.get('state_slug')), 'district': p['district'], 'state': p['state']} for p in result])
-        content = f'''{breadcrumb_html('Destinations')}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p>{server_filters(query)}<div class="explore-toolbar"><p><strong>{len(result)}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="{escape(places_json, quote=True)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">{server_cards(result)}</div>'''
+        initial = result[:48]
+        remaining = len(result) - len(initial)
+        load_more = ''
+        if remaining > 0:
+            qs = urllib.parse.urlencode({k: v for k, v in query.items() if v})
+            load_more = f'''<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">{len(initial)}</span> of {len(result)} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="{len(initial)}" data-total="{len(result)}" data-query="{escape(qs, quote=True)}">Show more places</button></div>'''
+        content = f'''{breadcrumb_html('Destinations')}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p>{server_filters(query)}<div class="explore-toolbar"><p><strong>{len(result)}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="{escape(places_json, quote=True)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">{server_cards(initial)}</div>{load_more}'''
         return page_document('Explore destinations', content, 'Search Indian destinations by state, season, category and UNESCO designation.', canonical_path='/explore')
 
     def breadcrumb_html(label, parent_label=None, parent_url=None):
@@ -1095,6 +1115,11 @@ def create_app(database_path=None):
 
     @app.get('/district/{slug}', response_class=HTMLResponse)
     def rendered_district(slug: str):
+        # Legacy district slugs carried a redundant "-district" suffix. Redirect
+        # them permanently so old links land on the canonical directory entry.
+        canonical_slug = DISTRICT_SLUG_ALIASES.get(slug)
+        if canonical_slug:
+            return RedirectResponse(f'/district/{canonical_slug}', status_code=301)
         result = one('''SELECT d.*, r.name AS state, r.slug AS state_slug FROM districts d JOIN regions r ON r.id=d.region_id WHERE d.slug=?''', (slug,))
         repair_display_text([result], ('name', 'description', 'food_notes', 'state'))
         result['places'] = enrich_places(rows(place_select + ' WHERE d.id=? GROUP BY p.id ORDER BY p.name', (result['id'],)))
@@ -1145,10 +1170,10 @@ def create_app(database_path=None):
         elif desig == 'tentative_list':
             unesco_badge = f'''<div class="unesco-detail-box"><span class="badge">UNESCO Tentative List</span><p>Nominated on UNESCO’s Tentative List: <a class="source" href="{escape(result['unesco_url'], quote=True)}" target="_blank" rel="noopener noreferrer">{escape(result['heritage_name'])} ↗</a></p></div>'''
 
-        fee_box = f'''<div class="aside-box"><h3>Official Entry Fee</h3><p class="entry-fee-highlight">🎟 <strong>{escape(result['entry_fee'])}</strong></p></div>''' if result.get('entry_fee') else ''
+        fee_box = f'''<div class="aside-box"><h2>Official Entry Fee</h2><p class="entry-fee-highlight">🎟 <strong>{escape(result['entry_fee'])}</strong></p></div>''' if is_documented(result.get('entry_fee')) else ''
         location = display_location(result)
-        addr_box = f'''<div class="aside-box"><h3>Location / Address</h3><p>📍 {escape(location)}</p></div>''' if location else ''
-        fee_pill = f'''<span class="place-meta-item">🎟 <strong>{escape(result["entry_fee"])}</strong></span>''' if result.get('entry_fee') else ''
+        addr_box = f'''<div class="aside-box"><h2>Location / Address</h2><p>📍 {escape(location)}</p></div>''' if location else ''
+        fee_pill = f'''<span class="place-meta-item">🎟 <strong>{escape(result["entry_fee"])}</strong></span>''' if is_documented(result.get('entry_fee')) else ''
         addr_pill = f'''<span class="place-meta-item">📍 {escape(location)}</span>'''
         season_pill = (
             f'''<span class="place-meta-item">🗓 Best in <strong>{escape(months_text)}</strong></span>'''
@@ -1168,7 +1193,7 @@ def create_app(database_path=None):
         accessibility_status = result.get('accessibility_status') or 'unknown'
         accessibility_label = accessibility_labels.get(accessibility_status, 'Not yet documented')
         accessibility_note = escape(result.get('accessibility_notes') or '')
-        accessibility_box = f'''<div class="aside-box"><h3>Accessibility</h3><p><strong>{accessibility_label}</strong></p><p>{accessibility_note or 'Confirm step-free access, ramps and facilities with the official source before travelling.'}</p></div>'''
+        accessibility_box = f'''<div class="aside-box"><h2>Accessibility</h2><p><strong>{accessibility_label}</strong></p><p>{accessibility_note or 'Confirm step-free access, ramps and facilities with the official source before travelling.'}</p></div>'''
 
         accommodation_notes = escape(result.get('accommodation_notes') or '')
         accommodation_box = ''
@@ -1182,15 +1207,15 @@ def create_app(database_path=None):
                 f' Source checked: {escape(result["accommodation_verified_at"])}.'
                 if result.get('accommodation_verified_at') else ''
             )
-            accommodation_box = f'''<div class="aside-box accommodation-box"><h3>Stay information</h3><p>{accommodation_notes}</p><p class="meta">Only details confirmed on the official destination page.{checked}</p>{source_link}</div>'''
+            accommodation_box = f'''<div class="aside-box accommodation-box"><h2>Stay information</h2><p>{accommodation_notes}</p><p class="meta">Only details confirmed on the official destination page.{checked}</p>{source_link}</div>'''
 
         if months_text:
-            season_box = f'''<div class="aside-box"><h3>Best time to visit</h3><p>Curated peak window: <strong>{escape(months_text)}</strong></p>{season_bar_html}<div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>'''
+            season_box = f'''<div class="aside-box"><h2>Best time to visit</h2><p>Curated peak window: <strong>{escape(months_text)}</strong></p>{season_bar_html}<div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>'''
         else:
-            season_box = '<div class="aside-box"><h3>Best time to visit</h3><p>Not yet documented. Check current official or local guidance before travelling.</p></div>'
-        weather_box = f'''<div class="aside-box weather-box" id="weather-box" data-lat="{escape(str(result['latitude']), quote=True)}" data-lon="{escape(str(result['longitude']), quote=True)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>'''
+            season_box = '<div class="aside-box"><h2>Best time to visit</h2><p>Not yet documented. Check current official or local guidance before travelling.</p></div>'
+        weather_box = f'''<div class="aside-box weather-box" id="weather-box" data-lat="{escape(str(result['latitude']), quote=True)}" data-lon="{escape(str(result['longitude']), quote=True)}"><h2>Live weather</h2><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>'''
 
-        header_html = f'''<header class="place-header"><div class="place-header-top"><span class="place-badge-pill">{escape(result['category'].title())}</span><span class="place-region-text"><a href="/state/{escape(result['state_slug'])}">{escape(result['state'])}</a> · <a href="/district/{escape(result['district_slug'])}">{escape(result['district'])}</a></span></div><h1 class="place-page-title">{escape(result['name'])}</h1><div class="place-meta-bar">{addr_pill}{fee_pill}{season_pill}<button class="save" data-save="{escape(result['slug'])}">♡ Save</button></div></header>'''
+        header_html = f'''<header class="place-header"><div class="place-header-top"><span class="place-badge-pill">{escape(result['category'].title())}</span><span class="place-region-text"><a href="/state/{escape(result['state_slug'])}">{escape(result['state'])}</a> · <a href="/district/{escape(result['district_slug'])}">{escape(result['district'])}</a></span></div><h1 class="place-page-title">{escape(result['name'])}</h1><div class="place-meta-bar">{addr_pill}{fee_pill}{season_pill}<button class="save" data-save="{escape(result['slug'])}" data-name="{escape(result['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(result['name'])}">♡ Save</button></div></header>'''
 
         gallery_images = result.get('images', [])
         if len(gallery_images) > 1:
@@ -1205,7 +1230,7 @@ def create_app(database_path=None):
             fallback_img = image_url
             gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{fallback_img}" target="_blank" rel="noopener noreferrer"><img src="{fallback_img}" alt="{escape(result['name'])} destination photo" loading="eager"></a></section>'''
 
-        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h3>How to reach</h3><p>{escape(result['how_to_reach'])}</p><h3>Before you go & practical notes</h3><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}">♡ Save to Favorites</button></div></aside></div><section class="section"><h2>A little further along</h2><p class="muted">Nearby places are sorted by straight-line distance, not road travel time.</p>{server_cards(result['nearby'])}</section>'''
+        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h2>How to reach</h2><p>{escape(result['how_to_reach'])}</p><h2>Before you go &amp; practical notes</h2><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}" data-name="{escape(result['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(result['name'])}">♡ Save</button></div></aside></div><section class="section"><h2>A little further along</h2><p class="muted">Nearby places are sorted by straight-line distance, not road travel time.</p>{server_cards(result['nearby'])}</section>'''
         place_schema = {
             "@context": "https://schema.org",
             "@type": "TouristAttraction",
@@ -1225,7 +1250,7 @@ def create_app(database_path=None):
                 "addressCountry": "IN",
             },
         }
-        if result.get('entry_fee'):
+        if is_documented(result.get('entry_fee')):
             place_schema['isAccessibleForFree'] = any(
                 term in result['entry_fee'].lower()
                 for term in ('free', 'no entry fee', 'nil')
@@ -1468,7 +1493,8 @@ def create_app(database_path=None):
 
     @app.get('/saved', response_class=HTMLResponse)
     def rendered_saved():
-        content = f'''{breadcrumb_html('Saved places')}<p class="eyebrow">Trip planning & favorites</p><h1>Your saved collection.</h1><p class="lead">Save destinations across India as you explore. Turn your collection into a day-by-day travel itinerary, see straight-line distance estimates, and share directly to WhatsApp.</p><div id="saved-itinerary-builder"></div><div id="saved-cards-container"><a class="button" href="/explore">Explore destinations</a></div>'''
+        skeleton = '<div class="cards skeleton-cards" aria-hidden="true">' + ''.join('<div class="skeleton-card"><div class="skeleton skeleton-image"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>' for _ in range(3)) + '</div>'
+        content = f'''{breadcrumb_html('Saved places')}<p class="eyebrow">Trip planning &amp; favorites</p><h1>Your saved collection.</h1><p class="lead">Save destinations across India as you explore. Turn your collection into a day-by-day travel itinerary, see straight-line distance estimates, and share directly to WhatsApp.</p><div id="saved-itinerary-builder"><div class="skeleton skeleton-line" style="height:120px;margin:1rem 0"></div></div><div id="saved-cards-container" style="min-height:320px">{skeleton}</div>'''
         return page_document('Saved places', content, 'Save and revisit destinations while planning your trip across India.', canonical_path='/saved', noindex=True)
 
     @app.get('/area', response_class=HTMLResponse)

@@ -30,6 +30,35 @@ EXCESS_BLANK_LINES = re.compile(r'\n{3,}')
 HTML_ENTITY = re.compile(r'&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);')
 ODD_CHARACTERS = re.compile(r'[\ufeff\u00ad]')
 INDIA_BOUNDS = (6.0, 38.5, 68.0, 98.5)
+UNKNOWN_OBSERVATION = 'Not yet documented.'
+
+# Sentences that assert an unsourced fee, clock schedule, self-verification date
+# or an editorial "ideal duration" are removed instead of being shown as facts.
+UNSOURCED_SENTENCE = re.compile(
+    r'₹|\bRs\.?\s*\d'
+    r'|\b\d{1,2}(?:[:.]\d{2})?\s*(?:AM|PM)\b'
+    r'|\bverif(?:ied|ication)\b|\blast verified\b'
+    r'|\b(?:timings?|visiting hours|opening hours)\b'
+    r'|\b(?:entry fee|entry charges|tickets?|fees?)\b'
+    r'|\b(?:ideal duration|seasonal closure)\b'
+    r'|^\s*(?:open|closed|tickets?)\b'
+    r'|^\s*check (?:locally|local|current)'
+    r'|^\s*confirm (?:locally|local|current)',
+    re.I,
+)
+PLACEHOLDER_GUIDANCE = re.compile(r'^\s*(?:please\s+)?(?:check|confirm)\s+local(?:ly)?\b', re.I | re.S)
+
+
+def clean_observations(value):
+    """Drop unsourced practical claims while keeping useful visiting advice."""
+    if not isinstance(value, str):
+        return value
+    # Avoid splitting on common abbreviations so price/time fragments stay intact.
+    sentences = [part.strip() for part in re.split(r'(?<=[.!?])(?<!\bRs\.)(?<!\bNo\.)(?<!\bSt\.)\s+|\n+', value) if part.strip()]
+    kept = [part for part in sentences if not UNSOURCED_SENTENCE.search(part)]
+    cleaned = ' '.join(kept).strip()
+    return cleaned or (UNKNOWN_OBSERVATION if value.strip() else value)
+
 
 
 def sanitize_text(value):
@@ -138,6 +167,10 @@ def normalize_place(place):
     normalized = dict(place)
     for field in TEXT_FIELDS:
         normalized[field] = normalize_text(normalized.get(field, ''))
+    if PLACEHOLDER_GUIDANCE.match(normalized.get('how_to_reach', '')):
+        normalized['how_to_reach'] = UNKNOWN_OBSERVATION
+    normalized['how_to_reach'] = clean_observations(normalized.get('how_to_reach', ''))
+    normalized['practical_notes'] = clean_observations(normalized.get('practical_notes', ''))
     return normalized
 
 

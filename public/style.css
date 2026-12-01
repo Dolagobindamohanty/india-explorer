@@ -284,9 +284,9 @@ body[data-theme="dark"] nav span {
   align-items: center;
 }
 
-/* Keep primary navigation controls at least 24px high for touch targeting. */
+/* Keep primary navigation controls comfortably tappable. */
 .nav-links a, .nav-links button {
-  min-height: 24px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -321,6 +321,10 @@ body[data-theme="dark"] nav span {
   background: transparent;
   color: var(--ink);
   padding: 5px 9px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 
 .theme-toggle {
@@ -1202,11 +1206,13 @@ body[data-theme="dark"] .festival {
   border: 1px solid var(--line);
 }
 
-.detail h3 {
+.detail h3,
+.detail h2 {
   margin-top: 25px;
 }
 
-.detail aside h3:first-child {
+.detail aside h3:first-child,
+.detail aside h2:first-child {
   margin-top: 0;
 }
 
@@ -2054,7 +2060,7 @@ body[data-theme="dark"] .prerender-links a {
   }
 
   .menu-toggle {
-    display: block;
+    display: inline-flex;
     margin-left: auto;
   }
 
@@ -2079,7 +2085,8 @@ body[data-theme="dark"] .prerender-links a {
   }
 
   .nav-links a, .nav-links button {
-    padding: 11px 8px;
+    min-height: 44px;
+    padding: 12px 10px;
     text-align: left;
   }
 
@@ -2791,14 +2798,14 @@ body[data-theme="dark"] .unesco-detail-box {
   border: none;
   background: var(--surface-2);
   border-radius: 50%;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 16px;
   transition: background 0.2s;
 }
 

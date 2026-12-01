@@ -7,10 +7,51 @@ Each state features its most iconic landmark photograph.
 
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from data_pipeline import load_all_state_datasets, normalize_place
+from data_pipeline import (
+    PLACEHOLDER_GUIDANCE,
+    UNKNOWN_OBSERVATION,
+    clean_observations,
+    load_all_state_datasets,
+    normalize_place,
+)
 
 ROOT = Path(__file__).resolve().parent
+UNKNOWN_VALUE = 'Not yet documented.'
+
+# A source is only labelled as a festival page when the URL itself targets an
+# event. Generic destination, tribe or state-portal pages stay state tourism.
+FESTIVAL_PAGE_TOKENS = (
+    'festival', 'festiv', 'event', 'utsav', 'mela', 'mahotsav', 'samaroh',
+    'parv', 'carnival', 'fair', 'jatra', 'puja', 'jayanti', 'dasara',
+    'dussehra', 'diwali', 'holi', 'onam', 'pongal', 'bihu', 'kumbh',
+    'sangai', 'shirui', 'losar', 'sangken', 'solung', 'dree', 'oriah',
+)
+ANNOUNCEMENT_TOKENS = ('press-release', '/post/', 'news.', 'rajbhavan')
+# Portal home pages and generic event indexes are not festival-specific pages.
+TOURISM_INDEX_PATHS = {
+    '', '/en', '/en/home', '/festivals', '/festival', '/en/festivals', '/en/festival',
+}
+
+
+def festival_source_kind(source_url):
+    """Classify a festival link without inventing festival-specific provenance."""
+    if not source_url:
+        return 'state_tourism'
+    parts = urlsplit(source_url)
+    lowered = source_url.lower()
+    if any(token in lowered for token in ANNOUNCEMENT_TOKENS):
+        return 'official_announcement'
+    path = parts.path.rstrip('/').lower()
+    if path in TOURISM_INDEX_PATHS:
+        return 'state_tourism'
+    target = f'{path}?{parts.query.lower()}'
+    if any(token in target for token in FESTIVAL_PAGE_TOKENS):
+        return 'official_festival'
+    # A destination, tribe or culture page on an official site still documents
+    # the festival's setting, but it is not a festival page or a portal index.
+    return 'reference'
 
 STATE_COVER_IMAGES = {
     'odisha': '/assets/states/odisha.jpg',
@@ -258,8 +299,8 @@ def seed(db):
         (22, 33, 'Srinagar', 'srinagar', 'The summer capital of Jammu and Kashmir, set in the heart of the Kashmir Valley along the Jhelum River. Renowned for Dal Lake and Nigeen Lake with their iconic wooden houseboats and gliding shikaras, the tiered terraces of Mughal Gardens (Shalimar, Nishat, Chashme Shahi), the hilltop Shankaracharya Temple, and the historic wooden Jamia Masjid and Shah-e-Hamadan shrines in the old city.', 'The legendary royal Kashmiri Wazwan feast: Gushtaba (velvety mutton meatballs in curd gravy), Rista in saffron-chilli gravy, Rogan Josh, Tabak Maaz (crisp fried ribs), alongside pink salty Nun Chai with crisp girda and baqerkhani breads, and aromatic Kahwa tea brewed with saffron and crushed almonds.', 'https://jandktourism.jk.gov.in/'),
         (23, 33, 'Jammu', 'jammu', 'The winter capital of J&K, known as the "City of Temples" situated on the banks of the Tawi River overlooking the Trikuta Hills. Centered around the revered Raghunath Temple complex, the ancient Bahu Fort and its sacred Bawe Wali Mata shrine, the royal Mubarak Mandi Palace blending Rajasthani and European architecture, and the Jammu Ropeway over the Tawi.', 'Authentic Dogra culinary specialties: steaming Rajma Chawal with generous ghee and wild pomegranate anardana chutney, Kaladi Kulcha (indigenous pan-seared salted cheese patty in crusty bread), Ambal (sweet and sour pumpkin curry), and chocolate burfi from Jammu old bazaars.', 'https://jandktourism.jk.gov.in/'),
         (24, 34, 'Leh', 'leh', 'The high-altitude heart of Ladakh, set in the upper Indus River valley at 3,500 metres. Dominated by the 17th-century nine-story Leh Palace, Shanti Stupa, the monumental hilltop Thiksey and Hemis monasteries, the crystal-clear azure waters of Pangong Tso Lake (stretching across the Indo-Tibetan border at 4,350 m), and Khardung La (one of the world\'s highest motorable passes at 5,359 m).', 'Authentic Ladakhi mountain specialties: steaming Skyu (traditional thumb-pressed pasta stew with root vegetables), Thukpa noodle soup, steamed momos with spicy red chilli paste, Tingmo steamed buns, salted Tibetan butter tea (gur gur cha), and sun-dried organic Ladakhi apricots.', 'https://tourism.ladakh.gov.in/'),
-        (25, 36, 'Puducherry', 'puducherry-district', 'The coastal capital and cultural soul of the union territory, formerly known as Pondicherry. Characterized by the French Quarter (White Town) with its mustard-yellow colonial mansions, bougainvillea-draped balconies, and Rue de la Marine promenade, alongside the vibrant Tamil Quarter with traditional thinnai courtyards. Home to the international township of Auroville and the golden sphere of Matrimandir, Sri Aurobindo Ashram, and Paradise Beach.', 'Renowned Franco-Tamil Creole fusion: fresh croissants and baguettes from French bakeries, Poulet Crevette, prawn masala cooked in coconut milk with French herbs, crispy dosas and idlis with filter coffee, and artisan chocolate and gelato.', 'https://tourism.py.gov.in/'),
-        (26, 30, 'Chandigarh', 'chandigarh-district', 'India’s premier planned city, conceived by visionary architect Le Corbusier as a living symbol of modern India. Organized into self-contained grid sectors, Chandigarh is celebrated for Nek Chand\'s world-famous Rock Garden (crafted entirely from recycled urban waste and ceramics), the serene man-made Sukhna Lake framed by the Shivaliks, the fragrant Zakir Hussain Rose Garden (Asia’s largest), and the UNESCO-recognized Capitol Complex.', 'Rich Punjabi and North Indian culinary feasts: legendary butter chicken with crisp garlic naan, creamy dal makhani, chole bhature from Sector 17, makki di roti with sarson ka saag in winter, dahi bhalla, stuffed kulchas, and tall brass tumblers of sweet dry-fruit lassi.', 'https://chandigarhtourism.gov.in/'),
+        (25, 36, 'Puducherry', 'puducherry', 'The coastal capital and cultural soul of the union territory, formerly known as Pondicherry. Characterized by the French Quarter (White Town) with its mustard-yellow colonial mansions, bougainvillea-draped balconies, and Rue de la Marine promenade, alongside the vibrant Tamil Quarter with traditional thinnai courtyards. Home to the international township of Auroville and the golden sphere of Matrimandir, Sri Aurobindo Ashram, and Paradise Beach.', 'Renowned Franco-Tamil Creole fusion: fresh croissants and baguettes from French bakeries, Poulet Crevette, prawn masala cooked in coconut milk with French herbs, crispy dosas and idlis with filter coffee, and artisan chocolate and gelato.', 'https://tourism.py.gov.in/'),
+        (26, 30, 'Chandigarh', 'chandigarh', 'India’s premier planned city, conceived by visionary architect Le Corbusier as a living symbol of modern India. Organized into self-contained grid sectors, Chandigarh is celebrated for Nek Chand\'s world-famous Rock Garden (crafted entirely from recycled urban waste and ceramics), the serene man-made Sukhna Lake framed by the Shivaliks, the fragrant Zakir Hussain Rose Garden (Asia’s largest), and the UNESCO-recognized Capitol Complex.', 'Rich Punjabi and North Indian culinary feasts: legendary butter chicken with crisp garlic naan, creamy dal makhani, chole bhature from Sector 17, makki di roti with sarson ka saag in winter, dahi bhalla, stuffed kulchas, and tall brass tumblers of sweet dry-fruit lassi.', 'https://chandigarhtourism.gov.in/'),
         (27, 21, 'Puri', 'puri', 'Home to the sacred Shree Jagannath Temple, the ancient Sun Temple at nearby Konark, and sweeping Bay of Bengal beaches. One of India’s four holy Char Dham pilgrimage sites, famous worldwide for the grand Rath Yatra.', 'Taste Mahaprasad from the Jagannath Temple’s Anand Bazar (dalma, kanika rice, besara), crisp Puri khaja, rasabali, and fresh coastal seafood.', 'https://odishatourism.gov.in/content/tourism/en/discover/districts/puri.html'),
         (28, 21, 'Khordha', 'khordha', 'Encompassing Bhubaneswar—the City of Temples—with over 500 historic shrines including Lingaraj and Mukteshwar, alongside the ancient rock-cut caves of Udayagiri & Khandagiri and Ashoka’s edicts at Dhauli Hill.', 'Savour authentic Odia cuisine: dalma, pakhala bhata with badi chura, chhena poda (baked cheese cake), rasagola, and street delicacies.', 'https://odishatourism.gov.in/content/tourism/en/discover/districts/khurdha.html'),
         (29, 23, 'Gangtok', 'gangtok', 'Surrounding the capital town on a forested Himalayan ridge, Gangtok district is the cultural and administrative hub of Sikkim. Known for sweeping views of Mount Kangchenjunga, the Namgyal Institute of Tibetology, bustling MG Marg, Enchey Monastery, and the sacred high-altitude alpine lake of Tsomgo leading to the historic Silk Route at Nathu La.', 'Try authentic steamed momos with fiery dalle khursani chili paste, hearty thukpa noodle soup, sha phaley (crispy beef or chicken stuffed pastry), fermented gundruk jhol, chhurpi soup with fiddlehead ferns (ningro), and warming tongba (fermented millet beer in wooden casks).', 'https://www.sikkimtourism.gov.in/'),
@@ -328,7 +369,7 @@ def seed(db):
         (89, 34, 'Nubra', 'nubra', 'The "Valley of Flowers" in northern Ladakh, where the Shyok and Nubra rivers meet at 3,048 m. Famous for the white cold-desert sand dunes of Hunder where shaggy double-humped Bactrian camels roam (legacy of the ancient Silk Route), the magnificent 14th-century Diskit Monastery crowned by a 32-metre statue of Maitreya Buddha, and the hot sulphur springs of Panamik.', 'Fresh local sea-buckthorn juice, steamed momos, vegetable thenthuk, Tibetan butter tea, and locally harvested buckwheat pancakes.', 'https://tourism.ladakh.gov.in/'),
         (90, 34, 'Zanskar', 'zanskar', 'One of the most remote, pristine trans-Himalayan valleys on Earth, cradled between the Great Himalayan and Zanskar ranges at 3,600 m. Celebrated for the legendary Chadar Trek across the frozen Zanskar River in winter, cliff-hanging gompas like the 11th-century Phuktal Monastery (built directly into a massive limestone cave mouth), Karsha Monastery, and majestic vistas of Mount Gumbok Rangan.', 'High-altitude nomadic fare: Tsampa porridge, dried yak cheese cubes (chhurpi), hot butter tea, potato momos, and hearty vegetable stews.', 'https://tourism.ladakh.gov.in/'),
         # Lakshadweep (region 35)
-        (91, 35, 'Lakshadweep District', 'lakshadweep-district', 'An idyllic tropical union territory in the Arabian Sea consisting of 36 coral atolls, emerald lagoons, and white-sand beaches. Spans the administrative capital Kavaratti with its Marine Aquarium and ornate Ujra Mosque, the picture-perfect teardrop atoll of Bangaram, Agatti Island with its airstrip extending directly into the lagoon, and Kadmat Island\'s world-class scuba diving reef.', 'Coastal island culinary heritage with Maldivian and Kerala influences: fresh tuna curry cooked in rich coconut milk and curry leaves, spicy octopus fry, fried fish with grated coconut, crispy appams, tender coconut water, and sweet coconut jaggery halwa.', 'https://lakshadweep.gov.in/tourism'),
+        (91, 35, 'Lakshadweep', 'lakshadweep', 'An idyllic tropical union territory in the Arabian Sea consisting of 36 coral atolls, emerald lagoons, and white-sand beaches. Spans the administrative capital Kavaratti with its Marine Aquarium and ornate Ujra Mosque, the picture-perfect teardrop atoll of Bangaram, Agatti Island with its airstrip extending directly into the lagoon, and Kadmat Island\'s world-class scuba diving reef.', 'Coastal island culinary heritage with Maldivian and Kerala influences: fresh tuna curry cooked in rich coconut milk and curry leaves, spicy octopus fry, fried fish with grated coconut, crispy appams, tender coconut water, and sweet coconut jaggery halwa.', 'https://lakshadweep.gov.in/tourism'),
         # Puducherry (region 36)
         (92, 36, 'Karaikal', 'karaikal', 'A historic port enclave on the Coromandel Coast surrounded by Tamil Nadu\'s Nagapattinam district. Famed for the revered 6th-century Karaikal Ammaiyar Temple (dedicated to one of the 63 Nayanmar Shaivite saints), the sacred Saneeswara temple at Thirunallar, sandy beaches along the Arasalar River estuary, and vibrant fishing harbors.', 'Traditional coastal Tamil Chettinad and Chola seafood: fiery crab pepper fry, nethili meen varuval (crispy anchovies), prawn thokku, and soft parottas with spicy salna.', 'https://tourism.py.gov.in/'),
         (93, 36, 'Mahe', 'mahe', 'A charming coastal enclave of just 9 square kilometers situated on the Malabar Coast of the Arabian Sea, surrounded on three sides by Kerala\'s Kannur district. Bisected by the scenic Mahe River (Mayyazhi), it features French-era riverside walkways, the historic St. Teresa’s Church (renowned for the annual Mahe Feast), and tranquil coastal viewpoints.', 'Distinctive Malabar-French coastal dishes: Thalassery-style chicken biryani, spicy mussel fry (kallummakkaya), fish pollichathu wrapped in banana leaves, flaky Malabar parottas, and sweet banana unnakai.', 'https://tourism.py.gov.in/'),
@@ -585,6 +626,16 @@ def seed(db):
         (p[0], district_ids_by_slug.get(place_district_slugs.get(p[2], ''), p[1]), *p[2:])
         for p in places
     ]
+    # Legacy editorial rows carry the same unsourced schedule/fee/verification
+    # claims as the imported datasets; clean them on the way into the database.
+    places = [
+        (
+            p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7],
+            UNKNOWN_OBSERVATION if PLACEHOLDER_GUIDANCE.match(p[8] or '') else clean_observations(p[8]),
+            clean_observations(p[9]), *p[10:],
+        )
+        for p in places
+    ]
     if canonical_extra:
         canonical_slugs_by_state = {}
         for op in canonical_extra:
@@ -729,73 +780,76 @@ def seed(db):
         db.execute('DELETE FROM festival_districts WHERE district_id=?', (stray[0],))
         db.execute('DELETE FROM districts WHERE id=?', (stray[0],))
 
-    place_extra_data = {
-        'rock-garden-chandigarh': ('₹30 Adults, ₹10 Children', 'Sector 1, Chandigarh'),
-        'sukhna-lake': ('Free entry (Boating: ₹100–₹400)', 'Sector 1, Chandigarh'),
-        'capitol-complex-open-hand': ('Free (Visitor pass with ID)', 'Sector 1, Chandigarh'),
-        'rose-garden-chandigarh': ('Free', 'Sector 16, Chandigarh'),
-        'leisure-valley-chandigarh': ('Free', 'Sector 10 to 16, Chandigarh'),
-        'garden-of-fragrance': ('Free', 'Sector 36, Chandigarh'),
-        'hibiscus-garden': ('Free', 'Sector 36, Chandigarh'),
-        'garden-of-palms': ('Free', 'Sector 42, Chandigarh'),
-        'topiary-park': ('Free', 'Sector 35, Chandigarh'),
-        'terrace-garden-chandigarh': ('Free', 'Sector 33, Chandigarh'),
-        'shanti-kunj': ('Free', 'Sector 16, Chandigarh'),
-        'bougainvillea-garden': ('Free', 'Sector 3, Chandigarh'),
-        'war-memorial-chandigarh': ('Free', 'Bougainvillea Garden, Sector 3, Chandigarh'),
-        'sector-17-plaza': ('Free', 'Sector 17, Chandigarh'),
-        'government-museum-art-gallery': ('₹30', 'Sector 10, Chandigarh'),
-        'natural-history-museum-chandigarh': ('₹30', 'Sector 10, Chandigarh'),
-        'chandigarh-architecture-museum': ('₹10', 'Sector 10, Chandigarh'),
-        'iaf-heritage-centre-chandigarh': ('₹50', 'Sector 18, Chandigarh'),
-        'le-corbusier-centre-chandigarh': ('₹20', 'Sector 19, Chandigarh'),
-        'maison-jeanneret': ('₹10', 'Sector 5, Chandigarh'),
-        'garden-of-silence': ('Free', 'Sukhna Lake East End, Sector 1, Chandigarh'),
-        'japanese-garden-chandigarh': ('Free', 'Sector 31, Chandigarh'),
-        'butterfly-park-chandigarh': ('Free', 'Sector 26, Chandigarh'),
-        'taj-mahal': ('₹50 Indians, ₹1100 Foreigners', 'Dharmapuri, Tajganj, Agra'),
-        'amber-fort': ('₹100 Indians, ₹500 Foreigners', 'Devisinghpura, Amer, Jaipur'),
-        'jantar-mantar': ('₹50 Indians, ₹200 Foreigners', 'Gangori Bazaar, Pink City, Jaipur'),
-        'qutub-minar': ('₹50 Indians, ₹550 Foreigners', 'Mehrauli, South Delhi'),
-        'humayuns-tomb': ('₹40 Indians, ₹600 Foreigners', 'Mathura Road, Nizamuddin East, New Delhi'),
-        'red-fort-delhi': ('₹50 Indians, ₹550 Foreigners', 'Netaji Subhash Marg, Chandni Chowk, Delhi'),
-        'konark-sun-temple': ('₹40 Indians, ₹600 Foreigners', 'Konark, Puri District, Odisha'),
-        'puri-jagannath-temple': ('Free (Inner sanctum)', 'Bada Danda, Puri, Odisha'),
-        'lingaraj-temple': ('Free', 'Old Town, Bhubaneswar, Odisha'),
-        'basilica-bom-jesus': ('Free', 'Old Goa Road, Bainguinim, Goa'),
-        'aguada-fort': ('₹25 Indians, ₹300 Foreigners', 'Aguada Fort Rd, Candolim, Goa'),
-        'dhauli-shanti-stupa': ('Free (Sound & light show ₹25)', 'Dhauli Hills, Bhubaneswar, Khordha'),
-        'udayagiri-khandagiri-caves': ('₹25 Indians, ₹300 Foreigners', 'Khandagiri, Bhubaneswar, Khordha'),
-        'mukteswara-temple': ('Free', 'Old Town, Bhubaneswar, Khordha'),
-        'rajarani-temple': ('₹25 Indians, ₹300 Foreigners', 'Tankapani Road, Old Town, Bhubaneswar, Khordha'),
-        'nandankanan-zoological-park': ('₹50 Adults, ₹10 Children', 'Nandankanan, Bhubaneswar, Khordha'),
-        'raghurajpur-craft-village': ('Free', 'Raghurajpur Heritage Village, Puri District'),
-        'pipili': ('Free', 'Pipili Bazaar, NH-316, Puri District'),
-        'puri-golden-beach': ('₹20–₹50 (Blue Flag zone facilities)', 'Marine Drive Road, Puri'),
-        'chandrabhaga-beach': ('Free', 'Konark Marine Drive, Puri District'),
-        'bhitarkanika-national-park': ('₹40 Indians, ₹500 Foreigners', 'Rajnagar / Dangmal, Kendrapara District'),
-        'similipal-national-park': ('₹100 Indians, ₹1000 Foreigners', 'Baripada / Jashipur, Mayurbhanj District'),
-        'barabati-fort': ('Free', 'Bidanasi, Cuttack'),
-        'ratnagiri-monastery': ('₹25 Indians, ₹300 Foreigners', 'Ratnagiri, Jajpur District'),
-        'deomali-hills': ('Free', 'Doliamba, Koraput District'),
-        'duduma-waterfall': ('Free', 'Machkund, Koraput District'),
-        'gupteswar-cave': ('Free', 'Ramagiri Forest, Koraput District'),
-        'padma-sambhava-maha-vihara': ('Free', 'Chandragiri, Gajapati District'),
-        'daringbadi-hill-station': ('Free', 'Daringbadi, Kandhamal District'),
-        'gopalpur-sea-beach': ('Free (Lighthouse ₹10)', 'Gopalpur-on-Sea, Ganjam District'),
-        'tara-tarini-temple': ('Free (Ropeway ₹70)', 'Purushottampur, Ganjam District'),
-        'hirakud-dam': ('₹10–₹20 for observation towers', 'Hirakud, Sambalpur District'),
-        'maa-samaleswari-temple': ('Free', 'Raypada, Sambalpur'),
-        'chandipur-beach': ('Free', 'Chandipur, Balasore District'),
-        'satkosia-gorge': ('₹40 per person', 'Tikarpada / Badmul, Nayagarh & Angul Districts'),
-        'colva-beach': ('Free', 'Colva, Salcete, South Goa'),
-        'cotigao-wildlife-sanctuary': ('~₹20–₹60 forest entry', 'NH-66, Canacona, Kushavati District'),
+    place_address_data = {
+        'rock-garden-chandigarh': 'Sector 1, Chandigarh',
+        'sukhna-lake': 'Sector 1, Chandigarh',
+        'capitol-complex-open-hand': 'Sector 1, Chandigarh',
+        'rose-garden-chandigarh': 'Sector 16, Chandigarh',
+        'leisure-valley-chandigarh': 'Sector 10 to 16, Chandigarh',
+        'garden-of-fragrance': 'Sector 36, Chandigarh',
+        'hibiscus-garden': 'Sector 36, Chandigarh',
+        'garden-of-palms': 'Sector 42, Chandigarh',
+        'topiary-park': 'Sector 35, Chandigarh',
+        'terrace-garden-chandigarh': 'Sector 33, Chandigarh',
+        'shanti-kunj': 'Sector 16, Chandigarh',
+        'bougainvillea-garden': 'Sector 3, Chandigarh',
+        'war-memorial-chandigarh': 'Bougainvillea Garden, Sector 3, Chandigarh',
+        'sector-17-plaza': 'Sector 17, Chandigarh',
+        'government-museum-art-gallery': 'Sector 10, Chandigarh',
+        'natural-history-museum-chandigarh': 'Sector 10, Chandigarh',
+        'chandigarh-architecture-museum': 'Sector 10, Chandigarh',
+        'iaf-heritage-centre-chandigarh': 'Sector 18, Chandigarh',
+        'le-corbusier-centre-chandigarh': 'Sector 19, Chandigarh',
+        'maison-jeanneret': 'Sector 5, Chandigarh',
+        'garden-of-silence': 'Sukhna Lake East End, Sector 1, Chandigarh',
+        'japanese-garden-chandigarh': 'Sector 31, Chandigarh',
+        'butterfly-park-chandigarh': 'Sector 26, Chandigarh',
+        'taj-mahal': 'Dharmapuri, Tajganj, Agra',
+        'amber-fort': 'Devisinghpura, Amer, Jaipur',
+        'jantar-mantar': 'Gangori Bazaar, Pink City, Jaipur',
+        'qutub-minar': 'Mehrauli, South Delhi',
+        'humayuns-tomb': 'Mathura Road, Nizamuddin East, New Delhi',
+        'red-fort-delhi': 'Netaji Subhash Marg, Chandni Chowk, Delhi',
+        'konark-sun-temple': 'Konark, Puri District, Odisha',
+        'puri-jagannath-temple': 'Bada Danda, Puri, Odisha',
+        'lingaraj-temple': 'Old Town, Bhubaneswar, Odisha',
+        'basilica-bom-jesus': 'Old Goa Road, Bainguinim, Goa',
+        'aguada-fort': 'Aguada Fort Rd, Candolim, Goa',
+        'dhauli-shanti-stupa': 'Dhauli Hills, Bhubaneswar, Khordha',
+        'udayagiri-khandagiri-caves': 'Khandagiri, Bhubaneswar, Khordha',
+        'mukteswara-temple': 'Old Town, Bhubaneswar, Khordha',
+        'rajarani-temple': 'Tankapani Road, Old Town, Bhubaneswar, Khordha',
+        'nandankanan-zoological-park': 'Nandankanan, Bhubaneswar, Khordha',
+        'raghurajpur-craft-village': 'Raghurajpur Heritage Village, Puri District',
+        'pipili': 'Pipili Bazaar, NH-316, Puri District',
+        'puri-golden-beach': 'Marine Drive Road, Puri',
+        'chandrabhaga-beach': 'Konark Marine Drive, Puri District',
+        'bhitarkanika-national-park': 'Rajnagar / Dangmal, Kendrapara District',
+        'similipal-national-park': 'Baripada / Jashipur, Mayurbhanj District',
+        'barabati-fort': 'Bidanasi, Cuttack',
+        'ratnagiri-monastery': 'Ratnagiri, Jajpur District',
+        'deomali-hills': 'Doliamba, Koraput District',
+        'duduma-waterfall': 'Machkund, Koraput District',
+        'gupteswar-cave': 'Ramagiri Forest, Koraput District',
+        'padma-sambhava-maha-vihara': 'Chandragiri, Gajapati District',
+        'daringbadi-hill-station': 'Daringbadi, Kandhamal District',
+        'gopalpur-sea-beach': 'Gopalpur-on-Sea, Ganjam District',
+        'tara-tarini-temple': 'Purushottampur, Ganjam District',
+        'hirakud-dam': 'Hirakud, Sambalpur District',
+        'maa-samaleswari-temple': 'Raypada, Sambalpur',
+        'chandipur-beach': 'Chandipur, Balasore District',
+        'satkosia-gorge': 'Tikarpada / Badmul, Nayagarh & Angul Districts',
+        'colva-beach': 'Colva, Salcete, South Goa',
+        'cotigao-wildlife-sanctuary': 'NH-66, Canacona, Kushavati District',
     }
     if canonical_extra:
         for op in canonical_extra:
-            place_extra_data[op['slug']] = (op.get('entry_fee', ''), op.get('address', ''))
-    for slug, (fee, addr) in place_extra_data.items():
-        db.execute('UPDATE places SET entry_fee=?, address=? WHERE slug=?', (fee, addr, slug))
+            place_address_data[op['slug']] = op.get('address', '')
+    # Entry fees stay undocumented unless the dataset itself carries a source;
+    # the previous hand-curated fee table is deliberately gone.
+    for slug, addr in place_address_data.items():
+        db.execute('UPDATE places SET entry_fee=?, address=? WHERE slug=?', (UNKNOWN_VALUE, addr, slug))
+    db.execute("UPDATE places SET entry_fee=? WHERE entry_fee=''", (UNKNOWN_VALUE,))
     # Goa notified its third district, Kushavati (headquarters: Quepem), on 31 December 2025,
     # carved from the Canacona, Quepem, Sanguem and Dharbandora talukas of South Goa.
     # Re-home sights inside the new district and correct the Ponda shrines, which are in
@@ -852,85 +906,10 @@ def seed(db):
                 ),
             )
 
-    custom_months = {
-        50: [7, 8, 9],  # Chandratal Lake: strictly late June/July to mid-September
-        48: [6, 7, 8, 9, 10],  # Rohtang Pass: June to October
-        34: [4, 5, 10, 11],  # Gurudongmar Lake: April, May, October, November
-        35: [4, 5, 6, 10, 11],  # Yumthang Valley: spring blooms and autumn
-        38: [4, 5, 10, 11],  # Khangchendzonga NP: trekking windows
-        12: [10, 11, 12, 1, 2, 3, 4, 5],  # Dudhsagar: dry/jeep safari season
-        69: [5, 6, 7, 8, 9, 10],  # Pangong Tso: summer/autumn
-        68: [4, 5, 6, 7, 8, 9, 10],  # Thiksey Monastery
-        70: [5, 6, 7, 8, 9, 10],  # Diskit Monastery
-        65: [12, 1, 2, 3, 4, 5, 6],  # Gulmarg Gondola: snow + meadow
-        64: [4, 5, 6, 7, 8, 9, 10],  # Dal Lake
-        67: [4, 5, 6, 9, 10],  # Martand Sun Temple
-        58: [10, 11, 12, 1, 2, 3, 4],  # Radhanagar Beach
-        57: [10, 11, 12, 1, 2, 3, 4],  # Cellular Jail
-        71: [10, 11, 12, 1, 2, 3, 4, 5],  # Bangaram Atoll
-        66: [3, 4, 5, 9, 10, 11],  # Vaishno Devi
-        91: [4, 5, 6, 7, 8, 9, 10],  # Pahalgam
-        92: [4, 5, 6, 7, 8, 9, 10],  # Shankaracharya Temple
-        93: [5, 6, 7, 8, 9, 10],  # Sonamarg
-        94: [4, 5, 6, 7, 8, 9, 10, 11],  # Nishat & Shalimar Gardens
-        95: [4, 5, 6, 7, 8, 9, 10],  # Leh Palace & Shanti Stupa
-        96: [4, 5, 6, 7, 8, 9, 10],  # Sangam Confluence
-        97: [5, 6, 7, 8, 9, 10],  # Khardung La Pass
-        98: [5, 6, 7, 8, 9, 10],  # Hemis Monastery
-        78: [10, 11, 12, 1, 2, 3, 4],  # Ross Island
-        79: [10, 11, 12, 1, 2, 3, 4],  # Elephant Beach
-        80: [10, 11, 12, 1, 2, 3, 4],  # Baratang Caves
-        82: [12, 1, 2, 3],  # Rose Garden Chandigarh blooming season
-        99: [10, 11, 12, 1, 2, 3, 4, 5],  # Agatti
-        100: [10, 11, 12, 1, 2, 3, 4, 5],  # Kavaratti
-        101: [10, 11, 12, 1, 2, 3, 4, 5],  # Kadmat
-        # Slug keys survive district and place-ID renumbering. Numeric IDs above
-        # are retained only for historical reference and are no longer applied.
-        'chandratal-lake': [7, 8, 9],
-        'rohtang-pass': [6, 7, 8, 9, 10],
-        'gurudongmar-lake': [4, 5, 10, 11],
-        'yumthang-valley': [4, 5, 6, 10, 11],
-        'khangchendzonga-national-park': [4, 5, 10, 11],
-        'dudhsagar-falls': [10, 11, 12, 1, 2, 3, 4, 5],
-        'pangong-tso': [5, 6, 7, 8, 9, 10],
-        'thiksey-monastery': [4, 5, 6, 7, 8, 9, 10],
-        'diskit-monastery': [5, 6, 7, 8, 9, 10],
-        'gulmarg-gondola': [12, 1, 2, 3, 4, 5, 6],
-        'dal-lake': [4, 5, 6, 7, 8, 9, 10],
-        'martand-sun-temple': [4, 5, 6, 9, 10],
-        'radhanagar-beach': [10, 11, 12, 1, 2, 3, 4],
-        'cellular-jail': [10, 11, 12, 1, 2, 3, 4],
-        'bangaram-atoll': [10, 11, 12, 1, 2, 3, 4, 5],
-        'vaishno-devi': [3, 4, 5, 9, 10, 11],
-        'pahalgam-betaab-valley': [4, 5, 6, 7, 8, 9, 10],
-        'shankaracharya-temple': [4, 5, 6, 7, 8, 9, 10],
-        'nishat-shalimar-gardens': [4, 5, 6, 7, 8, 9, 10, 11],
-        'leh-palace': [4, 5, 6, 7, 8, 9, 10],
-        'shanti-stupa': [4, 5, 6, 7, 8, 9, 10],
-        'khardung-la-pass': [5, 6, 7, 8, 9, 10],
-        'hemis-monastery': [5, 6, 7, 8, 9, 10],
-        'ross-and-smith-islands': [10, 11, 12, 1, 2, 3, 4],
-        'elephant-beach': [10, 11, 12, 1, 2, 3, 4],
-        'baratang-island': [10, 11, 12, 1, 2, 3, 4],
-        'rose-garden-chandigarh': [12, 1, 2, 3],
-        'agatti-island-lagoon': [10, 11, 12, 1, 2, 3, 4, 5],
-        'kavaratti-island': [10, 11, 12, 1, 2, 3, 4, 5],
-        'kadmat-island-diving': [10, 11, 12, 1, 2, 3, 4, 5],
-        130: [10, 11, 12, 1, 2, 3, 4],  # Bhitarkanika (closed May 1 to July 31 for crocodile breeding season)
-        131: [11, 12, 1, 2, 3, 4, 5, 6],  # Similipal (closed monsoon)
-        134: [10, 11, 12, 1, 2, 3],  # Deomali (cool winter and spring)
-        135: [9, 10, 11, 12, 1, 2],  # Duduma Waterfall (post-monsoon & winter flow)
-        138: [10, 11, 12, 1, 2, 3],  # Daringbadi winter frost & pine season
-        144: [10, 11, 12, 1, 2, 3, 4, 5],  # Satkosia Gorge (safaris suspended during peak monsoon)
-        # Odisha's seasonal rows are canonical now; retain their windows by slug
-        # after the legacy numeric IDs are retired.
-        'bhitarkanika-national-park': [10, 11, 12, 1, 2, 3, 4],
-        'similipal-national-park': [11, 12, 1, 2, 3, 4, 5, 6],
-        'deomali-hills': [10, 11, 12, 1, 2, 3],
-        'duduma-waterfall': [9, 10, 11, 12, 1, 2],
-        'daringbadi-hill-station': [10, 11, 12, 1, 2, 3],
-        'satkosia-gorge': [10, 11, 12, 1, 2, 3, 4, 5],
-    }
+    # Best-month windows are only published when a field-level source supports
+    # them. No such source is attached to these records, so the editorial
+    # month table is intentionally empty; the UI shows "Not yet documented".
+    custom_months = {}
 
     # A district-level or catch-all winter window is not evidence about an
     # individual waterfall, beach or high-altitude route. Clear rows inherited
@@ -1147,10 +1126,10 @@ def seed(db):
         (38, 'Mandi International Shivratri Fair', 'A weeklong Shivratri fair held every year in February-March in Mandi, the "Varanasi of the Hills". Over 200 village deities arrive in decorated palanquins, with stalls, exhibitions, sporting events and evening cultural programmes.', 'varies_annually', 'https://himachaltourism.gov.in/destination/mandi/', [('himachal-pradesh', 'mandi')], [2, 3]),
         (39, 'Minjar Fair, Chamba', 'Chamba’s main festival, held for a week at the Chaugan ground in July/August when maize silk (‘Minjar’) sprouts. The farming community offers the first Minjar to the River Ravi, with stalls of local crafts and produce and evening cultural performances.', 'seasonal', 'https://himachaltourism.gov.in/destination/chamba/', [('himachal-pradesh', 'chamba')], [7, 8]),
         (40, 'Island Tourism Festival', 'The Andaman and Nicobar Administration hosts this annual festival across the islands. The official tourism site describes dance and drama performances, exhibitions, art displays, aqua sports and parasailing, while Incredible India lists it in January.', 'varies_annually', 'https://tourism.andamannicobar.gov.in/', [('andaman-and-nicobar-islands', 'south-andamans'), ('andaman-and-nicobar-islands', 'north-and-middle-andaman'), ('andaman-and-nicobar-islands', 'nicobars')], [1]),
-        (41, 'Rose Festival, Chandigarh', 'Asia\'s premier floral spectacle held at the Zakir Hussain Rose Garden in Sector 16, showcasing over 825 varieties of roses alongside musical concerts, helicopter rides, and folk competitions.', 'fixed', 'https://chandigarhtourism.gov.in/', [('chandigarh', 'chandigarh-district')], [2]),
+        (41, 'Rose Festival, Chandigarh', 'Asia\'s premier floral spectacle held at the Zakir Hussain Rose Garden in Sector 16, showcasing over 825 varieties of roses alongside musical concerts, helicopter rides, and folk competitions.', 'fixed', 'https://chandigarhtourism.gov.in/', [('chandigarh', 'chandigarh')], [2]),
         (42, 'Festa De Diu', 'Asia’s longest beach festival, running along the shores of Diu. Celebrated with seaside luxury glamping, music concerts, hot air ballooning, and Portuguese heritage walks.', 'varies_annually', 'https://dnhddtourism.in/', [('dadra-and-nagar-haveli-and-daman-and-diu', 'diu')], [12, 1, 2]),
         (43, 'Indira Gandhi Memorial Tulip Festival', 'Incredible India describes the Indira Gandhi Memorial Tulip Garden at the base of the Zabarwan range as Asia’s largest tulip garden, with seven terraces, 48 tulip varieties and spring blooms beside a channel running through the garden.', 'seasonal', 'https://www.incredibleindia.gov.in/en/jammu-and-kashmir/patnitop/tulip-garden', [('jammu-and-kashmir', 'srinagar')], [3, 4]),
-        (45, 'Bastille Day at the French War Memorial', 'Pondicherry Tourism says the French War Memorial on Goubert Avenue is illuminated every year on 14 July, Bastille Day, when visitors pay homage to the soldiers who died in the First World War.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [7]),
+        (45, 'Bastille Day at the French War Memorial', 'Pondicherry Tourism says the French War Memorial on Goubert Avenue is illuminated every year on 14 July, Bastille Day, when visitors pay homage to the soldiers who died in the First World War.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [7]),
         (46, 'Mukteswar Dance Festival', 'A prestigious state cultural festival held in January at the courtyard of the 10th-century Mukteswara Temple in Bhubaneswar, showcasing acclaimed classical Odissi dancers against the illuminated carved stone torana.', 'fixed', 'https://odishatourism.gov.in/en/events', [('odisha', 'khordha')], [1]),
         (47, 'Rajarani Music Festival', 'An extraordinary three-day festival of classical Hindustani and Carnatic music held in January amidst the lush emerald lawns of the 11th-century Rajarani Temple in Bhubaneswar.', 'fixed', 'https://odishatourism.gov.in/en/events', [('odisha', 'khordha')], [1]),
         (48, 'Dhauli-Kalinga Mahotsav', 'A national celebration of Indian classical and martial dance traditions held at the foothills of the historic Dhauli Shanti Stupa, commemorating peace, harmony, and non-violence.', 'fixed', 'https://odishatourism.gov.in/en/events', [('odisha', 'khordha')], [2]),
@@ -1391,15 +1370,15 @@ def seed(db):
         (300, 'Tarpa Dance Festival', 'Incredible India describes this Silvassa tribal gathering as dancers circling a wind-instrument player called a Tarpakar under moonlit skies, with swimming, rangoli, tattoo-making and boat races.', 'varies_annually', 'https://www.incredibleindia.gov.in/en/dadra-and-nagar-haveli-and-daman-and-diu/silvassa/immerse-yourself-in-the-vibrant-arts-and-handicrafts-of-silvassa', [('dadra-and-nagar-haveli-and-daman-and-diu', 'dadra-and-nagar-haveli')], []),
         (301, 'DNH & DD Monsoon Festival', 'The official DNH & DD tourism site lists the 2025 Monsoon Festival from 29 August to 5 September with live music, cultural and dance performances, fireworks, a handicrafts mela, food festival and toy train across the union territory.', 'varies_annually', 'https://dnhddtourism.in/monsoon-event-index-2025', [('dadra-and-nagar-haveli-and-daman-and-diu', 'diu'), ('dadra-and-nagar-haveli-and-daman-and-diu', 'daman'), ('dadra-and-nagar-haveli-and-daman-and-diu', 'dadra-and-nagar-haveli')], [8, 9]),
         (302, 'National Tribal Art & Food Festival', 'Incredible India lists this Silvassa festival each May 1–7, bringing tribal artists from across the nation together with traditional food and craft displays.', 'fixed', 'https://www.incredibleindia.gov.in/en/dadra-and-nagar-haveli-and-daman-and-diu/silvassa/immerse-yourself-in-the-vibrant-arts-and-handicrafts-of-silvassa', [('dadra-and-nagar-haveli-and-daman-and-diu', 'dadra-and-nagar-haveli')], [5]),
-        (303, 'Flower Festival at the Botanical Garden', 'Pondicherry Tourism describes an annual Flower Festival at the Botanical Garden, where the flower beds and landscaped grounds attract visitors from across the country.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], []),
-        (304, 'Immaculate Conception Church Feast', 'Pondicherry Tourism records 8 December as the annual feast of the Immaculate Conception Cathedral, the 300-year-old Puducherry church also known as Samba Kovil.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [12]),
-        (305, 'Christmas at the Basilica of the Sacred Heart', 'Pondicherry Tourism says grand celebrations are organised each year at the Basilica of the Sacred Heart of Jesus on Christmas, alongside New Year and Easter.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [12]),
-        (306, 'Easter at the Basilica of the Sacred Heart', 'Pondicherry Tourism says the Basilica of the Sacred Heart of Jesus holds grand celebrations each year on Easter, alongside New Year and Christmas.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [3, 4]),
-        (307, 'New Year at the Basilica of the Sacred Heart', 'Pondicherry Tourism says the Basilica of the Sacred Heart of Jesus holds grand celebrations each year on New Year, alongside Christmas and Easter.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [1]),
-        (308, 'Vijayadashami Chariot Procession', 'Pondicherry Tourism says that each year during Vijayadashami the idol at Sri Manakula Vinayagar Temple is taken around the city in a golden chariot. The celebration is known as Manakula Vinayagar Koil and draws thousands of devotees.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], []),
-        (309, 'Brahmotsavam Temple Car Festival', 'Pondicherry Tourism describes the annual Brahmotsavam at Sri Gokilambal Thirukameswarar Temple in May and June, when devotees pull a 50-foot chariot of the deity through the streets of Villianur.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [5, 6]),
-        (310, 'Veerampattinam Temple Car Festival', 'Pondicherry Tourism notes that Veerampattinam Beach holds a popular temple car festival each year and highlights August as the time to see it.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry-district')], [8]),
-        (311, 'Ram Navami at Varadharaja Perumal Temple', 'The official temple page says Varadharaja Perumal Temple organises a grand Ram Navami celebration in April, alongside Pavithra, Vaikunta Ekadasi, Kodandaramar, Panguni and Purattasi observances.', 'varies_annually', 'https://pondicherrytourism.co.in/varadharaja-perumal-temple-puducherry', [('puducherry', 'puducherry-district')], [4]),
+        (303, 'Flower Festival at the Botanical Garden', 'Pondicherry Tourism describes an annual Flower Festival at the Botanical Garden, where the flower beds and landscaped grounds attract visitors from across the country.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], []),
+        (304, 'Immaculate Conception Church Feast', 'Pondicherry Tourism records 8 December as the annual feast of the Immaculate Conception Cathedral, the 300-year-old Puducherry church also known as Samba Kovil.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [12]),
+        (305, 'Christmas at the Basilica of the Sacred Heart', 'Pondicherry Tourism says grand celebrations are organised each year at the Basilica of the Sacred Heart of Jesus on Christmas, alongside New Year and Easter.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [12]),
+        (306, 'Easter at the Basilica of the Sacred Heart', 'Pondicherry Tourism says the Basilica of the Sacred Heart of Jesus holds grand celebrations each year on Easter, alongside New Year and Christmas.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [3, 4]),
+        (307, 'New Year at the Basilica of the Sacred Heart', 'Pondicherry Tourism says the Basilica of the Sacred Heart of Jesus holds grand celebrations each year on New Year, alongside Christmas and Easter.', 'fixed', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [1]),
+        (308, 'Vijayadashami Chariot Procession', 'Pondicherry Tourism says that each year during Vijayadashami the idol at Sri Manakula Vinayagar Temple is taken around the city in a golden chariot. The celebration is known as Manakula Vinayagar Koil and draws thousands of devotees.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], []),
+        (309, 'Brahmotsavam Temple Car Festival', 'Pondicherry Tourism describes the annual Brahmotsavam at Sri Gokilambal Thirukameswarar Temple in May and June, when devotees pull a 50-foot chariot of the deity through the streets of Villianur.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [5, 6]),
+        (310, 'Veerampattinam Temple Car Festival', 'Pondicherry Tourism notes that Veerampattinam Beach holds a popular temple car festival each year and highlights August as the time to see it.', 'varies_annually', 'https://pondicherrytourism.co.in/places-to-visit-in-pondicherry', [('puducherry', 'puducherry')], [8]),
+        (311, 'Ram Navami at Varadharaja Perumal Temple', 'The official temple page says Varadharaja Perumal Temple organises a grand Ram Navami celebration in April, alongside Pavithra, Vaikunta Ekadasi, Kodandaramar, Panguni and Purattasi observances.', 'varies_annually', 'https://pondicherrytourism.co.in/varadharaja-perumal-temple-puducherry', [('puducherry', 'puducherry')], [4]),
     ]
 
     def resolve_district_id(region_slug, district_slug):
@@ -1439,6 +1418,13 @@ def seed(db):
                        (source_url, source_kind, festival_id))
         else:
             db.execute('UPDATE festivals SET source_kind=? WHERE id=?', (source_kind, festival_id))
+    # Festivals imported with newer state datasets carry no explicit override.
+    # Label what their existing URL actually points at instead of leaving the
+    # generic "Source" fallback.
+    for festival_id, source_url in db.execute(
+            "SELECT id, source_url FROM festivals WHERE COALESCE(source_kind,'')=''").fetchall():
+        db.execute('UPDATE festivals SET source_kind=? WHERE id=?',
+                   (festival_source_kind(source_url), festival_id))
     # Remove superseded records from earlier imports: a duplicate Mysuru Dasara,
     # a mis-sourced Karnataka "Kumbh Mela" entry, and a misspelled Chhath Puja.
     for retired_id in (56, 60, 152):

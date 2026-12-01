@@ -16,6 +16,12 @@ const localityFilterLabels = {
 };
 const shortMonth = n => months[n - 1].slice(0, 3);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Editorial fields without a field-level source are stored as this sentinel.
+const UNKNOWN_VALUE = 'Not yet documented.';
+const documentedValue = value => {
+  const text = String(value ?? '').trim();
+  return text && text !== UNKNOWN_VALUE ? text : '';
+};
 const fallbackImage = state => state ? `/assets/states/${state}.jpg` : '/assets/state-cover.svg';
 const image = (url, state) => url || fallbackImage(state);
 const readList = key => { try { const data = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(data) ? data.filter(x => typeof x === 'string') : []; } catch { return []; } };
@@ -24,6 +30,19 @@ let recent = readList('india-locally-recent');
 let routeVersion = 0;
 
 function updateCount() { const count = document.querySelector('#saved-count'); if (count) count.textContent = saved.size; }
+function syncSavedButtons(scope = document) {
+  scope.querySelectorAll('[data-save]').forEach(button => {
+    const slug = button.dataset.save;
+    const isSaved = saved.has(slug);
+    const labelName = button.dataset.name
+      || (button.getAttribute('aria-label') || '').replace(/^(Save|Saved|Remove from saved)\s*/i, '').trim()
+      || button.closest('.card, .place-header, article')?.querySelector('h1, h2, h3')?.textContent?.trim()
+      || slug;
+    button.textContent = isSaved ? '♥ Saved' : '♡ Save';
+    button.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+    button.setAttribute('aria-label', `${isSaved ? 'Saved' : 'Save'} ${labelName}`);
+  });
+}
 function saveRecent(slug) {
   recent = [slug, ...recent.filter(item => item !== slug)].slice(0, 5);
   try { localStorage.setItem('india-locally-recent', JSON.stringify(recent)); } catch { /* optional enhancement */ }
@@ -268,7 +287,10 @@ function updateThemeButtons() {
   updateProfileThemeLabel();
 }
 function categoryLabel(value) { return categories.find(item => item[0] === value)?.[2] || localityBadgeLabels[value] || value || 'Destination'; }
-function saveButton(p) { return `<button class="save" data-save="${esc(p.slug)}" aria-pressed="${saved.has(p.slug)}" aria-label="Save ${esc(p.name)}">${saved.has(p.slug) ? '♥ Saved' : '♡ Save'}</button>`; }
+function saveButton(p) {
+  const isSaved = saved.has(p.slug);
+  return `<button class="save" data-save="${esc(p.slug)}" data-name="${esc(p.name)}" aria-pressed="${isSaved}" aria-label="${isSaved ? 'Saved' : 'Save'} ${esc(p.name)}">${isSaved ? '♥ Saved' : '♡ Save'}</button>`;
+}
 function collapseAddressRepeats(address) {
   const parts = [];
   address.split(',').forEach(part => {
@@ -292,15 +314,15 @@ function placeCard(p) {
   else if (p.heritage_designation === 'tentative_list') badge = 'UNESCO Tentative List';
   const placeArtwork = p.image_url || `/assets/places/${p.slug}.jpg`;
   const timing = p.best_months.length ? `Best in ${p.best_months.map(shortMonth).join(' · ')}` : '';
-  const feeText = p.entry_fee ? `🎟 ${esc(p.entry_fee)}` : 'Fee not available';
-  const feeBadge = `<span class="badge fee-badge">${feeText}</span>`;
+  const feeText = documentedValue(p.entry_fee);
+  const feeBadge = feeText ? `<span class="badge fee-badge">🎟 ${esc(feeText)}</span>` : '';
   const accessibilityLabels = { accessible: '♿ Accessible', partial: '♿ Partial access', not_accessible: '♿ Not accessible' };
   const accessibilityBadge = accessibilityLabels[p.accessibility_status]
     ? `<span class="badge accessibility-badge">${accessibilityLabels[p.accessibility_status]}</span>`
     : '';
   const locationText = displayLocation(p);
   const locationDisplay = locationText ? `📍 ${esc(locationText)}` : '';
-  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art" aria-label="Explore ${esc(p.name)}"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
+  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
 }
 function regionCard(r, kind) {
   const initials = r.name.split(/\s+/).map(word => word[0]).slice(0, 2).join('');
@@ -359,7 +381,7 @@ async function loadPlaceWeather(box) {
   if (loading) loading.textContent = 'Checking current conditions…';
   try {
     const weather = await api(`weather?lat=${encodeURIComponent(box.dataset.lat)}&lon=${encodeURIComponent(box.dataset.lon)}`);
-    box.innerHTML = '<h3>Live weather</h3>';
+    box.innerHTML = '<h2>Live weather</h2>';
     const current = document.createElement('p');
     current.className = 'weather-current';
     current.textContent = `${weather.condition} · ${weather.temperature_c}°C`;
@@ -394,7 +416,7 @@ async function loadPlaceWeather(box) {
     attribution.appendChild(link);
     box.appendChild(attribution);
   } catch (error) {
-    box.innerHTML = '<h3>Live weather</h3><p class="weather-unavailable">Live conditions are unavailable right now. Seasonal guidance and official travel advice remain above.</p>';
+    box.innerHTML = '<h2>Live weather</h2><p class="weather-unavailable">Live conditions are unavailable right now. Seasonal guidance and official travel advice remain above.</p>';
   }
 }
 
@@ -631,23 +653,23 @@ async function placePage(slug) {
     unescoBox = `<div class="unesco-detail-box"><span class="badge">UNESCO Tentative List</span><p>Nominated on UNESCO’s Tentative List: <a class="source" href="${esc(p.unesco_url)}" target="_blank" rel="noopener noreferrer">${esc(p.heritage_name)} ↗</a></p></div>`;
   }
 
-  const feeBox = p.entry_fee ? `<div class="aside-box"><h3>Official Entry Fee</h3><p class="entry-fee-highlight">🎟 <strong>${esc(p.entry_fee)}</strong></p></div>` : '';
+  const feeBox = documentedValue(p.entry_fee) ? `<div class="aside-box"><h2>Official Entry Fee</h2><p class="entry-fee-highlight">🎟 <strong>${esc(p.entry_fee)}</strong></p></div>` : '';
   const locationText = displayLocation(p);
   const addrBox = locationText ? `<div class="aside-box"><h3>Location / Address</h3><p>📍 ${esc(locationText)}</p></div>` : '';
   const accessibilityLabels = { accessible: 'Wheelchair accessible', partial: 'Partial / assisted access', not_accessible: 'Not wheelchair accessible', unknown: 'Not yet documented' };
   const accessibilityStatus = p.accessibility_status || 'unknown';
   const accessibilityLabel = accessibilityLabels[accessibilityStatus] || 'Not yet documented';
-  const accessibilityBox = `<div class="aside-box"><h3>Accessibility</h3><p><strong>${esc(accessibilityLabel)}</strong></p><p>${esc(p.accessibility_notes || 'Confirm step-free access, ramps and facilities with the official source before travelling.')}</p></div>`;
-  const accommodationBox = p.accommodation_notes ? `<div class="aside-box accommodation-box"><h3>Stay information</h3><p>${esc(p.accommodation_notes)}</p><p class="meta">Only details confirmed on the official destination page.${p.accommodation_verified_at ? ` Source checked: ${esc(p.accommodation_verified_at)}.` : ''}</p>${p.accommodation_source_url && p.accommodation_source_url.startsWith('https://') ? `<a class="source" href="${esc(p.accommodation_source_url)}" target="_blank" rel="noopener noreferrer">Stay details on the official page ↗</a>` : ''}</div>` : '';
-  const weatherBox = `<div class="aside-box weather-box" id="weather-box" data-lat="${esc(p.latitude)}" data-lon="${esc(p.longitude)}"><h3>Live weather</h3><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>`;
+  const accessibilityBox = `<div class="aside-box"><h2>Accessibility</h2><p><strong>${esc(accessibilityLabel)}</strong></p><p>${esc(p.accessibility_notes || 'Confirm step-free access, ramps and facilities with the official source before travelling.')}</p></div>`;
+  const accommodationBox = p.accommodation_notes ? `<div class="aside-box accommodation-box"><h2>Stay information</h2><p>${esc(p.accommodation_notes)}</p><p class="meta">Only details confirmed on the official destination page.${p.accommodation_verified_at ? ` Source checked: ${esc(p.accommodation_verified_at)}.` : ''}</p>${p.accommodation_source_url && p.accommodation_source_url.startsWith('https://') ? `<a class="source" href="${esc(p.accommodation_source_url)}" target="_blank" rel="noopener noreferrer">Stay details on the official page ↗</a>` : ''}</div>` : '';
+  const weatherBox = `<div class="aside-box weather-box" id="weather-box" data-lat="${esc(p.latitude)}" data-lon="${esc(p.longitude)}"><h2>Live weather</h2><p class="weather-loading">Checking current conditions…</p><p class="meta">Current conditions and a short forecast only; seasonal guidance is listed separately.</p></div>`;
   const imgUrl = p.image_url || fallbackImage(p.state_slug);
-  const feePill = p.entry_fee ? `<span class="place-meta-item">🎟 <strong>${esc(p.entry_fee)}</strong></span>` : '';
+  const feePill = documentedValue(p.entry_fee) ? `<span class="place-meta-item">🎟 <strong>${esc(p.entry_fee)}</strong></span>` : '';
   const addrPill = `<span class="place-meta-item">📍 ${esc(locationText)}</span>`;
   const monthsText = p.best_months && p.best_months.length ? p.best_months.map(n => months[n-1]).join(', ') : '';
   const seasonPill = monthsText ? `<span class="place-meta-item">🗓 Best in <strong>${esc(monthsText)}</strong></span>` : '<span class="place-meta-item">🗓 Seasonal guidance: Not yet documented</span>';
   const seasonBox = monthsText
-    ? `<div class="aside-box"><h3>Best time to visit</h3><p>Curated peak window: <strong>${esc(monthsText)}</strong></p><div class="season-pill-strip">${monthPills}</div><div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>`
-    : '<div class="aside-box"><h3>Best time to visit</h3><p>Not yet documented. Check current official or local guidance before travelling.</p></div>';
+    ? `<div class="aside-box"><h2>Best time to visit</h2><p>Curated peak window: <strong>${esc(monthsText)}</strong></p><div class="season-pill-strip">${monthPills}</div><div class="season-legend"><span class="legend-dot best"></span> Curated peak window <span class="legend-dot off"></span> Outside that window</div></div>`
+    : '<div class="aside-box"><h2>Best time to visit</h2><p>Not yet documented. Check current official or local guidance before travelling.</p></div>';
 
   const placeHeader = `<header class="place-header"><div class="place-header-top"><span class="place-badge-pill">${esc(categoryLabel(p.category))}</span><span class="place-region-text"><a href="/state/${esc(p.state_slug)}">${esc(p.state)}</a> · <a href="/district/${esc(p.district_slug)}">${esc(p.district)}</a></span></div><h1 class="place-page-title">${esc(p.name)}</h1><div class="place-meta-bar">${addrPill}${feePill}${seasonPill}<button class="save" data-save="${esc(p.slug)}">♡ Save</button></div></header>`;
 
@@ -661,22 +683,68 @@ async function placePage(slug) {
     const mainImg = galleryImages[0];
     gallery = `<section class="place-gallery place-gallery-single" aria-label="Photo of ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(mainImg.image_url)}" alt="${esc(mainImg.alt_text)}" loading="eager"></a></section>`;
   }
-  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h3>How to reach</h3><p>${esc(p.how_to_reach)}</p><h3>Before you go & practical notes</h3><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h3>Coordinates</h3><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section>`;
+  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h2>How to reach</h2><p>${esc(p.how_to_reach)}</p><h2>Before you go &amp; practical notes</h2><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section>`;
 }
+let exploreAllPlaces = [];
+const EXPLORE_BATCH = 48;
+
+function renderExploreBatch(offset = 0) {
+  const slice = exploreAllPlaces.slice(offset, offset + EXPLORE_BATCH);
+  return slice.map(placeCard).join('');
+}
+
+function initExploreLoadMore() {
+  const btn = document.getElementById('explore-load-more-btn');
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  btn.addEventListener('click', async () => {
+    const grid = document.getElementById('explore-grid-container');
+    if (!grid) return;
+    let offset = parseInt(btn.dataset.offset || '0', 10);
+    if (exploreAllPlaces.length) {
+      grid.insertAdjacentHTML('beforeend', renderExploreBatch(offset));
+      offset += EXPLORE_BATCH;
+    } else {
+      const query = btn.dataset.query || '';
+      const qs = query ? `?${query}&offset=${offset}&limit=${EXPLORE_BATCH}` : `?offset=${offset}&limit=${EXPLORE_BATCH}`;
+      btn.disabled = true;
+      btn.textContent = 'Loading…';
+      try {
+        const batch = await api(`places${qs}`);
+        grid.insertAdjacentHTML('beforeend', cards(batch));
+        offset += batch.length;
+        if (batch.length < EXPLORE_BATCH) { btn.closest('.explore-load-more')?.remove(); return; }
+      } catch {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+        return;
+      }
+    }
+    btn.dataset.offset = String(offset);
+    btn.textContent = 'Show more places';
+    btn.disabled = false;
+    syncSavedButtons(grid);
+    const shown = document.getElementById('explore-shown-count');
+    if (shown) shown.textContent = String(Math.min(offset, exploreAllPlaces.length || offset));
+    const total = parseInt(btn.dataset.total || '0', 10);
+    if ((exploreAllPlaces.length && offset >= exploreAllPlaces.length) || (total && offset >= total)) {
+      btn.closest('.explore-load-more')?.remove();
+    }
+  });
+}
+
 async function explorePage(query) {
   const params = new URLSearchParams(query || '');
   const [states, places] = await Promise.all([api('states'), api('places?' + params)]);
+  exploreAllPlaces = places;
   const placesJson = JSON.stringify(places.map(p => ({
-    slug: p.slug,
-    name: p.name,
-    category: p.category,
-    lat: p.latitude,
-    lon: p.longitude,
-    image_url: p.image_url || fallbackImage(p.state_slug),
-    district: p.district,
-    state: p.state
+    slug: p.slug, name: p.name, category: p.category, lat: p.latitude, lon: p.longitude,
+    image_url: p.image_url || fallbackImage(p.state_slug), district: p.district, state: p.state
   })));
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(places)}</div>`;
+  const initial = places.slice(0, EXPLORE_BATCH);
+  const remaining = places.length - initial.length;
+  const loadMore = remaining > 0 ? `<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">${initial.length}</span> of ${places.length} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="${initial.length}" data-total="${places.length}">Show more places</button></div>` : '';
+  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
 }
 
 function circuitSlides(c) {
@@ -1579,13 +1647,15 @@ async function route() {
     if (!type) renderPersonalisedRow();
     if (type === 'saved') { renderProfile(); initSavedMap(); wireSavedBackup(); initTripPlanner(); }
     if (type === 'place') initPlaceEnhancements();
-    if (type === 'explore') initExploreMap();
+    if (type === 'explore') { initExploreMap(); initExploreLoadMore(); }
     if (type === 'area') initAreaFilter();
     if (type === 'state' || type === 'district') initCategoryFilterStrip();
   } catch (error) {
     if (version !== routeVersion) return;
     root.innerHTML = `<div class="error-state"><h1>A small detour.</h1><p role="alert">${esc(error.message)}</p><a class="button" href="/">Back to exploring</a></div>`;
   }
+  syncSavedButtons();
+  updateCount();
   window.scrollTo(0,0);
 }
 
@@ -1594,23 +1664,38 @@ let cachedPlaces = null;
 let cachedStates = null;
 let cachedFestivals = null;
 let cachedFood = null;
+let spotlightDataPromise = null;
+
+function spotlightDataReady() {
+  return !!(cachedPlaces && cachedStates && cachedFestivals && cachedFood);
+}
 
 async function loadSpotlightData() {
-  if (cachedPlaces && cachedFood) return;
-  try {
-    const [p, s, f, food] = await Promise.all([
-      api('places'),
-      api('states'),
-      api('festivals'),
-      api('food')
-    ]);
+  if (spotlightDataReady()) return true;
+  if (spotlightDataPromise) return spotlightDataPromise;
+  spotlightDataPromise = Promise.all([
+    api('places'),
+    api('states'),
+    api('festivals'),
+    api('food')
+  ]).then(([p, s, f, food]) => {
     cachedPlaces = p;
     cachedStates = s;
     cachedFestivals = f;
     cachedFood = food;
-  } catch (err) {
+    return true;
+  }).catch(err => {
     console.error('Failed to preload spotlight data', err);
-  }
+    return false;
+  }).finally(() => {
+    spotlightDataPromise = null;
+  });
+  return spotlightDataPromise;
+}
+
+function spotlightIsOpen() {
+  const overlay = document.getElementById('spotlight-overlay');
+  return !!(overlay && overlay.style.display !== 'none' && overlay.getAttribute('aria-hidden') === 'false');
 }
 
 function openSpotlight(initialQuery = '') {
@@ -1621,15 +1706,12 @@ function openSpotlight(initialQuery = '') {
   overlay.setAttribute('aria-hidden', 'false');
   overlay.inert = false;
   document.body.style.overflow = 'hidden';
-  loadSpotlightData();
-  if (initialQuery) {
-    input.value = initialQuery;
-    renderSpotlightResults(initialQuery);
-  } else {
-    input.value = '';
-    setTimeout(() => input.focus(), 50);
-    renderSpotlightResults('');
-  }
+  input.value = initialQuery || '';
+  input.focus({ preventScroll: true });
+  renderSpotlightResults(input.value);
+  loadSpotlightData().then(ready => {
+    if (ready && spotlightIsOpen()) renderSpotlightResults(document.getElementById('spotlight-input')?.value || '');
+  });
 }
 
 function closeSpotlight() {
@@ -1641,36 +1723,62 @@ function closeSpotlight() {
   document.body.style.overflow = '';
 }
 
+function spotlightItems() {
+  return [...document.querySelectorAll('#spotlight-results .spotlight-item')];
+}
+
+function moveSpotlightFocus(direction) {
+  const items = spotlightItems();
+  const input = document.getElementById('spotlight-input');
+  if (!items.length) { input?.focus(); return; }
+  const active = document.activeElement;
+  const index = items.indexOf(active);
+  if (direction > 0) {
+    if (index < 0) items[0].focus();
+    else if (index < items.length - 1) items[index + 1].focus();
+    else input?.focus();
+  } else {
+    if (index < 0) items[items.length - 1].focus();
+    else if (index > 0) items[index - 1].focus();
+    else input?.focus();
+  }
+}
+
 function renderSpotlightResults(query) {
   const container = document.getElementById('spotlight-results');
   if (!container) return;
   const q = query.trim().toLowerCase();
 
   if (!q) {
-    const totalPlaces = (cachedPlaces && cachedPlaces.length) ? cachedPlaces.length : 227;
+    const totalPlaces = (cachedPlaces && cachedPlaces.length) ? cachedPlaces.length : 3568;
     const totalFood = (cachedFood && cachedFood.length) ? cachedFood.length : '';
     container.innerHTML = `<div class="spotlight-hint">Type to instantly search across ${totalPlaces} destinations, ${totalFood ? `${totalFood} local-food notes, ` : ''}regions, and festivals...</div>`;
     return;
   }
 
-  const matchedPlaces = (cachedPlaces || []).filter(p =>
+  if (!spotlightDataReady()) {
+    container.innerHTML = `<div class="spotlight-hint" role="status">Loading search index…</div>`;
+    return;
+  }
+
+  const matchedPlaces = cachedPlaces.filter(p =>
     p.name.toLowerCase().includes(q) ||
     p.district.toLowerCase().includes(q) ||
     p.state.toLowerCase().includes(q) ||
     p.category.toLowerCase().includes(q)
   ).slice(0, 8);
 
-  const matchedStates = (cachedStates || []).filter(s =>
+  const matchedStates = cachedStates.filter(s =>
     s.name.toLowerCase().includes(q) ||
     s.description.toLowerCase().includes(q)
   ).slice(0, 4);
 
-  const matchedFestivals = (cachedFestivals || []).filter(f =>
+  const matchedFestivals = cachedFestivals.filter(f =>
     f.name.toLowerCase().includes(q) ||
     f.description.toLowerCase().includes(q)
   ).slice(0, 4);
 
-  const matchedFood = (cachedFood || []).filter(item =>
+  const matchedFood = cachedFood.filter(item =>
     item.district.toLowerCase().includes(q) ||
     item.state.toLowerCase().includes(q) ||
     item.food_notes.toLowerCase().includes(q)
@@ -1682,12 +1790,12 @@ function renderSpotlightResults(query) {
     html += `<div class="spotlight-group-title">Destinations (${matchedPlaces.length})</div>`;
     html += matchedPlaces.map(p => `
       <a href="/place/${esc(p.slug)}" class="spotlight-item" onclick="closeSpotlight()">
-        <img src="${esc(p.image_url || fallbackImage(p.state_slug))}" alt="${esc(p.name)}" class="spotlight-thumb">
+        <img src="${esc(p.image_url || fallbackImage(p.state_slug))}" alt="" class="spotlight-thumb" loading="lazy">
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(p.name)} <span class="spotlight-cat-tag">${esc(p.category)}</span></div>
-          <div class="spotlight-sub">${esc(p.district)}, ${esc(p.state)} ${p.entry_fee ? `· 🎟 ${esc(p.entry_fee)}` : ''}</div>
+          <div class="spotlight-sub">${esc(p.district)}, ${esc(p.state)} ${documentedValue(p.entry_fee) ? `· 🎟 ${esc(p.entry_fee)}` : ''}</div>
         </div>
-        <span class="spotlight-arrow">↗</span>
+        <span class="spotlight-arrow" aria-hidden="true">↗</span>
       </a>
     `).join('');
   }
@@ -1696,12 +1804,12 @@ function renderSpotlightResults(query) {
     html += `<div class="spotlight-group-title">States & Territories (${matchedStates.length})</div>`;
     html += matchedStates.map(s => `
       <a href="/state/${esc(s.slug)}" class="spotlight-item" onclick="closeSpotlight()">
-        <div class="spotlight-avatar">🏛</div>
+        <div class="spotlight-avatar" aria-hidden="true">🏛</div>
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(s.name)} <span class="spotlight-cat-tag">${esc(s.kind === 'union_territory' ? 'UT' : 'State')}</span></div>
           <div class="spotlight-sub">${s.district_count} districts · ${esc(s.description.slice(0, 75))}...</div>
         </div>
-        <span class="spotlight-arrow">↗</span>
+        <span class="spotlight-arrow" aria-hidden="true">↗</span>
       </a>
     `).join('');
   }
@@ -1710,12 +1818,12 @@ function renderSpotlightResults(query) {
     html += `<div class="spotlight-group-title">Festivals (${matchedFestivals.length})</div>`;
     html += matchedFestivals.map(f => `
       <a href="/festivals" class="spotlight-item" onclick="closeSpotlight()">
-        <div class="spotlight-avatar">🎉</div>
+        <div class="spotlight-avatar" aria-hidden="true">🎉</div>
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(f.name)}</div>
           <div class="spotlight-sub">${esc(f.description.slice(0, 80))}...</div>
         </div>
-        <span class="spotlight-arrow">↗</span>
+        <span class="spotlight-arrow" aria-hidden="true">↗</span>
       </a>
     `).join('');
   }
@@ -1730,12 +1838,12 @@ function renderSpotlightResults(query) {
         : note.slice(0, 94);
       return `
         <a href="/district/${esc(item.slug)}" class="spotlight-item" onclick="closeSpotlight()">
-          <div class="spotlight-avatar">🍲</div>
+          <div class="spotlight-avatar" aria-hidden="true">🍲</div>
           <div class="spotlight-info">
             <div class="spotlight-name">${esc(item.district)} <span class="spotlight-cat-tag">${esc(item.state)}</span></div>
             <div class="spotlight-sub">${esc(snippet)}</div>
           </div>
-          <span class="spotlight-arrow">↗</span>
+          <span class="spotlight-arrow" aria-hidden="true">↗</span>
         </a>
       `;
     }).join('');
@@ -1753,11 +1861,29 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
     e.preventDefault();
     openSpotlight();
-  } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    return;
+  }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
     e.preventDefault();
     openSpotlight();
-  } else if (e.key === 'Escape') {
+    return;
+  }
+  if (!spotlightIsOpen()) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
     closeSpotlight();
+    return;
+  }
+  if (e.key === 'ArrowDown') { e.preventDefault(); moveSpotlightFocus(1); return; }
+  if (e.key === 'ArrowUp') { e.preventDefault(); moveSpotlightFocus(-1); return; }
+  if (e.key === 'Tab') {
+    const overlay = document.getElementById('spotlight-overlay');
+    const focusable = overlay ? [...overlay.querySelectorAll('input, button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null) : [];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
 
@@ -1779,6 +1905,7 @@ document.addEventListener('click', e => {
     const input = document.getElementById('spotlight-input');
     if (input) {
       input.value = q;
+      input.focus({ preventScroll: true });
       renderSpotlightResults(q);
     }
     return;
@@ -1866,7 +1993,16 @@ root.addEventListener('click', event => {
     return;
   }
   const button = event.target.closest('[data-save]');
-  if (button) { const slug = button.dataset.save; saved.has(slug) ? saved.delete(slug) : saved.add(slug); try { localStorage.setItem('india-locally-saved', JSON.stringify([...saved])); } catch { button.textContent = 'Storage unavailable'; return; } button.textContent = saved.has(slug) ? '♥ Saved' : '♡ Save'; button.setAttribute('aria-pressed', saved.has(slug)); updateCount(); renderProfile(); if (location.hash === '#/saved' || currentPath === '/saved') route(); }
+  if (button) {
+    const slug = button.dataset.save;
+    if (saved.has(slug)) saved.delete(slug); else saved.add(slug);
+    try { localStorage.setItem('india-locally-saved', JSON.stringify([...saved])); }
+    catch { button.textContent = 'Storage unavailable'; return; }
+    syncSavedButtons();
+    updateCount();
+    renderProfile();
+    if (location.hash === '#/saved' || currentPath === '/saved') route();
+  }
 });
 document.querySelector('#theme-toggle').addEventListener('click', () => { const dark = document.body.dataset.theme !== 'dark'; document.body.dataset.theme = dark ? 'dark' : 'light'; localStorage.setItem('india-locally-theme', dark ? 'dark' : 'light'); updateThemeButtons(); });
 document.querySelector('#menu-toggle').addEventListener('click', () => { const nav = document.querySelector('#nav-links'); const open = nav.classList.toggle('open'); document.querySelector('#menu-toggle').setAttribute('aria-expanded', open); });
@@ -1981,8 +2117,10 @@ if (profileToggle) {
 document.body.dataset.theme = localStorage.getItem('india-locally-theme') || 'light';
 updateThemeButtons();
 updateCount();
+syncSavedButtons();
 initPictureSlideshows();
 initExploreMap();
+initExploreLoadMore();
 initAreaFilter();
 initCategoryFilterStrip();
 initPlaceEnhancements();

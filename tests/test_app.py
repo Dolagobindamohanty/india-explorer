@@ -21,6 +21,7 @@ from data_pipeline import (
 )
 
 ASSETS = Path(__file__).resolve().parents[1] / "public"
+UNKNOWN_ENTRY_FEE = 'Not yet documented.'
 
 
 def assert_asset_exists(image_url):
@@ -188,7 +189,7 @@ def test_full_destination_journey(client):
     assert 'kedarkantha' in uttarkashi_places
     kedarnath = client.get('/api/places/kedarnath-temple').json()
     assert kedarnath['district'] == 'Rudraprayag'
-    assert kedarnath['entry_fee'] == 'Check locally'
+    assert kedarnath['entry_fee'] == UNKNOWN_ENTRY_FEE
     assert kedarnath['address'] == 'Kedarnath Temple, Rudraprayag, Uttarakhand'
     assert kedarnath['source_url'].startswith('https://www.uttarakhandtourism.gov.in/')
     assert_asset_exists(kedarnath['image_url'])
@@ -202,7 +203,7 @@ def test_full_destination_journey(client):
     mukkha = client.get('/api/places/mukkha-falls').json()
     assert mukkha['district'] == 'Sonbhadra'
     assert mukkha['address'] == 'Mukkha Falls, Sonbhadra, Uttar Pradesh'
-    assert mukkha['entry_fee'] == 'Check locally'
+    assert mukkha['entry_fee'] == UNKNOWN_ENTRY_FEE
     assert mukkha['source_url'].startswith('https://upecoboard.up.gov.in/')
     assert_asset_exists(mukkha['image_url'])
     up = client.get('/api/states/uttar-pradesh').json()
@@ -216,7 +217,7 @@ def test_full_destination_journey(client):
     assert len(tn['districts']) == 38
     assert len(tn['places']) == 120
     assert all((ASSETS / p['image_url'].lstrip('/')).exists() for p in tn['places'])
-    assert all(p['entry_fee'] == 'Check locally' for p in tn['places'])
+    assert all(p['entry_fee'] == UNKNOWN_ENTRY_FEE for p in tn['places'])
     assert {p['slug'] for p in tn['places']} >= {
         'kapaleeshwarar-temple', 'marina-beach', 'meenakshi-temple',
         'thirumalai-nayak-palace', 'ooty', 'kodaikanal', 'mahabalipuram'
@@ -224,7 +225,7 @@ def test_full_destination_journey(client):
     tripura = client.get('/api/states/tripura').json()
     assert len(tripura['districts']) == 8
     assert len(tripura['places']) == 33
-    assert all(p['entry_fee'] == 'Check locally' for p in tripura['places'])
+    assert all(p['entry_fee'] == UNKNOWN_ENTRY_FEE for p in tripura['places'])
     assert all('banswara' not in p['image_url'] for p in tripura['places'])
     assert {p['district_id'] for p in tripura['places']} == {35, 36, 37, 38, 39, 40, 41, 42}
     west_tripura = client.get('/api/districts/west-tripura').json()
@@ -239,7 +240,7 @@ def test_full_destination_journey(client):
     assert len(hp['districts']) == 12
     assert len(hp['places']) == 77
     assert {p['district'] for p in hp['places']} == {d['name'] for d in hp['districts']}
-    assert all(p['entry_fee'] == 'Check locally' for p in hp['places'])
+    assert all(p['entry_fee'] == UNKNOWN_ENTRY_FEE for p in hp['places'])
     assert all((ASSETS / p['image_url'].lstrip('/')).exists() for p in hp['places'])
     assert {p['slug'] for p in hp['places']} >= {
         'shimla-ridge', 'jakhu-temple', 'masroor-temple', 'hidimba-devi-temple',
@@ -335,7 +336,7 @@ def test_full_destination_journey(client):
         'matrimandir-auroville-puducherry',
     }.isdisjoint(puducherry_slugs)
     assert Counter(p['district_slug'] for p in puducherry['places']) == {
-        'puducherry-district': 41,
+        'puducherry': 41,
         'karaikal': 3,
     }
     puducherry_festivals = [
@@ -400,8 +401,11 @@ def test_filters_combine_and_heritage_links(client):
     result = client.get('/api/places', params={'state': 'rajasthan', 'month': 1, 'unesco': 'true'}).json()
     assert result == []
     assert client.get('/api/places?state=kerala&unesco=true').json() == []
-    assert len(client.get('/api/places?month=7').json()) == 13
-    assert len(client.get('/api/places?month=6').json()) == 16
+    # Seasonal recommendations are only published with a field-level source.
+    # No such source is attached to the datasets yet, so month filters stay empty
+    # rather than surfacing editorial guesses.
+    assert client.get('/api/places?month=7').json() == []
+    assert client.get('/api/places?month=6').json() == []
     assert len(client.get('/api/places?q=Kochi').json()) == 7
     assert client.get('/api/places', params={'q': "' OR 1=1 --"}).json() == []
     percent = client.get('/api/places', params={'q': '%'}).json()
@@ -464,7 +468,9 @@ def test_festival_dates_are_labelled_by_status(client, monkeypatch):
     december = client.get('/festivals?month=12').text
     assert 'Upcoming:' in december
     assert 'Official tourism schedule' not in december
-    assert 'Source ↗' in december
+    # Every festival link now carries a specific provenance label; the generic
+    # "Source" fallback should never render.
+    assert 'Source ↗' not in december
     assert 'Date not yet recorded' in client.get('/festivals').text
 
     november = client.get('/festivals?month=11').text
@@ -474,6 +480,7 @@ def test_festival_dates_are_labelled_by_status(client, monkeypatch):
 
 def test_festival_source_links_are_labelled_by_kind(client):
     festivals = client.get('/api/festivals').json()
+    assert all(f['source_kind'] for f in festivals)
     assert all('source_label' in f and 'source_kind' in f for f in festivals)
     by_id = {f['id']: f for f in festivals}
     assert by_id[1]['source_kind'] == 'official_festival'
@@ -483,9 +490,19 @@ def test_festival_source_links_are_labelled_by_kind(client):
     assert retained
     assert all(f['source_label'] == 'State tourism site ↗' for f in retained)
     assert all(
-        urllib.parse.urlparse(f['source_url']).path.rstrip('/') in ('', '/festivals', '/festival')
+        urllib.parse.urlparse(f['source_url']).path.rstrip('/') in ('', '/en', '/festivals', '/festival')
         for f in retained
     )
+    references = [f for f in festivals if f['source_kind'] == 'reference']
+    assert references
+    assert all(f['source_label'] == 'Reference ↗' for f in references)
+    # The classifier separates portal indexes from event pages and general
+    # destination pages so no link is overstated.
+    from seed import festival_source_kind
+    assert festival_source_kind('https://www.uttarakhandtourism.gov.in/festivals') == 'state_tourism'
+    assert festival_source_kind('https://tripuratourism.gov.in/tour/27?type=festivals') == 'official_festival'
+    assert festival_source_kind('https://himachaltourism.gov.in/destination/shimla/') == 'reference'
+    assert festival_source_kind('https://rajbhavansikkim.gov.in/press-release/x') == 'official_announcement'
     festivals_page = client.get('/festivals').text
     assert 'State tourism site ↗' in festivals_page
     assert 'general portal, not a festival-specific announcement' in festivals_page
@@ -673,7 +690,7 @@ def test_startup_repairs_all_legacy_odisha_text_fields(tmp_path):
     assert khordha['description'] == 'Temple district'
     assert khordha['food_notes'] == 'Odia food'
     assert place['name'] == 'Ananta Basudeva Temple'
-    assert place['entry_fee'] == 'No entry fee'
+    assert place['entry_fee'] == UNKNOWN_ENTRY_FEE
     assert place['address'] == 'Bhubaneswar, Khordha'
     assert re.search(r'(?:\u2013.){3,}', client.get('/state/odisha').text) is None
 
@@ -685,9 +702,9 @@ def test_gujarat_import_truncations_are_trimmed():
                  'palitana-shatrunjaya-hill', 'swaminarayan-temple'):
         assert by_slug[slug]['description'].endswith('.')
     for slug in ('dholavira', 'lothal', 'statue-of-unity'):
-        assert by_slug[slug]['entry_fee'] == 'Check locally'
+        assert by_slug[slug]['entry_fee'] == UNKNOWN_ENTRY_FEE
         assert 'ticket using' not in by_slug[slug]['practical_notes']
-    assert by_slug['champaner-pavagadh']['entry_fee'] == 'Check locally'
+    assert by_slug['champaner-pavagadh']['entry_fee'] == UNKNOWN_ENTRY_FEE
 
 
 def test_canonical_data_and_seeded_catalogue_validate(tmp_path):
@@ -761,7 +778,8 @@ def test_server_rendered_routes_are_crawlable(client):
     explore = client.get('/explore').text
     assert 'Find your kind of place' in explore
     assert 'class="art"' in explore
-    assert 'Alappuzha Backwaters' in explore
+    assert 'explore-load-more' in explore
+    assert 'Alappuzha Backwaters' in client.get('/explore?q=Alappuzha').text
     kerala_page = client.get('/state/kerala').text
     assert 'Kerala' in kerala_page
     assert 'state-marquee-wrap' in kerala_page
@@ -1003,7 +1021,7 @@ def test_nagaland_festival_calendar(client):
 def test_puducherry_uses_only_verified_official_destination_records(client):
     places = client.get('/api/states/puducherry').json()['places']
     assert len(places) == 44
-    assert all(place['entry_fee'] == 'Check locally' for place in places)
+    assert all(place['entry_fee'] == UNKNOWN_ENTRY_FEE for place in places)
     assert all(place['source_url'].startswith('https://') for place in places)
     sources = json.loads((ASSETS / 'assets' / 'places' / 'sources.json').read_text(encoding='utf-8'))
     official_domains = (
@@ -1110,6 +1128,57 @@ def test_no_generic_seasonal_recommendation_is_published(client):
     assert 'Peak Season' not in page
 
 
+def test_place_catalogue_is_unique_and_canonically_parented(client):
+    places = client.get('/api/places').json()
+    districts = client.get('/api/districts').json()
+    assert len(places) == 3568
+    assert len(districts) == 792
+    assert len({p['slug'] for p in places}) == len(places)
+    assert len({p['id'] for p in places}) == len(places)
+    district_ids = {d['id'] for d in districts}
+    assert {p['district_id'] for p in places} <= district_ids
+
+
+def test_best_months_are_not_published_without_sources(client):
+    places = client.get('/api/places').json()
+    assert all(p['best_months'] == [] for p in places)
+    for month in (1, 6, 12):
+        assert client.get(f'/api/places?month={month}').json() == []
+
+
+def test_legacy_district_slugs_redirect_to_canonical_entries(client):
+    aliases = {
+        'puducherry-district': 'puducherry',
+        'chandigarh-district': 'chandigarh',
+        'lakshadweep-district': 'lakshadweep',
+    }
+    for legacy, target in aliases.items():
+        response = client.get(f'/district/{legacy}', follow_redirects=False)
+        assert response.status_code == 301, legacy
+        assert response.headers['location'] == f'/district/{target}'
+        assert client.get(f'/district/{target}').status_code == 200
+    slugs = {d['slug'] for d in client.get('/api/districts').json()}
+    assert set(aliases.values()) <= slugs
+    assert not (set(aliases) & slugs)
+
+
+UNSOURCED_PLACE_CLAIM = re.compile(
+    r'₹|\bRs\.?\s*\d|\b\d{1,2}(?:[:.]\d{2})?\s*(?:AM|PM)\b'
+    r'|\b(?:Last verified|Verified with|Verified by)\b',
+    re.I,
+)
+
+
+def test_published_place_fields_do_not_assert_unsourced_claims(client):
+    places = client.get('/api/places').json()
+    assert all(place['entry_fee'] == UNKNOWN_ENTRY_FEE for place in places)
+    for place in places:
+        for field in ('practical_notes', 'how_to_reach'):
+            text = place[field] or ''
+            assert not UNSOURCED_PLACE_CLAIM.search(text), (place['slug'], field)
+        assert place['practical_notes'].strip(), place['slug']
+
+
 def test_homepage_and_explore_use_the_same_place_count(client):
     places = client.get('/api/places').json()
     count = len(places)
@@ -1146,7 +1215,7 @@ def test_placeholder_addresses_display_verified_district_and_state(client):
     achabal = client.get('/api/places/achabal-gardens').json()
     assert achabal['address'].startswith('Check locally')
     page = client.get('/place/achabal-gardens').text
-    assert 'Location / Address</h3><p>📍 Anantnag, Jammu and Kashmir</p>' in page
+    assert 'Location / Address</h2><p>📍 Anantnag, Jammu and Kashmir</p>' in page
     assert '📍 Check locally' not in page
 
     ladakh = client.get('/place/pangong-tso').text
