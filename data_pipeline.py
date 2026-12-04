@@ -96,6 +96,20 @@ def state_manifest_paths():
     return sorted(STATE_DATA_DIR.glob('*.json')) if STATE_DATA_DIR.exists() else []
 
 
+def reviewed_shared_coordinate_groups():
+    """Return documented shared-coordinate groups keyed by state and point."""
+    reviewed = {}
+    for path in state_manifest_paths():
+        manifest = json.loads(path.read_text(encoding='utf-8'))
+        state = manifest.get('slug', path.stem)
+        groups = {}
+        for group in manifest.get('reviewed_shared_coordinates', []):
+            point = (group.get('latitude'), group.get('longitude'))
+            groups[point] = {str(slug) for slug in group.get('places', [])}
+        reviewed[state] = groups
+    return reviewed
+
+
 def canonical_districts_by_state():
     """Map both state names and state slugs to the canonical district list."""
     source = json.loads((DATA_DIR / 'india-states-districts.json').read_text(encoding='utf-8'))
@@ -183,6 +197,7 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
         return [f'{state}: places must be a list'], warnings
     slugs = Counter()
     coordinates = Counter()
+    coordinate_slugs = {}
     canonical_districts = canonical_districts_by_state().get(state)
     image_sources_path = static_dir / 'assets' / 'places' / 'sources.json'
     image_sources = json.loads(image_sources_path.read_text(encoding='utf-8')) if image_sources_path.exists() else {}
@@ -213,7 +228,9 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
         elif not (INDIA_BOUNDS[0] <= latitude <= INDIA_BOUNDS[1] and INDIA_BOUNDS[2] <= longitude <= INDIA_BOUNDS[3]):
             errors.append(f'{label}: coordinates are outside India')
         else:
-            coordinates[(latitude, longitude)] += 1
+            point = (latitude, longitude)
+            coordinates[point] += 1
+            coordinate_slugs.setdefault(point, set()).add(slug)
         image_path = asset_path(static_dir, place['image_url'])
         if not image_path.exists():
             errors.append(f'{label}: image asset does not exist: {place["image_url"]}')
@@ -227,7 +244,16 @@ def validate_state_dataset(dataset, static_dir=ROOT / 'public'):
             if g_key not in image_sources:
                 warnings.append(f'{label}: gallery image attribution is missing for {g_key}')
     errors.extend(f'{state}: duplicate place slug: {slug}' for slug, count in slugs.items() if count > 1)
-    warnings.extend(f'{state}: duplicated coordinates: {latitude}, {longitude}' for (latitude, longitude), count in coordinates.items() if count > 1)
+    reviewed = reviewed_shared_coordinate_groups().get(state, {})
+    for (latitude, longitude), count in coordinates.items():
+        if count > 1 and reviewed.get((latitude, longitude)) != coordinate_slugs[(latitude, longitude)]:
+            warnings.append(f'{state}: duplicated coordinates: {latitude}, {longitude}')
+    for (latitude, longitude), reviewed_slugs in reviewed.items():
+        if coordinate_slugs.get((latitude, longitude), set()) != reviewed_slugs:
+            errors.append(
+                f'{state}: reviewed shared coordinate group no longer matches the dataset: '
+                f'{latitude}, {longitude}'
+            )
     return errors, warnings
 
 
@@ -282,6 +308,11 @@ def validate_database(db, static_dir=ROOT / 'public'):
     places = db.execute('''SELECT id, district_id, slug, name, description, category, latitude, longitude,
         how_to_reach, practical_notes, source_url, image_url, entry_fee, address FROM places''').fetchall()
     seen_slugs, coordinates = Counter(), Counter()
+    coordinate_slugs = {}
+    reviewed = {}
+    for groups in reviewed_shared_coordinate_groups().values():
+        for point, slugs in groups.items():
+            reviewed[frozenset(slugs)] = point
     for place in places:
         label = place['slug']
         seen_slugs[label] += 1
@@ -302,13 +333,17 @@ def validate_database(db, static_dir=ROOT / 'public'):
             errors.append(f'{label}: source_url must be an HTTPS URL')
         if not (INDIA_BOUNDS[0] <= place['latitude'] <= INDIA_BOUNDS[1] and INDIA_BOUNDS[2] <= place['longitude'] <= INDIA_BOUNDS[3]):
             errors.append(f'{label}: coordinates are outside India')
-        coordinates[(place['latitude'], place['longitude'])] += 1
+        point = (place['latitude'], place['longitude'])
+        coordinates[point] += 1
+        coordinate_slugs.setdefault(point, set()).add(label)
         if not asset_path(static_dir, place['image_url']).exists():
             errors.append(f'{label}: image asset does not exist')
         if label not in image_sources:
             warnings.append(f'{label}: image attribution is missing')
     errors.extend(f'duplicate place slug: {slug}' for slug, count in seen_slugs.items() if count > 1)
-    warnings.extend(f'duplicated coordinates: {latitude}, {longitude}' for (latitude, longitude), count in coordinates.items() if count > 1)
+    for (latitude, longitude), count in coordinates.items():
+        if count > 1 and reviewed.get(frozenset(coordinate_slugs[(latitude, longitude)])) != (latitude, longitude):
+            warnings.append(f'duplicated coordinates: {latitude}, {longitude}')
     gallery_rows = db.execute('SELECT place_id, image_url FROM place_images').fetchall()
     for g in gallery_rows:
         if not asset_path(static_dir, g['image_url']).exists():

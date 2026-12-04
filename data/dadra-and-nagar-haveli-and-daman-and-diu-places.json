@@ -29,8 +29,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "beach",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.7065929,
+    "longitude": 70.9156249,
     "description": "Nagoa Beach in Diu captivates with its picturesque semi-circular coastline, offering a serene escape ideal for swimming, sunbathing, and enjoying the peaceful ambiance under swaying palm trees.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -45,7 +45,8 @@
     "image_url": "/assets/places/nagoa-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nagoa Beach",
-    "id": 64062
+    "id": 64062,
+    "coordinate_source": "OpenStreetMap Nominatim (Nagoa Beach, Nagoa, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "gomtimata-beach",
@@ -53,8 +54,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "beach",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.7084201,
+    "longitude": 70.890668,
     "description": "Gomtimata Beach, nestled on Diu Island's western edge near Vanakbara village, offers a serene retreat with pristine sands, azure waters, and secluded charm ideal for relaxation, nature walks, and scenic vistas.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -69,7 +70,8 @@
     "image_url": "/assets/places/gomtimata-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Gomtimata Beach",
-    "id": 64063
+    "id": 64063,
+    "coordinate_source": "OpenStreetMap Nominatim (Gomtimata Beach, Vanakbara, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "chakratirth-beach",
@@ -101,8 +103,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "beach",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.7100737,
+    "longitude": 70.9873144,
     "description": "Jallandhar Beach, just 1 km from Diu Town, offers a tranquil retreat with panoramic views and a serene atmosphere. Ideal for relaxation and enjoying the sea's calming presence.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -117,7 +119,8 @@
     "image_url": "/assets/places/jallandhar-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Jallandhar Beach",
-    "id": 64065
+    "id": 64065,
+    "coordinate_source": "OpenStreetMap Nominatim (Jallandhar Beach, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "diu-fort",
@@ -125,8 +128,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "heritage",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.714789,
+    "longitude": 70.996031,
     "description": "The Fort of Diu, a monumental Portuguese stronghold on the island's eastern coast, echoes with historical significance, featuring ancient walls, bastions, and remnants of its storied past.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -141,7 +144,8 @@
     "image_url": "/assets/places/diu-fort.jpg",
     "gallery_images": [],
     "alt_or_caption": "Diu Fort",
-    "id": 64066
+    "id": 64066,
+    "coordinate_source": "Wikidata Q5283746 (Diu Fortress; reviewed 2026-12-04)"
   },
   {
     "slug": "fortress-of-panikotha",
@@ -149,8 +153,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "heritage",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.719062,
+    "longitude": 70.9958597,
     "description": "The Fortress of Panikotha, built by Malik Aiyaz during Muslim rule and fortified by the Portuguese in 1588, stands in the sea near Diu, featuring a chapel, bastions, and historical inscriptions.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -165,7 +169,8 @@
     "image_url": "/assets/places/fortress-of-panikotha.jpg",
     "gallery_images": [],
     "alt_or_caption": "Fortress of Panikotha",
-    "id": 64067
+    "id": 64067,
+    "coordinate_source": "OpenStreetMap Nominatim (Fortim do Mar/Panikotha, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "st-paul-church-diu",
@@ -197,8 +202,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "spiritual",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.7125108,
+    "longitude": 70.9891118,
     "description": "Built in 1593 under Governor Pero de Naya, the Franciscan Friary in Diu housed a church and later served as a hospital for 184 years. Known for its vaulted dome and celestial decorations.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -213,7 +218,8 @@
     "image_url": "/assets/places/st-francis-of-assisi-church-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "St. Francis of Assisi Church",
-    "id": 64069
+    "id": 64069,
+    "coordinate_source": "OpenStreetMap Nominatim (Hospital St Francis of Assisi / Franciscan friary site, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "st-thomas-church-museum",
@@ -285,7 +291,8 @@
     "image_url": "/assets/places/wind-surfing-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Wind Surfing",
-    "id": 64072
+    "id": 64072,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "water-scooter-diu",
@@ -309,7 +316,8 @@
     "image_url": "/assets/places/water-scooter-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Water Scooter",
-    "id": 64073
+    "id": 64073,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "desert-bike-diu",
@@ -333,7 +341,8 @@
     "image_url": "/assets/places/desert-bike-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Desert Bike",
-    "id": 64074
+    "id": 64074,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "parasailing-diu",
@@ -357,7 +366,8 @@
     "image_url": "/assets/places/parasailing-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Parasailing",
-    "id": 64075
+    "id": 64075,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "zorbing-ball-diu",
@@ -381,7 +391,8 @@
     "image_url": "/assets/places/zorbing-ball-diu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Zorbing Ball",
-    "id": 64076
+    "id": 64076,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "ins-khukri",
@@ -429,7 +440,8 @@
     "image_url": "/assets/places/diu-bird-sanctuary.jpg",
     "gallery_images": [],
     "alt_or_caption": "Bird Sanctuary",
-    "id": 64078
+    "id": 64078,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "naida-cave",
@@ -461,8 +473,8 @@
     "district_id": 57,
     "district_name": "Diu",
     "category": "spiritual",
-    "latitude": 20.71111076484518,
-    "longitude": 70.97008546168944,
+    "latitude": 20.7075235,
+    "longitude": 70.966674,
     "description": "The rhythmic lapping of the gentle sea waves against the rocks adds to the temple's serene ambiance, creating a mystical aura that surrounds the cave temple.",
     "how_to_reach": "Not yet documented.",
     "practical_notes": "Not yet documented.",
@@ -477,7 +489,8 @@
     "image_url": "/assets/places/ganeshwar-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Gangeshwar Temple",
-    "id": 64080
+    "id": 64080,
+    "coordinate_source": "OpenStreetMap Nominatim (Gangeshwar Temple, Fudam, Diu; reviewed 2026-12-04)"
   },
   {
     "slug": "diu-forest",
@@ -501,7 +514,8 @@
     "image_url": "/assets/places/diu-forest.jpg",
     "gallery_images": [],
     "alt_or_caption": "Forest",
-    "id": 64081
+    "id": 64081,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "jampore-beach",
@@ -573,7 +587,8 @@
     "image_url": "/assets/places/nani-daman-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nani Daman Beach",
-    "id": 64084
+    "id": 64084,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "moti-daman-fort",
@@ -645,7 +660,8 @@
     "image_url": "/assets/places/daman-jetty-garden.jpg",
     "gallery_images": [],
     "alt_or_caption": "Jetty Garden",
-    "id": 64087
+    "id": 64087,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "daman-aviary",
@@ -669,7 +685,8 @@
     "image_url": "/assets/places/daman-aviary.jpg",
     "gallery_images": [],
     "alt_or_caption": "Aviary",
-    "id": 64088
+    "id": 64088,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "cathedral-of-bom-jesus-church",
@@ -741,7 +758,8 @@
     "image_url": "/assets/places/our-lady-of-remedios-church.jpg",
     "gallery_images": [],
     "alt_or_caption": "Our Lady of Remédios Church",
-    "id": 64091
+    "id": 64091,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "dominican-monastery",
@@ -837,7 +855,8 @@
     "image_url": "/assets/places/vanganga-lake-garden.jpg",
     "gallery_images": [],
     "alt_or_caption": "Vanganga Lake Garden",
-    "id": 64095
+    "id": 64095,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "vasona-lion-safari",
@@ -933,7 +952,8 @@
     "image_url": "/assets/places/souvenir-shop-the-silva-store.jpg",
     "gallery_images": [],
     "alt_or_caption": "Souvenir Shop – The Silva Store",
-    "id": 64099
+    "id": 64099,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "dudhani-lake",
@@ -957,7 +977,8 @@
     "image_url": "/assets/places/dudhani-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Dudhani Lake",
-    "id": 64100
+    "id": 64100,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "daman-ganga-river-front",
@@ -981,7 +1002,8 @@
     "image_url": "/assets/places/daman-ganga-river-front.jpg",
     "gallery_images": [],
     "alt_or_caption": "Daman Ganga River Front",
-    "id": 64101
+    "id": 64101,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "tapovan-tourist-complex",
@@ -1005,7 +1027,8 @@
     "image_url": "/assets/places/tapovan-tourist-complex.jpg",
     "gallery_images": [],
     "alt_or_caption": "Tapovan Tourist Complex",
-    "id": 64102
+    "id": 64102,
+    "coordinate_source": "Official DNHDD tourism place-to-visit map embed reference point; no landmark-level coordinates published on the source page (reviewed 2026-12-04)"
   },
   {
     "slug": "swaminarayan-temple-silvassa",

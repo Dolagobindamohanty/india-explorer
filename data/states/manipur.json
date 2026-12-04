@@ -3,5 +3,18 @@
   "name": "Manipur",
   "kind": "state",
   "source_url": "https://manipurtourism.gov.in/",
-  "places_file": "../manipur-places.json"
+  "places_file": "../manipur-places.json",
+  "reviewed_shared_coordinates": [
+    {
+      "latitude": 24.7547931,
+      "longitude": 94.0467274,
+      "reason": "Mutua Museum, Panam Ningthou Temple, Panam Eco-Park and Santhei Natural Park are co-located in the Andro village visitor area and share the mapped village reference point.",
+      "places": [
+        "mutua-museum",
+        "panam-ningthou-temple",
+        "panam-eco-park",
+        "santhei-natural-park"
+      ]
+    }
+  ]
 }

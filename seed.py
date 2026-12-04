@@ -841,6 +841,17 @@ def seed(db):
         'satkosia-gorge': 'Tikarpada / Badmul, Nayagarh & Angul Districts',
         'colva-beach': 'Colva, Salcete, South Goa',
         'cotigao-wildlife-sanctuary': 'NH-66, Canacona, Kushavati District',
+        'jaisalmer-fort': 'Jaisalmer Fort, Jaisalmer, Rajasthan',
+        'gadisar-lake': 'Gadisar Lake, Jaisalmer, Rajasthan',
+        'fontainhas': 'Fontainhas, Panaji, Goa',
+        'palolem-beach': 'Palolem Beach, Canacona, Goa',
+        'dudhsagar-falls': 'Dudhsagar Falls, Bhagwan Mahaveer Sanctuary, Goa',
+        'se-cathedral': 'Old Goa, Goa',
+        'anjuna-beach': 'Anjuna, Bardez, Goa',
+        'mangueshi-temple': 'Priol, Ponda, Goa',
+        'cabo-de-rama-fort': 'Cabo de Rama, Canacona, Goa',
+        'shanta-durga-temple': 'Kavlem, Ponda, Goa',
+        'agonda-beach': 'Agonda, Canacona, Goa',
     }
     if canonical_extra:
         for op in canonical_extra:

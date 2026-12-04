@@ -3,5 +3,16 @@
   "name": "Jharkhand",
   "kind": "state",
   "source_url": "https://tourism.jharkhand.gov.in/",
-  "places_file": "../jharkhand-places.json"
+  "places_file": "../jharkhand-places.json",
+  "reviewed_shared_coordinates": [
+    {
+      "latitude": 23.5788,
+      "longitude": 85.5174,
+      "reason": "Chutupalu Valley viewpoint and the Tomb of Shaheed Sheikh Bhikhari are at the same roadside stop on the Ranchi-Hazaribagh road.",
+      "places": [
+        "chutupalu-valley",
+        "sheikh-bhikhari-tomb"
+      ]
+    }
+  ]
 }

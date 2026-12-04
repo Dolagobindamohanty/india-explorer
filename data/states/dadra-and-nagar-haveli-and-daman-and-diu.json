@@ -3,5 +3,51 @@
   "name": "Dadra and Nagar Haveli and Daman and Diu",
   "kind": "union territory",
   "source_url": "https://dnhddtourism.in/",
-  "places_file": "../dadra-and-nagar-haveli-and-daman-and-diu-places.json"
+  "places_file": "../dadra-and-nagar-haveli-and-daman-and-diu-places.json",
+  "reviewed_shared_coordinates": [
+    {
+      "latitude": 20.71111076484518,
+      "longitude": 70.97008546168944,
+      "reason": "Official DNHDD Diu place-to-visit pages embed the same district map reference point; no landmark-level coordinates are published on the source pages.",
+      "places": [
+        "wind-surfing-diu",
+        "water-scooter-diu",
+        "desert-bike-diu",
+        "parasailing-diu",
+        "zorbing-ball-diu",
+        "diu-bird-sanctuary",
+        "diu-forest"
+      ]
+    },
+    {
+      "latitude": 20.391732349398236,
+      "longitude": 72.80489298207296,
+      "reason": "Official DNHDD Daman place-to-visit pages embed the same district map reference point; no landmark-level coordinates are published on the source pages.",
+      "places": [
+        "nani-daman-beach",
+        "daman-jetty-garden",
+        "daman-aviary",
+        "our-lady-of-remedios-church"
+      ]
+    },
+    {
+      "latitude": 20.2753406,
+      "longitude": 73.0072986,
+      "reason": "Official DNHDD Dadra and Nagar Haveli place-to-visit pages embed the same map reference point; no landmark-level coordinates are published on the source pages.",
+      "places": [
+        "vanganga-lake-garden",
+        "dudhani-lake"
+      ]
+    },
+    {
+      "latitude": 20.188340361514445,
+      "longitude": 73.01439888581146,
+      "reason": "Official DNHDD Dadra and Nagar Haveli place-to-visit pages embed the same district map reference point; no landmark-level coordinates are published on the source pages.",
+      "places": [
+        "souvenir-shop-the-silva-store",
+        "daman-ganga-river-front",
+        "tapovan-tourist-complex"
+      ]
+    }
+  ]
 }

@@ -710,26 +710,16 @@ def test_gujarat_import_truncations_are_trimmed():
 def test_canonical_data_and_seeded_catalogue_validate(tmp_path):
     errors, warnings = validate_all_state_data()
     assert errors == []
-    # The Chutupalu valley and the Sheikh Bhikhari Shahadat Sthal occupy the same
-    # roadside site, four Andro heritage sites share the mapped village reference
-    # point, and DNHDD detail pages without landmark-level coordinates share the
-    # district reference point published in their official map embeds. All shared
-    # coordinates are expected, documented duplicates.
-    assert warnings == [
-        'dadra-and-nagar-haveli-and-daman-and-diu: duplicated coordinates: 20.71111076484518, 70.97008546168944',
-        'dadra-and-nagar-haveli-and-daman-and-diu: duplicated coordinates: 20.391732349398236, 72.80489298207296',
-        'dadra-and-nagar-haveli-and-daman-and-diu: duplicated coordinates: 20.2753406, 73.0072986',
-        'dadra-and-nagar-haveli-and-daman-and-diu: duplicated coordinates: 20.188340361514445, 73.01439888581146',
-        'jharkhand: duplicated coordinates: 23.5788, 85.5174',
-        'manipur: duplicated coordinates: 24.7547931, 94.0467274',
-    ]
+    assert not [warning for warning in warnings if 'duplicated coordinates' in warning]
+    assert not [warning for warning in warnings if 'missing place address' in warning]
     path = tmp_path / 'quality.sqlite3'
     create_app(path)
     with sqlite3.connect(path) as db:
         db.row_factory = sqlite3.Row
         errors, warnings = validate_database(db)
     assert errors == []
-    assert warnings
+    assert not [warning for warning in warnings if 'duplicated coordinates' in warning]
+    assert not [warning for warning in warnings if 'missing place address' in warning]
     report = import_report()
     assert report['errors'] == []
     state_slugs = {s['slug']: s for s in report['states']}

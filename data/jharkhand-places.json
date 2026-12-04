@@ -1617,7 +1617,8 @@
     "entry_fee": "Not yet documented.",
     "address": "Chutupalu Valley, Ranchi, Jharkhand",
     "gallery_images": [],
-    "id": 30090
+    "id": 30090,
+    "coordinate_source": "Shared roadside location at Chutupalu on the Ranchi-Hazaribagh road; both sites occupy the same mapped stop (reviewed 2026-12-04)"
   },
   {
     "district_id": 325,
@@ -1653,7 +1654,8 @@
     "entry_fee": "Not yet documented.",
     "address": "Tomb of Shaheed Sheikh Bhikhari, Ranchi, Jharkhand",
     "gallery_images": [],
-    "id": 30092
+    "id": 30092,
+    "coordinate_source": "Shared roadside location at Chutupalu on the Ranchi-Hazaribagh road; both sites occupy the same mapped stop (reviewed 2026-12-04)"
   },
   {
     "district_id": 337,
