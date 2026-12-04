@@ -397,6 +397,331 @@ def create_app(database_path=None):
         FROM places p JOIN districts d ON d.id=p.district_id
         JOIN regions r ON r.id=d.region_id LEFT JOIN heritage_sites h ON h.id=p.heritage_id'''
 
+    # --- Content-based recommendations (Phase 2) -------------------------
+    # Explainable TF-IDF similarity over stored directory fields only. No
+    # inferred seasons, fees, accessibility or travel times are introduced.
+    INTEREST_KEYWORDS = {
+        'heritage': ('heritage', 'fort', 'palace', 'monument', 'museum',
+                     'archaeolog', 'cave', 'rock-art', 'historical', 'unesco',
+                     'memorial', 'tomb', 'stepwell', 'ruins'),
+        'spiritual': ('spiritual', 'temple', 'pilgrim', 'monaster', 'church',
+                      'ashram', 'mosque', 'dargah', 'gurudwara', 'buddhist', 'jain'),
+        'beach': ('beach', 'coast', 'island'),
+        'wildlife': ('wildlife', 'sanctuary', 'zoo', 'bird', 'wetland',
+                     'tiger', 'elephant', 'national-park'),
+        'nature': ('nature', 'waterfall', 'lake', 'hill-station', 'garden',
+                   'river', 'viewpoint', 'forest', 'valley', 'dam', 'reservoir',
+                   'barrage', 'park', 'wetland', 'island', 'cave'),
+        'culture': ('culture', 'art', 'craft', 'museum', 'festival', 'market',
+                    'village', 'town', 'city'),
+        'adventure': ('adventure', 'trek', 'cave', 'hill-station', 'viewpoint',
+                      'waterfall'),
+        'landmark': ('landmark', 'monument', 'city', 'attraction', 'bridge',
+                     'dam', 'tower', 'observatory', 'planetarium', 'stadium',
+                     'university'),
+    }
+    INTEREST_LABELS = {
+        'heritage': 'heritage and monuments',
+        'spiritual': 'spiritual places',
+        'beach': 'beaches',
+        'wildlife': 'wildlife',
+        'nature': 'nature and gardens',
+        'culture': 'culture and city life',
+        'adventure': 'adventure',
+        'landmark': 'landmarks',
+    }
+    RECOMMENDATION_STOPWORDS = frozenset(
+        'the and for with from that this into over under near around across '
+        'its it is are was were has have had a an of in on to by at as or'.split()
+    )
+
+    def recommendation_tokens(text):
+        return [
+            token for token in re.findall(r'[a-z0-9]+', (text or '').lower())
+            if len(token) > 2 and token not in RECOMMENDATION_STOPWORDS
+        ]
+
+    def category_interests(*values):
+        haystack = ' '.join(
+            (value or '').lower().replace('_', '-').replace('|', ' ') for value in values
+        )
+        return {
+            interest for interest, keywords in INTEREST_KEYWORDS.items()
+            if any(keyword in haystack for keyword in keywords)
+        }
+
+    recommendation_cache = {'model': None}
+
+    def recommendation_model():
+        if recommendation_cache['model'] is not None:
+            return recommendation_cache['model']
+        with connection() as db:
+            records = [dict(row) for row in db.execute('''
+                SELECT p.id, p.slug, p.name, p.description, p.category,
+                       p.latitude, p.longitude, p.heritage_id,
+                       p.verification_status, p.image_url, p.source_url,
+                       d.name AS district, d.slug AS district_slug,
+                       r.name AS state, r.slug AS state_slug,
+                       COALESCE(GROUP_CONCAT(DISTINCT t.name), '') AS tags
+                FROM places p
+                JOIN districts d ON d.id=p.district_id
+                JOIN regions r ON r.id=d.region_id
+                LEFT JOIN place_tags pt ON pt.place_id=p.id
+                LEFT JOIN tags t ON t.id=pt.tag_id
+                GROUP BY p.id ORDER BY p.id''')]
+
+        term_frequencies = []
+        document_frequency = {}
+        for record in records:
+            tokens = []
+            tokens.extend(recommendation_tokens(record['name']) * 2)
+            tokens.extend(recommendation_tokens(record['category'].replace('-', ' ')) * 2)
+            tokens.extend(recommendation_tokens(record['district']))
+            tokens.extend(recommendation_tokens(record['state']))
+            tokens.extend(recommendation_tokens(record['tags']) * 2)
+            tokens.extend(recommendation_tokens(record['description']))
+            frequencies = {}
+            for token in tokens:
+                frequencies[token] = frequencies.get(token, 0) + 1
+            term_frequencies.append(frequencies)
+            for token in frequencies:
+                document_frequency[token] = document_frequency.get(token, 0) + 1
+
+        total_documents = len(records) or 1
+        vectors = []
+        for frequencies in term_frequencies:
+            vector = {
+                token: (1 + math.log(count)) * (
+                    math.log((1 + total_documents) / (1 + document_frequency[token])) + 1
+                )
+                for token, count in frequencies.items()
+            }
+            norm = math.sqrt(sum(value * value for value in vector.values())) or 1.0
+            vectors.append({token: value / norm for token, value in vector.items()})
+
+        for record in records:
+            record['tags_list'] = [tag for tag in record['tags'].split(',') if tag]
+            record['interests'] = category_interests(record['category'], record['tags'])
+            record['quality_score'] = round(
+                (0.30 if record.get('image_url') else 0)
+                + (0.25 if record.get('heritage_id') else 0)
+                + (0.20 if record.get('verification_status') == 'verified' else 0)
+                + (0.15 if record['tags_list'] else 0)
+                + (0.10 if len(record.get('description') or '') >= 240 else 0),
+                4,
+            )
+
+        recommendation_cache['model'] = {
+            'records': records,
+            'vectors': vectors,
+            'by_slug': {record['slug']: index for index, record in enumerate(records)},
+        }
+        return recommendation_cache['model']
+
+    def vector_cosine(left, right):
+        if not left or not right:
+            return 0.0
+        if len(left) > len(right):
+            left, right = right, left
+        return sum(value * right.get(token, 0.0) for token, value in left.items())
+
+    def recommendation_item(record):
+        item = dict(record)
+        item.pop('interests', None)
+        item.pop('tags_list', None)
+        item.pop('quality_score', None)
+        item.pop('tags', None)
+        return item
+
+    def recommend_places(interests=None, saved_slugs=None, recent_slugs=None,
+                         exclude_slugs=(), limit=6):
+        model = recommendation_model()
+        limit = max(1, min(int(limit), 18))
+        valid_interests = [
+            interest for interest in (interests or []) if interest in INTEREST_KEYWORDS
+        ]
+        interest_set = set(valid_interests)
+        seed_weights, seed_origins = {}, {}
+        for slug in list(saved_slugs or [])[:10]:
+            seed_weights[slug] = 0.75
+            seed_origins[slug] = 'saved'
+        for slug in list(recent_slugs or [])[:10]:
+            if slug not in seed_weights:
+                seed_weights[slug] = 0.35
+                seed_origins[slug] = 'viewed'
+
+        seed_indexes = []
+        query_vector = {}
+        for slug, weight in seed_weights.items():
+            index = model['by_slug'].get(slug)
+            if index is None:
+                continue
+            seed_indexes.append((index, weight))
+            for token, value in model['vectors'][index].items():
+                query_vector[token] = query_vector.get(token, 0.0) + value * weight
+        norm = math.sqrt(sum(value * value for value in query_vector.values()))
+        if norm:
+            query_vector = {token: value / norm for token, value in query_vector.items()}
+
+        excluded = {
+            model['by_slug'][slug] for slug in exclude_slugs if slug in model['by_slug']
+        }
+        excluded.update(index for index, _ in seed_indexes)
+        strategy = 'personalised' if query_vector or interest_set else 'directory'
+
+        candidates = []
+        for index, record in enumerate(model['records']):
+            if index in excluded:
+                continue
+            content_score = vector_cosine(query_vector, model['vectors'][index])
+            matched = record['interests'] & interest_set
+            interest_score = len(matched) / len(interest_set) if interest_set else 0.0
+            if strategy == 'directory':
+                score = record['quality_score']
+            else:
+                score = (
+                    0.56 * min(1.0, content_score * 1.8)
+                    + 0.34 * interest_score
+                    + 0.10 * record['quality_score']
+                )
+            candidates.append({
+                'index': index,
+                'score': score,
+                'matched': matched,
+            })
+
+        candidates.sort(key=lambda item: (-item['score'], model['records'][item['index']]['name']))
+        selected, state_counts, category_counts = [], {}, {}
+        for candidate in candidates:
+            record = model['records'][candidate['index']]
+            if state_counts.get(record['state'], 0) >= 2:
+                continue
+            if category_counts.get(record['category'], 0) >= 2:
+                continue
+            state_counts[record['state']] = state_counts.get(record['state'], 0) + 1
+            category_counts[record['category']] = category_counts.get(record['category'], 0) + 1
+            selected.append(candidate)
+            if len(selected) >= limit:
+                break
+
+        items = []
+        for candidate in selected:
+            record = model['records'][candidate['index']]
+            item = recommendation_item(record)
+            reasons = []
+            best_seed, best_similarity = None, 0.0
+            for seed_index, _ in seed_indexes:
+                similarity = vector_cosine(
+                    model['vectors'][seed_index], model['vectors'][candidate['index']]
+                )
+                if similarity > best_similarity:
+                    best_similarity, best_seed = similarity, seed_index
+            if best_seed is not None and best_similarity >= 0.12:
+                seed_record = model['records'][best_seed]
+                origin = seed_origins.get(seed_record['slug'])
+                suffix = ', which you saved' if origin == 'saved' else ', which you viewed'
+                reasons.append({
+                    'kind': 'similar',
+                    'label': seed_record['name'],
+                    'text': f"Related to {seed_record['name']}{suffix}",
+                })
+            if candidate['matched']:
+                labels = sorted(candidate['matched'])
+                label = INTEREST_LABELS.get(labels[0], labels[0])
+                reasons.append({
+                    'kind': 'interest',
+                    'label': labels[0],
+                    'text': f'Matches your {label} interest',
+                })
+            if not reasons:
+                reasons.append({
+                    'kind': 'directory',
+                    'label': 'documented',
+                    'text': 'Source-linked entry with a documented description',
+                })
+            item['reason'] = reasons[0]['text']
+            item['reasons'] = reasons[:2]
+            item['matched_interests'] = sorted(candidate['matched'])
+            item['recommendation_score'] = round(candidate['score'], 4)
+            items.append(item)
+        return items, strategy, valid_interests
+
+    def similar_places(record, limit=6):
+        model = recommendation_model()
+        index = model['by_slug'].get(record.get('slug'))
+        if index is None:
+            return []
+        seed = model['records'][index]
+        seed_tags = set(seed['tags_list'])
+        candidates = []
+        for other_index, other in enumerate(model['records']):
+            if other_index == index:
+                continue
+            similarity = vector_cosine(model['vectors'][index], model['vectors'][other_index])
+            if other.get('category') == seed.get('category'):
+                similarity += 0.05
+            if other.get('district') == seed.get('district'):
+                similarity += 0.04
+            shared_tags = seed_tags & set(other['tags_list'])
+            similarity += 0.02 * len(shared_tags)
+            candidates.append((similarity, other_index, shared_tags))
+        candidates.sort(key=lambda item: (-item[0], model['records'][item[1]]['name']))
+
+        selected, state_counts = [], {}
+        for similarity, other_index, shared_tags in candidates:
+            other = model['records'][other_index]
+            if state_counts.get(other['state'], 0) >= 2:
+                continue
+            state_counts[other['state']] = state_counts.get(other['state'], 0) + 1
+            selected.append((similarity, other_index, shared_tags))
+            if len(selected) >= max(1, min(limit, 12)):
+                break
+
+        items = []
+        for similarity, other_index, shared_tags in selected:
+            other = model['records'][other_index]
+            item = recommendation_item(other)
+            if other.get('district') == seed.get('district'):
+                reason = f"Also in {other['district']}, {other['state']}"
+            elif shared_tags:
+                reason = f"Shares the {sorted(shared_tags)[0]} theme"
+            elif other.get('category') == seed.get('category'):
+                label = CATEGORY_BADGE_LABELS.get(
+                    other['category'], other['category'].replace('-', ' ').title()
+                )
+                reason = f'Another {label} place'
+            else:
+                reason = 'Similar description and setting'
+            item['reason'] = reason
+            item['similarity'] = round(min(1.0, similarity), 3)
+            items.append(item)
+        return enrich_places(items)
+
+    @app.get('/api/recommendations')
+    def recommendations_api(
+        interests: str = Query('', max_length=200),
+        saved: str = Query('', max_length=800),
+        recent: str = Query('', max_length=800),
+        exclude: str = Query('', max_length=400),
+        limit: int = Query(6, ge=1, le=18),
+    ):
+        def slug_list(value, cap):
+            return [item.strip() for item in value.split(',') if item.strip()][:cap]
+
+        items, strategy, valid_interests = recommend_places(
+            interests=[item.strip() for item in interests.split(',') if item.strip()][:8],
+            saved_slugs=slug_list(saved, 10),
+            recent_slugs=slug_list(recent, 10),
+            exclude_slugs=slug_list(exclude, 20),
+            limit=limit,
+        )
+        return {
+            'items': enrich_places(items),
+            'strategy': strategy,
+            'interests': valid_interests,
+            'generated_from': 'stored directory fields',
+        }
+
     @app.get('/api/states')
     def states():
         return rows('''SELECT r.*, COUNT(DISTINCT d.id) AS district_count,
@@ -679,6 +1004,7 @@ def create_app(database_path=None):
             result['nearby'] = sorted(nearby, key=lambda p: p['distance_km'])
         else:
             result['nearby'] = []
+        result['similar'] = similar_places(result, limit=6)
         return result
 
     def rows_chunked(sql, ids, chunk_size=400):
@@ -824,6 +1150,91 @@ def create_app(database_path=None):
     def editorial_status_api():
         return editorial_status()
 
+    def insights_data():
+        """Aggregate the directory from stored fields only; no inferred values."""
+        counts = directory_counts()
+        with connection() as db:
+            total_festivals = db.execute('SELECT COUNT(*) FROM festivals').fetchone()[0]
+            total_circuits = db.execute('SELECT COUNT(*) FROM circuits').fetchone()[0]
+            unesco_places = db.execute(
+                'SELECT COUNT(*) FROM places WHERE heritage_id IS NOT NULL'
+            ).fetchone()[0]
+            verified_places = db.execute(
+                "SELECT COUNT(*) FROM places WHERE verification_status='verified'"
+            ).fetchone()[0]
+            source_linked_places = db.execute(
+                "SELECT COUNT(*) FROM places WHERE TRIM(source_url) <> ''"
+            ).fetchone()[0]
+            image_places = db.execute(
+                "SELECT COUNT(*) FROM places WHERE TRIM(image_url) <> ''"
+            ).fetchone()[0]
+            accessibility = {
+                row['accessibility_status']: row['n']
+                for row in db.execute(
+                    'SELECT accessibility_status, COUNT(*) AS n FROM places GROUP BY accessibility_status'
+                )
+            }
+            category_mix = [
+                dict(row) for row in db.execute(
+                    '''SELECT category, COUNT(*) AS places FROM places
+                       GROUP BY category ORDER BY places DESC, category'''
+                )
+            ]
+            top_regions = [
+                dict(row) for row in db.execute(
+                    '''SELECT r.name, r.slug, r.kind, COUNT(DISTINCT d.id) AS districts,
+                              COUNT(p.id) AS places
+                       FROM regions r
+                       LEFT JOIN districts d ON d.region_id=r.id
+                       LEFT JOIN places p ON p.district_id=d.id
+                       GROUP BY r.id ORDER BY places DESC, r.name LIMIT 10'''
+                )
+            ]
+            district_row = db.execute(
+                '''SELECT COUNT(*) AS total,
+                          SUM(CASE WHEN place_count > 0 THEN 1 ELSE 0 END) AS with_places
+                   FROM (
+                       SELECT d.id, COUNT(p.id) AS place_count
+                       FROM districts d LEFT JOIN places p ON p.district_id=d.id
+                       GROUP BY d.id
+                   )'''
+            ).fetchone()
+            festival_sources = [
+                dict(row) for row in db.execute(
+                    '''SELECT source_kind, COUNT(*) AS festivals FROM festivals
+                       GROUP BY source_kind ORDER BY festivals DESC, source_kind'''
+                )
+            ]
+
+        total_places = counts['places']
+        documented_accessibility = total_places - accessibility.get('unknown', 0)
+        top_five_places = sum(item['places'] for item in top_regions[:5])
+        district_total = district_row['total'] or 0
+        districts_with_places = district_row['with_places'] or 0
+        return {
+            **counts,
+            'festivals': total_festivals,
+            'circuits': total_circuits,
+            'unesco_places': unesco_places,
+            'verified_places': verified_places,
+            'source_linked_places': source_linked_places,
+            'image_places': image_places,
+            'accessibility': accessibility,
+            'accessibility_documented': documented_accessibility,
+            'accessibility_documented_pct': round(documented_accessibility / total_places * 100, 1) if total_places else 0,
+            'category_mix': category_mix,
+            'top_regions': top_regions,
+            'top_five_share_pct': round(top_five_places / total_places * 100, 1) if total_places else 0,
+            'districts_with_places': districts_with_places,
+            'districts_without_places': district_total - districts_with_places,
+            'avg_places_per_district': round(total_places / district_total, 1) if district_total else 0,
+            'festival_sources': festival_sources,
+        }
+
+    @app.get('/api/insights')
+    def insights_api():
+        return insights_data()
+
     def page_document(title, content, description='Explore states, districts, heritage, beaches, mountains, culture and festivals across India.', canonical_path='/', json_ld=None, og_image='/assets/state-cover.svg', noindex=False):
         counts = directory_counts()
         canonical_url = SITE_URL + canonical_path
@@ -844,9 +1255,9 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261130-qa3"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-rec1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body data-app="india-explorer" data-server-rendered="true"><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
+<nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><a href="/insights">Data insights</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
 <aside class="profile-drawer" id="profile-drawer" role="dialog" aria-modal="true" aria-label="Traveler profile" aria-hidden="true" tabindex="-1" inert>
 <div class="profile-head"><span class="profile-avatar" id="profile-avatar" aria-hidden="true">🧭</span><div class="profile-identity"><p class="eyebrow">Traveler profile</p><strong id="profile-name-display">Guest traveler</strong><small>Saved on this device</small></div><button class="profile-close" id="profile-close" type="button" aria-label="Close profile">✕</button></div>
@@ -863,7 +1274,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261130-qa3"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261204-rec1"></script></body></html>'''
 
     def server_place_card(item):
         image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)
@@ -884,7 +1295,8 @@ def create_app(database_path=None):
         months = ', '.join(MONTH_NAMES[month - 1] for month in item.get('best_months', []))
         generic_winter_months = {1, 2, 3, 10, 11, 12}
         timing = f'Best in {escape(months)}' if months and set(item.get('best_months', [])) != generic_winter_months else ''
-        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art"><img src="{image_url}" alt="{escape(item['name'])} destination photo" loading="lazy"><span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3><p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" data-name="{escape(item['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
+        reason_html = f'<p class="card-reason">{escape(item["reason"])}</p>' if item.get('reason') else ''
+        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art"><img src="{image_url}" alt="{escape(item['name'])} destination photo" loading="lazy"><span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3>{reason_html}<p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" data-name="{escape(item['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
 
     def category_filter_strip(places_list):
         if len(places_list) < 4:
@@ -1230,7 +1642,7 @@ def create_app(database_path=None):
             fallback_img = image_url
             gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{fallback_img}" target="_blank" rel="noopener noreferrer"><img src="{fallback_img}" alt="{escape(result['name'])} destination photo" loading="eager"></a></section>'''
 
-        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h2>How to reach</h2><p>{escape(result['how_to_reach'])}</p><h2>Before you go &amp; practical notes</h2><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}" data-name="{escape(result['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(result['name'])}">♡ Save</button></div></aside></div><section class="section"><h2>A little further along</h2><p class="muted">Nearby places are sorted by straight-line distance, not road travel time.</p>{server_cards(result['nearby'])}</section>'''
+        content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h2>How to reach</h2><p>{escape(result['how_to_reach'])}</p><h2>Before you go &amp; practical notes</h2><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}" data-name="{escape(result['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(result['name'])}">♡ Save</button></div></aside></div><section class="section"><h2>A little further along</h2><p class="muted">Nearby places are sorted by straight-line distance, not road travel time.</p>{server_cards(result['nearby'])}</section><section class="section"><h2>Similar places</h2><p class="muted">Ranked by stored description, category, tags and location fields — never paid placement.</p>{server_cards(result.get('similar') or [])}</section>'''
         place_schema = {
             "@context": "https://schema.org",
             "@type": "TouristAttraction",
@@ -1542,6 +1954,89 @@ def create_app(database_path=None):
         }
         return page_document('About India Explorer', content, 'India Explorer is an editorial travel-discovery directory for India’s states, districts, festivals and landmarks.', canonical_path='/about', json_ld=about_schema, og_image='/assets/states/odisha.jpg')
 
+    @app.get('/insights', response_class=HTMLResponse)
+    def rendered_insights():
+        data = insights_data()
+        total = data['places'] or 1
+
+        def percent(value, denominator=total):
+            return round(value / denominator * 100, 1) if denominator else 0
+
+        def bar_rows(items, value_key, label_key, href=None):
+            max_value = max((item[value_key] for item in items), default=0) or 1
+            rows = []
+            for item in items:
+                width = max(2, round(item[value_key] / max_value * 100))
+                label = escape(str(item[label_key]))
+                value = f'{item[value_key]:,}'
+                fill = f'<span class="insight-bar-fill" style="width:{width}%"></span>'
+                if href:
+                    row_href = escape(href(item), quote=True)
+                    rows.append(
+                        f'<a class="insight-bar-row" href="{row_href}"><span class="insight-bar-label">{label}</span>'
+                        f'<span class="insight-bar-track">{fill}</span><span class="insight-bar-value">{value}</span></a>'
+                    )
+                else:
+                    rows.append(
+                        f'<div class="insight-bar-row"><span class="insight-bar-label">{label}</span>'
+                        f'<span class="insight-bar-track">{fill}</span><span class="insight-bar-value">{value}</span></div>'
+                    )
+            return ''.join(rows)
+
+        def coverage_row(label, count, denominator, note=''):
+            value = percent(count, denominator)
+            return (
+                f'<div class="coverage-row"><div class="coverage-row-head"><span>{escape(label)}</span>'
+                f'<strong>{count:,} / {denominator:,} · {value:.1f}%</strong></div>'
+                f'<div class="coverage-track"><span style="width:{max(1, value):.1f}%"></span></div>'
+                f'{f"<p>{escape(note)}</p>" if note else ""}</div>'
+            )
+
+        metric_cards = [
+            ('Detailed places', f'{data["places"]:,}', 'Across the live directory', '/explore'),
+            ('Administrative districts', f'{data["districts"]:,}', f'{data["districts_with_places"]:,} have at least one place', None),
+            ('Regions covered', f'{data["states"] + data["union_territories"]}', f'{data["states"]} states + {data["union_territories"]} UTs', '/area'),
+            ('Festivals indexed', f'{data["festivals"]:,}', 'Classified by source type', '/festivals'),
+            ('Curated trails', f'{data["circuits"]:,}', 'Route-validation caveats included', '/circuits'),
+            ('UNESCO-linked places', f'{data["unesco_places"]:,}', f'{percent(data["unesco_places"]):.1f}% of places', None),
+            ('Source-linked entries', f'{data["source_linked_places"]:,}', f'{percent(data["source_linked_places"]):.1f}% of places', None),
+            ('Accessibility documented', f'{data["accessibility_documented"]:,}', f'{data["accessibility_documented_pct"]:.1f}% of places', None),
+        ]
+        def metric_card(label, value, note, href=None):
+            inner = (
+                f'<span class="insight-value">{value}</span>'
+                f'<span class="insight-label">{escape(label)}</span>'
+                f'<span class="insight-note">{escape(note)}</span>'
+            )
+            if href:
+                return f'<a class="insight-card" href="{escape(href, quote=True)}">{inner}</a>'
+            return f'<div class="insight-card">{inner}</div>'
+
+        metric_html = ''.join(metric_card(*card) for card in metric_cards)
+
+        region_bars = bar_rows(data['top_regions'], 'places', 'name', lambda item: f'/state/{item["slug"]}')
+        category_items = [
+            {'label': CATEGORY_BADGE_LABELS.get(item['category'], item['category'].replace('-', ' ').title()), 'places': item['places']}
+            for item in data['category_mix']
+        ]
+        category_bars = bar_rows(category_items, 'places', 'label')
+        source_items = [
+            {'label': FESTIVAL_SOURCE_LABELS.get(item['source_kind'], item['source_kind'] or 'Unclassified').replace(' ↗', ''), 'festivals': item['festivals']}
+            for item in data['festival_sources']
+        ]
+        source_bars = bar_rows(source_items, 'festivals', 'label')
+
+        content = f'''{breadcrumb_html('Data insights')}<p class="eyebrow">Directory analytics</p><h1>The shape of the directory.</h1><p class="lead">A live, source-linked view of what is documented, where coverage is concentrated, and which data gaps remain.</p><div class="insights-grid">{metric_html}</div><div class="insights-split"><section class="insight-panel"><div class="section-head"><div><p class="eyebrow">Regional concentration</p><h2>Top states by place count</h2></div><span class="meta">Top 10</span></div>{region_bars}<p class="insight-footnote">The top five states account for <strong>{data["top_five_share_pct"]:.1f}%</strong> of all detailed places. This reflects editorial coverage, not destination quality.</p></section><section class="insight-panel"><div class="section-head"><div><p class="eyebrow">Interest mix</p><h2>What travellers can explore</h2></div><span class="meta">{len(data["category_mix"])} categories</span></div>{category_bars}</section></div><div class="insights-split"><section class="insight-panel"><div class="section-head"><div><p class="eyebrow">Provenance</p><h2>Festival source mix</h2></div><span class="meta">{data["festivals"]:,} records</span></div>{source_bars}<p class="insight-footnote">Official festival pages and announcements are kept distinct from general state tourism portals.</p></section><section class="insight-panel"><div class="section-head"><div><p class="eyebrow">Data quality</p><h2>Documentation coverage</h2></div><span class="meta">Live checks</span></div><div class="coverage-list">{coverage_row('Places with a source link', data['source_linked_places'], total)} {coverage_row('Places with a primary image', data['image_places'], total)} {coverage_row('Districts with at least one place', data['districts_with_places'], data['districts'])} {coverage_row('Places with documented accessibility', data['accessibility_documented'], total, 'Unknown stays unknown; no accessibility claims are inferred.')} {coverage_row('Places verified against an official source', data['verified_places'], total, 'The directory remains an editorial, source-linked pilot.')}</div></section></div><section class="section"><div class="section-head"><div><p class="eyebrow">Coverage snapshot</p><h2>How evenly is the directory distributed?</h2></div></div><div class="insight-stat-grid"><div class="insight-stat"><span>Average places per district</span><strong>{data["avg_places_per_district"]}</strong><p>Across all {data["districts"]:,} administrative districts.</p></div><div class="insight-stat"><span>Districts without a detailed place</span><strong>{data["districts_without_places"]:,}</strong><p>Coverage gaps are explicit rather than filled with invented entries.</p></div><div class="insight-stat"><span>UNESCO-linked share</span><strong>{percent(data["unesco_places"]):.1f}%</strong><p>{data["unesco_places"]:,} places link to a heritage record.</p></div></div></section><p class="notice">This dashboard aggregates stored fields from the same SQLite directory. It does not infer seasons, costs, accessibility or travel times; missing data remains missing until a source is added.</p>'''
+        insights_schema = {
+            '@context': 'https://schema.org',
+            '@type': 'Dataset',
+            'name': 'India Explorer directory coverage insights',
+            'description': 'Aggregated counts and documentation coverage for places, districts, festivals and trails in India Explorer.',
+            'url': f'{SITE_URL}/insights',
+            'isAccessibleForFree': True,
+        }
+        return page_document('Data insights', content, 'Live directory analytics for place coverage, festival provenance and data quality across India Explorer.', canonical_path='/insights', json_ld=insights_schema, og_image='/assets/states/odisha.jpg')
+
     # Captured once per process so sitemap lastmod is stable rather than changing
     # on every request.
     SITEMAP_LASTMOD = datetime.now(timezone.utc).date().isoformat()
@@ -1550,7 +2045,7 @@ def create_app(database_path=None):
     def sitemap():
         # /saved is private and client-only, and /month/* now redirects to
         # /festivals?month=N, so neither belongs in the sitemap.
-        urls = ['/', '/explore', '/area', '/circuits', '/festivals', '/about']
+        urls = ['/', '/explore', '/area', '/circuits', '/festivals', '/insights', '/about']
         urls.extend(f"/circuit/{item['slug']}" for item in rows('SELECT slug FROM circuits'))
         urls.extend(f"/state/{item['slug']}" for item in rows('SELECT slug FROM regions'))
         urls.extend(f"/district/{item['slug']}" for item in rows('SELECT slug FROM districts'))

@@ -1360,6 +1360,75 @@ def test_editorial_status(client):
     }
 
 
+def test_insights_dashboard_uses_existing_directory_data(client):
+    data = client.get('/api/insights').json()
+    assert data['places'] == 3568
+    assert data['districts'] == 792
+    assert data['states'] == 28
+    assert data['union_territories'] == 8
+    assert data['festivals'] == 295
+    assert data['circuits'] >= 20
+    assert sum(data['accessibility'].values()) == 3568
+    assert sum(item['places'] for item in data['category_mix']) == 3568
+    assert len(data['top_regions']) == 10
+    assert data['districts_with_places'] + data['districts_without_places'] == 792
+    assert sum(item['festivals'] for item in data['festival_sources']) == 295
+
+    page = client.get('/insights')
+    assert page.status_code == 200
+    assert 'The shape of the directory.' in page.text
+    assert 'Top states by place count' in page.text
+    assert 'Festival source mix' in page.text
+    assert 'Documentation coverage' in page.text
+    assert 'no accessibility claims are inferred' in page.text
+    assert 'href="/insights"' in page.text
+    assert '<link rel="canonical" href="https://traveling-ketch.vercel.app/insights">' in page.text
+
+
+def test_recommendation_engine_is_explainable_and_grounded(client):
+    data = client.get('/api/recommendations?interests=nature,heritage&limit=6').json()
+    assert data['strategy'] == 'personalised'
+    assert data['generated_from'] == 'stored directory fields'
+    items = data['items']
+    assert len(items) == 6
+    assert len({item['slug'] for item in items}) == len(items)
+    assert all(item['reason'] for item in items)
+    assert all(item['reason'] == item['reasons'][0]['text'] for item in items)
+    assert all(item['reasons'][0]['kind'] in ('interest', 'directory') for item in items)
+    assert all(item['recommendation_score'] >= 0 for item in items)
+    assert any(item['matched_interests'] for item in items)
+    state_counts = {}
+    category_counts = {}
+    for item in items:
+        state_counts[item['state']] = state_counts.get(item['state'], 0) + 1
+        category_counts[item['category']] = category_counts.get(item['category'], 0) + 1
+    assert max(state_counts.values()) <= 2
+    assert max(category_counts.values()) <= 2
+
+    cold = client.get('/api/recommendations?limit=3').json()
+    assert cold['strategy'] == 'directory'
+    assert len(cold['items']) == 3
+    assert all(item['reasons'][0]['kind'] == 'directory' for item in cold['items'])
+
+    saved = client.get('/api/recommendations?saved=puri-jagannath-temple&limit=6').json()
+    assert saved['strategy'] == 'personalised'
+    assert 'puri-jagannath-temple' not in {item['slug'] for item in saved['items']}
+    assert any(item['reasons'][0]['kind'] == 'similar' for item in saved['items'])
+
+
+def test_place_pages_show_similar_places(client):
+    place = client.get('/api/places/puri-jagannath-temple').json()
+    similar = place['similar']
+    assert 1 <= len(similar) <= 6
+    assert 'puri-jagannath-temple' not in {item['slug'] for item in similar}
+    assert all(item['reason'] and 'similarity' in item for item in similar)
+
+    detail = client.get('/place/puri-jagannath-temple').text
+    assert 'Similar places' in detail
+    assert 'never paid placement' in detail
+    assert 'card-reason' in detail
+
+
 def test_place_pages_show_editorial_verification_state(client):
     verified = client.get('/place/ananta-basudeva-temple').text
     assert 'Official-source verified' in verified

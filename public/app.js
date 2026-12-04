@@ -182,22 +182,34 @@ async function renderPersonalisedRow() {
   const container = document.querySelector('#personalised-cards');
   const heading = document.querySelector('#personalised-heading');
   if (!section || !container) return;
-  if (!profile.interests.length) { section.hidden = true; container.innerHTML = ''; return; }
+  if (!profile.interests.length && !saved.size && !recent.length) {
+    section.hidden = true;
+    container.innerHTML = '';
+    return;
+  }
   try {
-    const places = await loadPlaces();
-    const groups = profile.interests.map(interest => places.filter(place => place.category === interest));
-    const matches = [];
-    for (let index = 0; matches.length < 6 && groups.some(group => group.length > index); index += 1) {
-      groups.forEach(group => { if (group[index] && matches.length < 6) matches.push(group[index]); });
-    }
-    if (!matches.length) { section.hidden = true; return; }
+    const params = new URLSearchParams();
+    if (profile.interests.length) params.set('interests', profile.interests.join(','));
+    if (saved.size) params.set('saved', [...saved].slice(0, 10).join(','));
+    if (recent.length) params.set('recent', recent.slice(0, 10).join(','));
+    params.set('limit', '6');
+    const data = await api('recommendations?' + params.toString());
+    const matches = Array.isArray(data.items) ? data.items : [];
+    if (!matches.length) { section.hidden = true; container.innerHTML = ''; return; }
     if (heading) {
       const labels = profile.interests.map(categoryLabel);
-      const joined = labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
-      heading.textContent = `Because you like ${joined}`;
+      if (labels.length) {
+        const joined = labels.length === 1 ? labels[0] : `${labels.slice(0, -1).join(', ')} and ${labels[labels.length - 1]}`;
+        heading.textContent = `Because you like ${joined}`;
+      } else if (saved.size) {
+        heading.textContent = 'More like your saved places';
+      } else {
+        heading.textContent = 'Related to places you viewed';
+      }
     }
     container.innerHTML = matches.map(placeCard).join('');
     section.hidden = false;
+    syncSavedButtons(container);
   } catch { section.hidden = true; }
 }
 async function renderProfile() {
@@ -322,7 +334,8 @@ function placeCard(p) {
     : '';
   const locationText = displayLocation(p);
   const locationDisplay = locationText ? `📍 ${esc(locationText)}` : '';
-  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3><p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
+  const reason = p.reason ? `<p class="card-reason">${esc(p.reason)}</p>` : '';
+  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3>${reason}<p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
 }
 function regionCard(r, kind) {
   const initials = r.name.split(/\s+/).map(word => word[0]).slice(0, 2).join('');
@@ -683,7 +696,7 @@ async function placePage(slug) {
     const mainImg = galleryImages[0];
     gallery = `<section class="place-gallery place-gallery-single" aria-label="Photo of ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(mainImg.image_url)}" alt="${esc(mainImg.alt_text)}" loading="eager"></a></section>`;
   }
-  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h2>How to reach</h2><p>${esc(p.how_to_reach)}</p><h2>Before you go &amp; practical notes</h2><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section>`;
+  return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h2>How to reach</h2><p>${esc(p.how_to_reach)}</p><h2>Before you go &amp; practical notes</h2><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section><section class="section"><h2>Similar places</h2><p>Ranked by stored description, category, tags and location fields — never paid placement.</p>${cards(p.similar || [])}</section>`;
 }
 let exploreAllPlaces = [];
 const EXPLORE_BATCH = 48;
@@ -1981,6 +1994,7 @@ root.addEventListener('click', event => {
     }
     updateCount();
     renderProfile();
+    renderPersonalisedRow();
     sharedSave.textContent = 'Saved to your collection ✓';
     sharedSave.disabled = true;
     return;
@@ -2001,6 +2015,7 @@ root.addEventListener('click', event => {
     syncSavedButtons();
     updateCount();
     renderProfile();
+    renderPersonalisedRow();
     if (location.hash === '#/saved' || currentPath === '/saved') route();
   }
 });

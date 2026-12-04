@@ -3749,3 +3749,233 @@ body[data-theme="dark"] .correction-status {
     display: none !important;
   }
 }
+
+/* Data insights dashboard */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 26px 0;
+}
+
+.insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 14px 28px -24px rgba(11, 65, 68, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 18px 34px -24px rgba(11, 65, 68, 0.7);
+}
+
+.insight-value {
+  color: var(--heading);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1;
+}
+
+.insight-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.insight-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.insights-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 26px 0;
+}
+
+.insight-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.insight-panel .section-head {
+  margin-top: 0;
+}
+
+.insight-bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 1.3fr) minmax(110px, 3fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+a.insight-bar-row:hover {
+  text-decoration: none;
+}
+
+a.insight-bar-row:hover .insight-bar-label {
+  color: var(--orange);
+}
+
+.insight-bar-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.insight-bar-track {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 42%, transparent);
+}
+
+.insight-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), color-mix(in srgb, var(--orange) 72%, var(--green)));
+}
+
+.insight-bar-value {
+  min-width: 3ch;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.insight-footnote {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.coverage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.coverage-row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+  font-size: 0.82rem;
+}
+
+.coverage-row-head strong {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.coverage-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 42%, transparent);
+}
+
+.coverage-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--orange));
+}
+
+.coverage-row p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.insight-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.insight-stat {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.insight-stat span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.insight-stat strong {
+  display: block;
+  margin: 6px 0;
+  color: var(--heading);
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+}
+
+.insight-stat p {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 760px) {
+  .insights-split {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-panel {
+    padding: 18px;
+  }
+
+  .insight-bar-row {
+    grid-template-columns: minmax(80px, 1.2fr) minmax(80px, 2fr) auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insight-card {
+    transition: none;
+  }
+}
+
+/* Explainable recommendation reasons */
+.card p.card-reason {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px 0 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+body[data-theme="dark"] .card p.card-reason {
+  background: color-mix(in srgb, var(--orange) 18%, transparent);
+  color: var(--orange);
+}
