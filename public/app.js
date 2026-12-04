@@ -1377,6 +1377,26 @@ function initTripPlanner() {
     builder.innerHTML = generateItineraryHtml(userPlaces, shareUrl, trip);
     const copyLink = document.getElementById('copy-saved-link');
     if (copyLink) copyLink.dataset.shareUrl = shareUrl;
+    const planned = (trip.days || []).flat().map(slug => bySlug.get(slug)).filter(Boolean);
+    if (planned.length >= 2) {
+      const byDay = (trip.days || []).map(day => day.map(slug => bySlug.get(slug)).filter(Boolean)).filter(day => day.length);
+      let totalDistance = 0;
+      byDay.forEach(day => { totalDistance += pathDistance(day); });
+      const counts = byDay.map(d => d.length);
+      const mean = counts.reduce((a, b) => a + b, 0) / (counts.length || 1);
+      const variance = counts.length > 1 ? counts.reduce((sum, c) => sum + Math.pow(c - mean, 2), 0) / counts.length : 0;
+      const balance = counts.length > 1 && mean ? Math.max(0, 1 - (Math.sqrt(variance) / mean)) : 1;
+      const categories = new Set(planned.map(p => p.category).filter(Boolean));
+      showTripScore({
+        days: byDay,
+        totalDistanceKm: Math.round(totalDistance * 10) / 10,
+        categoryDiversity: Math.round((categories.size / Math.max(1, planned.length)) * 1000) / 1000,
+        dayBalance: Math.round(balance * 1000) / 1000,
+        mixedStateDays: byDay.filter(d => new Set(d.map(p => p.state)).size > 1).length,
+      });
+    } else {
+      showTripScore(null);
+    }
   }
 
   function wireDayMeta() {
@@ -1475,32 +1495,145 @@ function initTripPlanner() {
   }
 
   if (addDayBtn) addDayBtn.onclick = () => { trip.days.push([]); persist(); render(); refreshItinerary(); };
-  if (autoBtn) autoBtn.onclick = () => {
-    // auto-plan: nearest-neighbor across all saved, 2 per day
-    const ordered = [];
-    const remaining = [...saved];
-    if (remaining.length) {
-      ordered.push(remaining.shift());
-      while (remaining.length) {
-        const cur = ordered[ordered.length-1];
-        const pcur = placeOf(cur);
-        let ni = 0, nd = Infinity;
-        remaining.forEach((s, idx) => {
-          const pp = placeOf(s);
-          if (pcur && pp) {
-            const d = haversineKm(pcur.latitude, pcur.longitude, pp.latitude, pp.longitude);
-            if (d < nd) { nd = d; ni = idx; }
+  function haversineDistance(a, b) {
+    return haversineKm(a.latitude, a.longitude, b.latitude, b.longitude);
+  }
+  function pathDistance(items) {
+    let total = 0;
+    for (let i = 1; i < items.length; i++) total += haversineDistance(items[i - 1], items[i]);
+    return total;
+  }
+  function nearestOrder(items, start) {
+    const remaining = items.slice();
+    if (!remaining.length) return [];
+    let first = start;
+    if (!first) first = remaining.slice().sort((a, b) => (a.latitude - b.latitude) || (a.longitude - b.longitude))[0];
+    const ordered = [first];
+    for (let i = remaining.length - 1; i >= 0; i--) if (remaining[i].slug === first.slug) remaining.splice(i, 1);
+    while (remaining.length) {
+      const current = ordered[ordered.length - 1];
+      let best = 0, bestDist = Infinity;
+      remaining.forEach((p, idx) => {
+        const d = haversineDistance(current, p);
+        if (d < bestDist || (d === bestDist && p.name < remaining[best].name)) { bestDist = d; best = idx; }
+      });
+      ordered.push(remaining.splice(best, 1)[0]);
+    }
+    return ordered;
+  }
+  function twoOpt(items) {
+    const best = items.slice();
+    if (best.length < 4) return best;
+    let improved = true;
+    while (improved) {
+      improved = false;
+      for (let i = 1; i < best.length - 2; i++) {
+        for (let j = i + 1; j < best.length; j++) {
+          if (j - i === 1) continue;
+          const candidate = best.slice(0, i).concat(best.slice(i, j).reverse(), best.slice(j));
+          if (pathDistance(candidate) + 0.01 < pathDistance(best)) {
+            best.splice(0, best.length, ...candidate);
+            improved = true;
           }
-        });
-        ordered.push(remaining.splice(ni, 1)[0]);
+        }
       }
     }
-    const days = [];
-    for (let i = 0; i < ordered.length; i += 2) days.push(ordered.slice(i, i + 2));
-    trip.days = days.length ? days : [[]];
+    return best;
+  }
+  function clusterPlaces(items, dayCount) {
+    const remaining = items.slice();
+    if (!remaining.length) return [];
+    const k = Math.max(1, Math.min(dayCount, remaining.length));
+    const seeds = [remaining.slice().sort((a, b) => (a.latitude - b.latitude) || (a.longitude - b.longitude))[0]];
+    let pool = remaining.filter(p => p.slug !== seeds[0].slug);
+    while (seeds.length < k && pool.length) {
+      let next = pool[0], nextScore = -1;
+      pool.forEach(p => {
+        const score = Math.min(...seeds.map(s => haversineDistance(p, s)));
+        if (score > nextScore) { nextScore = score; next = p; }
+      });
+      seeds.push(next);
+      pool = pool.filter(p => p.slug !== next.slug);
+    }
+    const clusters = seeds.map(s => [s]);
+    const maxSize = Math.ceil(items.length / k);
+    pool.sort((a, b) => (a.latitude - b.latitude) || (a.longitude - b.longitude)).forEach(place => {
+      let best = 0, bestCost = Infinity;
+      clusters.forEach((cluster, idx) => {
+        const full = cluster.length >= maxSize ? 1 : 0;
+        const dist = Math.min(...cluster.map(p => haversineDistance(place, p)));
+        const cost = full * 100000 + dist + cluster.length * 0.01;
+        if (cost < bestCost) { bestCost = cost; best = idx; }
+      });
+      clusters[best].push(place);
+    });
+    return clusters.filter(c => c.length);
+  }
+  function optimizeTrip(places, requestedDays) {
+    const n = places.length;
+    const dayCount = Math.max(1, Math.min(requestedDays || Math.max(1, Math.ceil(n / 3)), n, 14));
+    const clusters = clusterPlaces(places, dayCount).sort((a, b) => {
+      const alat = Math.min(...a.map(p => p.latitude)), blat = Math.min(...b.map(p => p.latitude));
+      if (alat !== blat) return alat - blat;
+      return Math.min(...a.map(p => p.longitude)) - Math.min(...b.map(p => p.longitude));
+    });
+    let previousEnd = null;
+    let totalDistance = 0;
+    const days = clusters.map(cluster => {
+      const start = previousEnd ? cluster.slice().sort((a, b) => haversineDistance(previousEnd, a) - haversineDistance(previousEnd, b))[0] : null;
+      const ordered = twoOpt(nearestOrder(cluster, start));
+      const distance = Math.round(pathDistance(ordered) * 10) / 10;
+      totalDistance += distance;
+      previousEnd = ordered[ordered.length - 1];
+      return { stops: ordered.map(p => p.slug), distance, categories: [...new Set(ordered.map(p => p.category).filter(Boolean))], states: [...new Set(ordered.map(p => p.state).filter(Boolean))] };
+    });
+    const counts = days.map(d => d.stops.length);
+    const mean = counts.reduce((a, b) => a + b, 0) / (counts.length || 1);
+    const variance = counts.length > 1 ? counts.reduce((sum, c) => sum + Math.pow(c - mean, 2), 0) / counts.length : 0;
+    const balance = counts.length > 1 && mean ? Math.max(0, 1 - (Math.sqrt(variance) / mean)) : 1;
+    const categories = new Set(days.flatMap(d => d.categories));
+    return {
+      days,
+      totalDistanceKm: Math.round(totalDistance * 10) / 10,
+      categoryDiversity: Math.round((categories.size / Math.max(1, n)) * 1000) / 1000,
+      dayBalance: Math.round(balance * 1000) / 1000,
+      mixedStateDays: days.filter(d => d.states.length > 1).length,
+    };
+  }
+  function showTripScore(score) {
+    let el = document.getElementById('trip-score');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'trip-score';
+      el.className = 'trip-score';
+      const board = document.getElementById('trip-board');
+      if (board) board.insertAdjacentElement('beforebegin', el);
+    }
+    if (!score) { el.innerHTML = ''; return; }
+    const warnings = [];
+    if (score.mixedStateDays) warnings.push(`Some days include stops in different states. Check transport and route feasibility before relying on that grouping.`);
+    warnings.push('Distances are straight-line estimates between coordinates, not road, rail, ferry or travel-time routes.');
+    el.innerHTML = `
+      <div class="trip-score-grid">
+        <div><strong>${score.totalDistanceKm} km</strong><span>Total straight-line distance</span></div>
+        <div><strong>${score.days.length}</strong><span>Days</span></div>
+        <div><strong>${Math.round(score.dayBalance * 100)}%</strong><span>Day balance</span></div>
+        <div><strong>${Math.round(score.categoryDiversity * 100)}%</strong><span>Category diversity</span></div>
+      </div>
+      <p class="trip-score-method">Optimized by balanced geographic clustering + nearest-neighbour ordering with 2-opt improvement.</p>
+      ${warnings.map(w => `<p class="trip-score-warning">${esc(w)}</p>`).join('')}
+    `;
+  }
+
+  if (autoBtn) autoBtn.onclick = () => {
+    const selected = allPlaces.filter(p => saved.has(p.slug));
+    if (selected.length < 2) return;
+    const result = optimizeTrip(selected);
+    trip.days = result.days.map(d => d.stops);
     persist();
     render();
     refreshItinerary();
+    showTripScore(result);
   };
   if (clearBtn) clearBtn.onclick = () => {
     if (!confirm('Clear the day plan? Saved places stay in your favorites.')) return;
@@ -1512,6 +1645,7 @@ function initTripPlanner() {
   };
 
   render();
+  refreshItinerary();
 }
 
 function initCircuitMap() {

@@ -697,6 +697,166 @@ def create_app(database_path=None):
             items.append(item)
         return enrich_places(items)
 
+
+    def _itinerary_distance(a, b):
+        return distance(a, b)
+
+    def _itinerary_path_distance(items):
+        return round(sum(_itinerary_distance(items[i - 1], items[i]) for i in range(1, len(items))), 1)
+
+    def _nearest_neighbor_order(items, start=None):
+        remaining = list(items)
+        if not remaining:
+            return []
+        if start is None:
+            ordered = [min(remaining, key=lambda p: (p['latitude'], p['longitude']))]
+        else:
+            ordered = [start]
+        remaining = [p for p in remaining if p['slug'] != ordered[0]['slug']]
+        while remaining:
+            current = ordered[-1]
+            nxt = min(remaining, key=lambda p: (_itinerary_distance(current, p), p['name']))
+            ordered.append(nxt)
+            remaining = [p for p in remaining if p['slug'] != nxt['slug']]
+        return ordered
+
+    def _two_opt(items):
+        best = list(items)
+        if len(best) < 4:
+            return best
+        improved = True
+        while improved:
+            improved = False
+            for i in range(1, len(best) - 2):
+                for j in range(i + 1, len(best)):
+                    if j - i == 1:
+                        continue
+                    candidate = best[:i] + best[i:j][::-1] + best[j:]
+                    if _itinerary_path_distance(candidate) < _itinerary_path_distance(best):
+                        best = candidate
+                        improved = True
+        return best
+
+    def _balanced_geo_clusters(items, day_count):
+        remaining = list(items)
+        if not remaining:
+            return []
+        day_count = max(1, min(day_count, len(remaining)))
+        seeds = [min(remaining, key=lambda p: (p['latitude'], p['longitude']))]
+        remaining = [p for p in remaining if p['slug'] != seeds[0]['slug']]
+        while len(seeds) < day_count and remaining:
+            nxt = max(
+                remaining,
+                key=lambda p: min(_itinerary_distance(p, s) for s in seeds),
+            )
+            seeds.append(nxt)
+            remaining = [p for p in remaining if p['slug'] != nxt['slug']]
+        clusters = {seed['slug']: [seed] for seed in seeds}
+        max_size = math.ceil(len(items) / day_count)
+        for place in sorted(remaining, key=lambda p: (p['latitude'], p['longitude'])):
+            options = sorted(
+                seeds,
+                key=lambda s: (
+                    len(clusters[s['slug']]) >= max_size,
+                    _itinerary_distance(place, s),
+                    len(clusters[s['slug']]),
+                ),
+            )
+            clusters[options[0]['slug']].append(place)
+        return [clusters[seed['slug']] for seed in seeds if clusters[seed['slug']]]
+
+    def optimize_itinerary(slugs, requested_days=None):
+        slugs = [slug for slug in dict.fromkeys(slugs) if slug]
+        if not slugs:
+            return {'error': 'Select at least one saved destination.'}
+        placeholders = ','.join('?' for _ in slugs)
+        items = enrich_places(rows(place_select + f' WHERE p.slug IN ({placeholders})', slugs))
+        by_slug = {item['slug']: item for item in items}
+        ordered_input = [by_slug[slug] for slug in slugs if slug in by_slug]
+        if len(ordered_input) < 2:
+            return {'error': 'Need at least two saved destinations to build an itinerary.'}
+
+        n = len(ordered_input)
+        if requested_days is None:
+            day_count = min(n, max(1, math.ceil(n / 3)))
+        else:
+            day_count = max(1, min(int(requested_days), n, 14))
+        clusters = _balanced_geo_clusters(ordered_input, day_count)
+        clusters.sort(key=lambda cluster: (min(p['latitude'] for p in cluster), min(p['longitude'] for p in cluster)))
+
+        days = []
+        previous_end = None
+        total_distance = 0.0
+        for cluster in clusters:
+            start = min(cluster, key=lambda p: _itinerary_distance(previous_end, p)) if previous_end else None
+            ordered = _two_opt(_nearest_neighbor_order(cluster, start=start))
+            leg_km = []
+            for i in range(1, len(ordered)):
+                leg_km.append(round(_itinerary_distance(ordered[i - 1], ordered[i]), 1))
+            day_distance = round(sum(leg_km), 1)
+            total_distance += day_distance
+            categories = sorted({p['category'] for p in ordered if p.get('category')})
+            states = sorted({p['state'] for p in ordered if p.get('state')})
+            days.append({
+                'stops': [p['slug'] for p in ordered],
+                'stop_count': len(ordered),
+                'distance_km': day_distance,
+                'categories': categories,
+                'states': states,
+                'mixed_states': len(states) > 1,
+            })
+            previous_end = ordered[-1]
+
+        stop_counts = [day['stop_count'] for day in days] or [0]
+        mean_stops = sum(stop_counts) / len(stop_counts)
+        balance = 1.0
+        if len(stop_counts) > 1 and mean_stops:
+            variance = sum((count - mean_stops) ** 2 for count in stop_counts) / len(stop_counts)
+            balance = max(0.0, 1.0 - (math.sqrt(variance) / mean_stops))
+        all_categories = {category for day in days for category in day['categories']}
+        diversity = (len(all_categories) / n) if n else 0.0
+        warnings = []
+        if any(day['mixed_states'] for day in days):
+            warnings.append('Some days include stops in different states. Check transport and border/route feasibility before relying on that grouping.')
+        warnings.append('Distances are straight-line estimates between coordinates, not road, rail, ferry or travel-time routes.')
+
+        return {
+            'days': days,
+            'day_count': len(days),
+            'stop_count': n,
+            'total_distance_km': round(total_distance, 1),
+            'average_leg_km': round(total_distance / max(1, n - len(days)), 1),
+            'category_diversity': round(diversity, 3),
+            'day_balance': round(balance, 3),
+            'warnings': warnings,
+            'method': 'Balanced geographic clustering + nearest-neighbour ordering with 2-opt improvement (straight-line distance only).',
+        }
+    @app.get('/api/itinerary/optimize')
+    def itinerary_optimize_api(
+        slugs: str = Query('', max_length=4000),
+        days: int = Query(0, ge=0, le=14),
+    ):
+        slug_list = [item.strip() for item in slugs.split(',') if item.strip()][:30]
+        plan = optimize_itinerary(slug_list, requested_days=days or None)
+        if 'error' in plan:
+            return plan
+        by_slug = {
+            item['slug']: item
+            for item in enrich_places(rows(
+                place_select + " WHERE p.slug IN ({})".format(','.join('?' for _ in slug_list)),
+                slug_list,
+            )) if slug_list
+        }
+        plan['days'] = [
+            {
+                **day,
+                'stops': [by_slug[slug] for slug in day['stops'] if slug in by_slug],
+            }
+            for day in plan['days']
+        ]
+        plan['generated_from'] = 'stored place coordinates, categories and location fields'
+        return plan
+
     @app.get('/api/recommendations')
     def recommendations_api(
         interests: str = Query('', max_length=200),
@@ -1650,7 +1810,7 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-search1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-itinerary1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body data-app="india-explorer" data-server-rendered="true"><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><a href="/insights">Data insights</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
@@ -1669,7 +1829,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261204-search1"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261204-itinerary1"></script></body></html>'''
 
     def server_place_card(item):
         image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)

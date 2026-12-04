@@ -707,6 +707,27 @@ def test_gujarat_import_truncations_are_trimmed():
     assert by_slug['champaner-pavagadh']['entry_fee'] == UNKNOWN_ENTRY_FEE
 
 
+def test_itinerary_optimizer_api_builds_grounded_day_plan(client):
+    response = client.get('/api/itinerary/optimize?slugs=amber-fort,jantar-mantar,taj-mahal,hawa-mahal&days=2')
+    assert response.status_code == 200
+    data = response.json()
+    assert data['day_count'] == 2
+    assert data['stop_count'] == 4
+    assert data['total_distance_km'] >= 0
+    assert data['method'].startswith('Balanced geographic clustering')
+    assert 'straight-line' in data['warnings'][-1].lower()
+    slugs = [stop['slug'] for day in data['days'] for stop in day['stops']]
+    assert sorted(slugs) == ['amber-fort', 'hawa-mahal', 'jantar-mantar', 'taj-mahal']
+    assert all(day['distance_km'] >= 0 for day in data['days'])
+    assert all(isinstance(day['categories'], list) for day in data['days'])
+
+
+def test_itinerary_optimizer_api_rejects_small_input(client):
+    response = client.get('/api/itinerary/optimize?slugs=amber-fort&days=1')
+    assert response.status_code == 200
+    assert 'error' in response.json()
+
+
 def test_canonical_data_and_seeded_catalogue_validate(tmp_path):
     errors, warnings = validate_all_state_data()
     assert errors == []

@@ -171,6 +171,7 @@ The website stores a destination-specific image URL for every place. All 3,568 c
 - `GET /api/recommendations?interests=nature,heritage&saved=slug1,slug2&recent=slug3&limit=6` — explainable content-similarity ranking with per-item reasons
 - `GET /api/insights` — live directory aggregates, coverage and provenance breakdowns
 - `GET /api/search?q=temples+in+Puri&kind=place&limit=12` — grounded semantic retrieval with citations and an extractive answer
+- `GET /api/itinerary/optimize?slugs=amber-fort,jantar-mantar,taj-mahal&days=2` — draft day-wise plan using stored coordinates/categories (straight-line distances only)
 - `GET /api/festivals?month=8&district=alappuzha`
 - `POST /api/corrections` — validated correction intake; JSON body with `place_slug`, `field`, `value`, optional `reason`, `source_url` and empty `website`
 - `GET /api/corrections?status=pending` — moderation queue; requires `CORRECTIONS_ADMIN_TOKEN` as an `X-Admin-Token` header (query `token` also accepted for manual checks)
