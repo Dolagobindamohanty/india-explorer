@@ -1429,6 +1429,112 @@ def test_place_pages_show_similar_places(client):
     assert 'card-reason' in detail
 
 
+def test_semantic_search_returns_grounded_citations(client):
+    data = client.get('/api/search?q=Taj%20Mahal').json()
+    assert data['mode'] == 'semantic'
+    assert data['generated_from'] == 'stored directory fields'
+    assert data['tokens'] == ['taj', 'mahal']
+    assert data['total'] >= len(data['results']) >= 1
+    assert data['facets'].get('place', 0) >= 1
+    assert data['results'][0]['slug'] == 'taj-mahal'
+    assert data['results'][0]['url'] == '/place/taj-mahal'
+
+    answer = data['answer']
+    assert answer is not None
+    assert 'Taj Mahal' in answer['text']
+    assert answer['citations'][0] == {
+        'label': 'Destination: Taj Mahal, Agra',
+        'url': '/place/taj-mahal',
+        'external': False,
+    }
+    assert any(item['external'] for item in answer['citations'])
+    assert all(item['url'].startswith('http') for item in answer['citations'] if item['external'])
+
+    for item in data['results']:
+        assert item['name'] and item['snippet'] and item['url'].startswith('/')
+        assert item['score'] > 0
+        assert item['matched_terms']
+        assert item['source_url'] == '' or item['source_url'].startswith('http')
+
+    limited = client.get('/api/search?q=Puri&limit=3').json()
+    assert len(limited['results']) == 3
+    assert limited['total'] > 3
+
+    places_only = client.get('/api/search?q=Puri&kind=place').json()
+    assert places_only['results']
+    assert {item['kind'] for item in places_only['results']} == {'place'}
+    assert set(places_only['facets']) == {'place'}
+
+
+def test_semantic_search_covers_districts_festivals_and_trails(client):
+    puri = client.get('/api/search?q=Puri&kind=district').json()
+    assert puri['results'][0]['name'] == 'Puri'
+    assert puri['results'][0]['url'] == '/district/puri'
+
+    onam = client.get('/api/search?q=Onam').json()
+    assert onam['results'][0]['kind'] == 'festival'
+    assert onam['results'][0]['name'] == 'Onam'
+    assert onam['results'][0]['months'] == [8, 9]
+    assert 'recorded in August' in onam['answer']['text']
+    assert all('Poonam' not in item['name'] for item in onam['results'])
+
+    trail = client.get('/api/search?q=Char%20Dham').json()
+    assert trail['results'][0]['kind'] == 'circuit'
+    assert trail['results'][0]['url'] == '/circuit/char-dham'
+    assert 'with 4 stops' in trail['answer']['text']
+
+
+def test_semantic_search_never_invents_a_fallback(client):
+    empty = client.get('/api/search?q=').json()
+    assert empty['results'] == []
+    assert empty['answer'] is None
+    assert empty['total'] == 0
+    assert empty['facets'] == {}
+
+    missing = client.get('/api/search?q=qqqzzzxxx').json()
+    assert missing['results'] == []
+    assert missing['answer'] is None
+    assert missing['total'] == 0
+
+
+def test_search_page_is_server_rendered_and_cited(client):
+    landing = client.get('/search')
+    assert landing.status_code == 200
+    assert 'Ask the directory.' in landing.text
+    assert 'Grounded, not generated.' in landing.text
+    assert 'Beaches in Goa' in landing.text
+    assert 'href="/search?q=beaches+in+Goa"' in landing.text
+
+    home = client.get('/').text
+    assert 'Ask the directory' in home
+    assert 'href="/search"' in home
+    assert '/search?q=' in (ASSETS / 'app.js').read_text(encoding='utf-8')
+
+    page = client.get('/search?q=Taj%20Mahal')
+    assert page.status_code == 200
+    assert 'Results for “Taj Mahal”' in page.text
+    assert 'Grounded answer' in page.text
+    assert 'From the directory' in page.text
+    assert 'Sources:' in page.text
+    assert 'href="/place/taj-mahal"' in page.text
+    assert 'Official source ↗' in page.text
+    assert 'Directory matches' in page.text
+    assert 'search-result' in page.text
+    assert '<meta name="robots" content="noindex, follow">' in page.text
+
+    filtered = client.get('/search?q=Puri&kind=place')
+    assert '<input type="hidden" name="kind" value="place">' in filtered.text
+    assert 'data-kind="place"' in filtered.text
+    assert 'data-kind="district"' not in filtered.text
+
+    missing = client.get('/search?q=qqqzzzxxx')
+    assert 'No stored entry matched' in missing.text
+    assert 'Grounded answer' not in missing.text
+
+    sitemap = client.get('/sitemap.xml').text
+    assert '<loc>https://traveling-ketch.vercel.app/search</loc>' in sitemap
+
+
 def test_place_pages_show_editorial_verification_state(client):
     verified = client.get('/place/ananta-basudeva-temple').text
     assert 'Official-source verified' in verified

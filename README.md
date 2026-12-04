@@ -82,6 +82,7 @@ FastAPI deployment, so no CORS configuration is needed.
 - A personalised home row built from an explainable content-similarity model over stored descriptions, categories, tags and location fields; each recommendation shows why it was selected.
 - A live `/insights` dashboard and `/api/insights` endpoint that aggregate place, district, festival, provenance and documentation-coverage statistics without inferring missing values.
 - `Similar places` on every destination page, ranked with the same stored-field model and limited to two places per state for variety.
+- A grounded `/search` page and `/api/search` endpoint that retrieve destinations, districts, states, festivals and trails with TF-IDF similarity; clear matches get an extractive answer with directory and official-source citations, while missing details stay unknown.
 - Day-by-day trip planner with editable start times and day notes, printable itinerary, WhatsApp sharing and a shareable `plan` link that preserves the chosen days and times: `/saved?places=slug1,slug2&plan=...`.
 - `FAQPage` structured data on the festival calendar and About page, explaining recurring dates and straight-line estimates.
 - Live current weather and a three-day forecast on each place page, fetched server-side from Open-Meteo, cached for ten minutes, and kept separate from typical best-season guidance.
@@ -169,6 +170,7 @@ The website stores a destination-specific image URL for every place. All 3,568 c
 - `GET /api/places/{slug}`
 - `GET /api/recommendations?interests=nature,heritage&saved=slug1,slug2&recent=slug3&limit=6` — explainable content-similarity ranking with per-item reasons
 - `GET /api/insights` — live directory aggregates, coverage and provenance breakdowns
+- `GET /api/search?q=temples+in+Puri&kind=place&limit=12` — grounded semantic retrieval with citations and an extractive answer
 - `GET /api/festivals?month=8&district=alappuzha`
 - `POST /api/corrections` — validated correction intake; JSON body with `place_slug`, `field`, `value`, optional `reason`, `source_url` and empty `website`
 - `GET /api/corrections?status=pending` — moderation queue; requires `CORRECTIONS_ADMIN_TOKEN` as an `X-Admin-Token` header (query `token` also accepted for manual checks)

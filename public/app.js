@@ -1862,10 +1862,19 @@ function renderSpotlightResults(query) {
     }).join('');
   }
 
+  const allResultsLink = `<a href="/search?q=${encodeURIComponent(query.trim())}" class="spotlight-item spotlight-all" onclick="closeSpotlight()">
+        <div class="spotlight-avatar" aria-hidden="true">⌕</div>
+        <div class="spotlight-info">
+          <div class="spotlight-name">Search all matches for “${esc(query.trim())}”</div>
+          <div class="spotlight-sub">Grounded results and citations across the directory</div>
+        </div>
+        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+      </a>`;
+
   if (!html) {
-    container.innerHTML = `<div class="spotlight-no-results">No destinations, states, festivals, or local-food notes found matching "<strong>${esc(query)}</strong>". Try searching for "Taj Mahal", "Chandigarh", "Puri", or "dosa".</div>`;
+    container.innerHTML = `<div class="spotlight-no-results">No destinations, states, festivals, or local-food notes found matching "<strong>${esc(query)}</strong>". Try searching for "Taj Mahal", "Chandigarh", "Puri", or "dosa".</div>` + allResultsLink;
   } else {
-    container.innerHTML = html;
+    container.innerHTML = html + allResultsLink;
   }
 }
 

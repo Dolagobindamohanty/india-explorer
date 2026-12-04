@@ -39,18 +39,18 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 
 **Skills demonstrated:** feature engineering, content-based filtering, similarity search, ranking evaluation, explainable ML.
 
-## Phase 3 — Semantic search + grounded assistant
+## Phase 3 — Semantic search + grounded assistant (implemented)
 
-**Outcome:** natural-language search over places, districts and festivals.
+**Outcome:** `/api/search` and a server-rendered `/search` page covering places, districts, states, festivals and trails.
 
-- Generate embeddings for place/festival text and store them in SQLite or a small vector index.
-- Retrieve top-k records, then optionally synthesise a short answer.
-- Every answer must cite place/festival IDs and refuse unsupported claims.
-- Keep a retrieval-only fallback when no LLM key is configured.
+- Builds a TF-IDF index from stored names, descriptions, categories, tags and locations, with name and phrase boosts.
+- Retrieves top-k records, then produces an extractive answer only when a stored entry is a clear match.
+- Every answer cites the directory entry and, where available, its official source; unsupported questions return no answer.
+- Falls back to retrieval-only results when no confident match exists, so no model key or external service is required.
 
-**Evaluation:** retrieval recall@k, citation correctness, refusal rate for unsupported questions, latency.
+**Evaluation:** retrieval recall@k, citation correctness, false-positive checks on name substrings, refusal behaviour for unsupported queries, latency.
 
-**Skills demonstrated:** embeddings, vector search, retrieval-augmented generation, grounding/guardrails, evaluation.
+**Skills demonstrated:** text retrieval, TF-IDF/cosine ranking, retrieval-augmented answer grounding, citation design, guardrails, evaluation.
 
 ## Phase 4 — Itinerary optimizer
 

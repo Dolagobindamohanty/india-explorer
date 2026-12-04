@@ -722,6 +722,401 @@ def create_app(database_path=None):
             'generated_from': 'stored directory fields',
         }
 
+    # --- Grounded semantic search (Phase 3) -------------------------------
+    # Retrieval is TF-IDF over stored names, descriptions, categories, tags,
+    # locations and the fields already published on each directory entry. The
+    # answer layer only quotes those fields and always attaches citations.
+    SEARCH_KIND_LABELS = {
+        'place': 'Destination',
+        'district': 'District',
+        'region': 'State / UT',
+        'festival': 'Festival',
+        'circuit': 'Travel trail',
+    }
+    SEARCH_KIND_ORDER = {'place': 0, 'district': 1, 'region': 2, 'festival': 3, 'circuit': 4}
+    SEARCH_KIND_ICONS = {
+        'place': '📍',
+        'district': '🗺',
+        'region': '🏛',
+        'festival': '🎉',
+        'circuit': '🧭',
+    }
+    SEARCH_STOPWORDS = frozenset(set(RECOMMENDATION_STOPWORDS) | {
+        'about', 'after', 'before', 'between', 'could', 'during', 'every',
+        'from', 'good', 'have', 'india', 'indian', 'into', 'most', 'near',
+        'place', 'places', 'show', 'some', 'than', 'that', 'their', 'there',
+        'these', 'they', 'this', 'through', 'travel', 'trip', 'under', 'visit',
+        'visiting', 'what', 'when', 'where', 'which', 'while', 'with', 'would',
+        'you', 'your',
+    })
+    search_cache = {'model': None}
+
+    def search_phrase(text):
+        return ' '.join(re.findall(r'[a-z0-9]+', (text or '').lower()))
+
+    def search_phrase_in(phrase, text):
+        return bool(phrase) and f' {phrase} ' in f' {text} '
+
+    def search_tokens(text):
+        return [
+            token for token in re.findall(r'[a-z0-9]+', (text or '').lower())
+            if len(token) > 2 and token not in SEARCH_STOPWORDS
+        ]
+
+    def search_external_url(value):
+        value = (value or '').strip()
+        if value.lower().startswith(('http://', 'https://')):
+            return value
+        return ''
+
+    def first_sentences(text, limit=2, max_chars=360):
+        clean = re.sub(r'\s+', ' ', (text or '')).strip()
+        if not clean:
+            return ''
+        parts = re.split(r'(?<=[.!?])\s+', clean)
+        out = ' '.join(parts[:limit]).strip()
+        if len(out) > max_chars:
+            out = out[:max_chars].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+        return out
+
+    def search_snippet(document, terms, max_chars=180):
+        text = re.sub(r'\s+', ' ', document.get('summary') or '').strip()
+        if not text:
+            return ''
+        lowered = text.lower()
+        positions = []
+        for term in terms or []:
+            position = lowered.find(term)
+            if position >= 0:
+                positions.append(position)
+        start = max(0, min(positions) - 55) if positions else 0
+        snippet = text[start:start + max_chars]
+        if start:
+            snippet = '…' + snippet
+        if start + max_chars < len(text):
+            snippet = snippet.rstrip(' ,;:') + '…'
+        return snippet
+
+    def search_document(kind, slug, name, url, summary, location='', category='',
+                        source_url='', image_url='', tags='', extra='', **fields):
+        tokens = []
+        tokens.extend(search_tokens(name) * 3)
+        tokens.extend(search_tokens(category.replace('-', ' ')) * 2)
+        tokens.extend(search_tokens(location) * 2)
+        tokens.extend(search_tokens(tags) * 2)
+        tokens.extend(search_tokens(extra))
+        tokens.extend(search_tokens(summary))
+        tokens.extend(search_tokens(SEARCH_KIND_LABELS.get(kind, kind)))
+        return {
+            'kind': kind,
+            'slug': slug,
+            'name': name,
+            'url': url,
+            'name_phrase': search_phrase(name),
+            'name_tokens': set(re.findall(r'[a-z0-9]+', (name or '').lower())),
+            'location': location,
+            'location_phrase': search_phrase(location),
+            'category': category,
+            'summary': summary or '',
+            'source_url': search_external_url(source_url),
+            'image_url': image_url or '',
+            'tokens': tokens,
+            'token_set': set(tokens),
+            **fields,
+        }
+
+    def search_model():
+        if search_cache['model'] is not None:
+            return search_cache['model']
+        documents = []
+        with connection() as db:
+            for row in db.execute('''
+                SELECT p.id, p.slug, p.name, p.description, p.category, p.image_url,
+                       p.source_url, d.name AS district, d.slug AS district_slug,
+                       r.name AS state, r.slug AS state_slug,
+                       COALESCE(GROUP_CONCAT(DISTINCT t.name), '') AS tags
+                FROM places p
+                JOIN districts d ON d.id=p.district_id
+                JOIN regions r ON r.id=d.region_id
+                LEFT JOIN place_tags pt ON pt.place_id=p.id
+                LEFT JOIN tags t ON t.id=pt.tag_id
+                GROUP BY p.id ORDER BY p.name'''):
+                location = f"{row['district']}, {row['state']}"
+                documents.append(search_document(
+                    'place', row['slug'], row['name'], f"/place/{row['slug']}",
+                    row['description'], location=location, category=row['category'],
+                    source_url=row['source_url'], image_url=row['image_url'],
+                    tags=row['tags'], district=row['district'],
+                    district_slug=row['district_slug'], state=row['state'],
+                    state_slug=row['state_slug'],
+                ))
+
+            for row in db.execute('''
+                SELECT d.id, d.slug, d.name, d.description, d.source_url,
+                       r.name AS state, r.slug AS state_slug
+                FROM districts d JOIN regions r ON r.id=d.region_id
+                ORDER BY d.name'''):
+                documents.append(search_document(
+                    'district', row['slug'], row['name'], f"/district/{row['slug']}",
+                    row['description'], location=row['state'], category='District',
+                    source_url=row['source_url'], state=row['state'],
+                    state_slug=row['state_slug'],
+                ))
+
+            for row in db.execute('''
+                SELECT id, slug, name, kind, description, source_url, cover_image_url
+                FROM regions ORDER BY name'''):
+                kind_label = 'Union Territory' if row['kind'] == 'union_territory' else 'State'
+                documents.append(search_document(
+                    'region', row['slug'], row['name'], f"/state/{row['slug']}",
+                    row['description'], location='India', category=kind_label,
+                    source_url=row['source_url'], image_url=row['cover_image_url'],
+                    region_kind=kind_label,
+                ))
+
+            for row in db.execute('''
+                SELECT f.id, f.name, f.description, f.source_url,
+                       COALESCE(GROUP_CONCAT(DISTINCT fm.month), '') AS months,
+                       COALESCE(GROUP_CONCAT(DISTINCT d.name), '') AS district_names
+                FROM festivals f
+                LEFT JOIN festival_months fm ON fm.festival_id=f.id
+                LEFT JOIN festival_districts fd ON fd.festival_id=f.id
+                LEFT JOIN districts d ON d.id=fd.district_id
+                GROUP BY f.id ORDER BY f.name'''):
+                months = sorted({
+                    int(value) for value in str(row['months']).split(',')
+                    if value.strip().isdigit() and 1 <= int(value) <= 12
+                })
+                district_names = [
+                    name.strip() for name in str(row['district_names']).split(',') if name.strip()
+                ]
+                shown_districts = ', '.join(district_names[:4])
+                if len(district_names) > 4:
+                    shown_districts += '…'
+                month_text = ' '.join(MONTH_NAMES[month - 1] for month in months)
+                documents.append(search_document(
+                    'festival', str(row['id']), row['name'], '/festivals',
+                    row['description'], location=shown_districts or 'Pan-India',
+                    category='Festival', source_url=row['source_url'],
+                    extra=f"{month_text} {shown_districts}",
+                    months=months, district_names=shown_districts,
+                ))
+
+            for row in db.execute('''
+                SELECT c.id, c.slug, c.name, c.tagline, c.description, c.duration,
+                       c.best_season, c.cover_image_url,
+                       (SELECT COUNT(*) FROM circuit_places cp WHERE cp.circuit_id=c.id) AS stop_count
+                FROM circuits c ORDER BY c.name'''):
+                documents.append(search_document(
+                    'circuit', row['slug'], row['name'], f"/circuit/{row['slug']}",
+                    row['description'], location=f"{row['stop_count']} stops",
+                    category='Travel trail', image_url=row['cover_image_url'],
+                    extra=f"{row['tagline']} {row['duration']} {row['best_season']}",
+                    tagline=row['tagline'], duration=row['duration'],
+                    best_season=row['best_season'], stop_count=row['stop_count'],
+                ))
+
+        term_frequencies = []
+        document_frequency = {}
+        for document in documents:
+            frequencies = {}
+            for token in document['tokens']:
+                frequencies[token] = frequencies.get(token, 0) + 1
+            term_frequencies.append(frequencies)
+            for token in frequencies:
+                document_frequency[token] = document_frequency.get(token, 0) + 1
+
+        total_documents = len(documents) or 1
+        vectors = []
+        for frequencies in term_frequencies:
+            vector = {
+                token: (1 + math.log(count)) * (
+                    math.log((1 + total_documents) / (1 + document_frequency[token])) + 1
+                )
+                for token, count in frequencies.items()
+            }
+            norm = math.sqrt(sum(value * value for value in vector.values())) or 1.0
+            vectors.append({token: value / norm for token, value in vector.items()})
+
+        search_cache['model'] = {
+            'documents': documents,
+            'vectors': vectors,
+            'document_frequency': document_frequency,
+            'total_documents': total_documents,
+        }
+        return search_cache['model']
+
+    def search_query_vector(tokens, document_frequency, total_documents):
+        frequencies = {}
+        for token in tokens:
+            frequencies[token] = frequencies.get(token, 0) + 1
+        vector = {
+            token: (1 + math.log(count)) * (
+                math.log((1 + total_documents) / (1 + document_frequency.get(token, 0))) + 1
+            )
+            for token, count in frequencies.items()
+        }
+        norm = math.sqrt(sum(value * value for value in vector.values())) or 1.0
+        return {token: value / norm for token, value in vector.items()}
+
+    def public_search_result(item):
+        return {
+            'kind': item['kind'],
+            'kind_label': SEARCH_KIND_LABELS[item['kind']],
+            'slug': item['slug'],
+            'name': item['name'],
+            'url': item['url'],
+            'summary': item['summary'],
+            'snippet': search_snippet(item, item['matched_terms']),
+            'location': item['location'],
+            'category': item['category'],
+            'image_url': item['image_url'],
+            'source_url': item['source_url'],
+            'score': round(item['score'], 4),
+            'matched_terms': item['matched_terms'],
+            'months': item.get('months', []),
+            'district': item.get('district'),
+            'district_slug': item.get('district_slug'),
+            'state': item.get('state'),
+            'state_slug': item.get('state_slug'),
+        }
+
+    def grounded_answer(item):
+        if not item.get('name_match') and item['score'] < 0.2:
+            return None
+        kind = item['kind']
+        name = item['name']
+        summary = first_sentences(item.get('summary'))
+        if kind == 'place':
+            label = CATEGORY_BADGE_LABELS.get(
+                item.get('category'), (item.get('category') or 'destination').replace('-', ' ').title()
+            )
+            text = f"{name} is listed as a {label} destination in {item.get('location') or 'India'}."
+        elif kind == 'district':
+            text = f"{name} is a district in {item.get('state') or 'India'}."
+        elif kind == 'region':
+            text = f"{name} is a {item.get('region_kind', 'region').lower()} in the directory."
+        elif kind == 'festival':
+            details = []
+            if item.get('district_names'):
+                details.append(f"linked with {item['district_names']}")
+            if item.get('months'):
+                details.append('recorded in ' + ', '.join(
+                    MONTH_NAMES[month - 1] for month in item['months']
+                ))
+            text = f"{name} is a festival entry" + (
+                f" {'; '.join(details)}" if details else ''
+            ) + '.'
+        elif kind == 'circuit':
+            text = f"{name} is a curated travel trail with {item.get('stop_count', 0)} stops."
+        else:
+            text = f"{name} is a directory entry."
+        if summary:
+            text = f"{text} {summary}"
+        citations = [{
+            'label': f"{SEARCH_KIND_LABELS[kind]}: {name}",
+            'url': item['url'],
+            'external': False,
+        }]
+        if item.get('source_url'):
+            citations.append({
+                'label': 'Official source',
+                'url': item['source_url'],
+                'external': True,
+            })
+        return {
+            'text': text.strip(),
+            'kind': kind,
+            'name': name,
+            'url': item['url'],
+            'citations': citations,
+            'grounded_in': ['stored name', 'stored description', 'stored location'],
+        }
+
+    def search_directory(query, kinds=None, limit=12):
+        query = ' '.join((query or '').split()).strip()
+        if not query:
+            return [], None, [], {}
+        tokens = search_tokens(query)
+        if not tokens:
+            return [], None, [], {}
+        model = search_model()
+        query_vector = search_query_vector(
+            tokens, model['document_frequency'], model['total_documents']
+        )
+        phrase = search_phrase(query)
+        allowed = set(kinds) if kinds else None
+        candidates = []
+        for document, vector in zip(model['documents'], model['vectors']):
+            if allowed and document['kind'] not in allowed:
+                continue
+            score = vector_cosine(query_vector, vector)
+            name_match = False
+            if phrase:
+                if phrase == document['name_phrase']:
+                    score += 1.6
+                    name_match = True
+                elif search_phrase_in(phrase, document['name_phrase']):
+                    score += 0.8
+                    name_match = True
+                if search_phrase_in(phrase, document['location_phrase']):
+                    score += 0.22
+            if tokens and all(token in document['name_tokens'] for token in tokens):
+                score += 0.35
+                name_match = True
+            score += 0.03 * sum(
+                1 for token in tokens
+                if any(name_token.startswith(token) for name_token in document['name_tokens'])
+            )
+            if document['kind'] == 'place':
+                score += 0.01
+            if score < 0.035:
+                continue
+            matched_terms = [
+                token for token in dict.fromkeys(tokens) if token in document['token_set']
+            ][:6]
+            candidates.append({
+                **document,
+                'score': score,
+                'name_match': name_match,
+                'matched_terms': matched_terms,
+            })
+
+        candidates.sort(key=lambda item: (
+            -item['score'], SEARCH_KIND_ORDER.get(item['kind'], 9), item['name']
+        ))
+        facet_counts = {}
+        for candidate in candidates:
+            facet_counts[candidate['kind']] = facet_counts.get(candidate['kind'], 0) + 1
+        answer = grounded_answer(candidates[0]) if candidates else None
+        shown = candidates[:max(1, min(int(limit), 40))]
+        return (
+            [public_search_result(item) for item in shown],
+            answer,
+            tokens,
+            {kind: facet_counts[kind] for kind in SEARCH_KIND_ORDER if facet_counts.get(kind)},
+        )
+
+    @app.get('/api/search')
+    def search_api(
+        q: str = Query('', max_length=160),
+        kind: str = Query('', max_length=60),
+        limit: int = Query(12, ge=1, le=40),
+    ):
+        kinds = [item.strip() for item in kind.split(',') if item.strip() in SEARCH_KIND_LABELS]
+        results, answer, tokens, facets = search_directory(q, kinds, limit)
+        return {
+            'query': ' '.join(q.split()),
+            'mode': 'semantic',
+            'generated_from': 'stored directory fields',
+            'tokens': tokens,
+            'results': results,
+            'answer': answer,
+            'facets': facets,
+            'total': sum(facets.values()),
+            'notice': 'Ranking and answers use stored directory fields only. Confirm time-sensitive details with the linked official source.',
+        }
+
     @app.get('/api/states')
     def states():
         return rows('''SELECT r.*, COUNT(DISTINCT d.id) AS district_count,
@@ -1255,7 +1650,7 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-rec1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-search1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body data-app="india-explorer" data-server-rendered="true"><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><a href="/insights">Data insights</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
@@ -1274,7 +1669,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261204-rec1"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js?v=20261204-search1"></script></body></html>'''
 
     def server_place_card(item):
         image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)
@@ -1311,6 +1706,38 @@ def create_app(database_path=None):
 
     def server_cards(items):
         return '<div class="cards">' + ''.join(server_place_card(item) for item in items) + '</div>' if items else '<p class="empty">No detailed places match this selection yet.</p>'
+
+    def server_search_result(item):
+        kind = item['kind']
+        label = SEARCH_KIND_LABELS.get(kind, 'Entry')
+        icon = SEARCH_KIND_ICONS.get(kind, '•')
+        url = escape(item['url'], quote=True)
+        name = escape(item['name'])
+        image = item.get('image_url') or ''
+        if kind == 'place' and image:
+            art = f'<a class="search-result-art" href="{url}"><img src="{escape(image, quote=True)}" alt="{escape(item["name"])} destination photo" loading="lazy"></a>'
+        else:
+            art = f'<span class="search-result-icon" aria-hidden="true">{icon}</span>'
+        location = item.get('location') or ''
+        location_html = f'<span>{escape(location)}</span>' if location else ''
+        category = item.get('category') or ''
+        kind_text = label
+        if kind == 'place' and category:
+            category_label = CATEGORY_BADGE_LABELS.get(
+                category, category.replace('-', ' ').title()
+            )
+            kind_text = f'{label} · {category_label}'
+        matched = item.get('matched_terms') or []
+        matched_html = (
+            f'<span class="search-matched">Matched: {escape(", ".join(matched))}</span>'
+            if matched else ''
+        )
+        source = item.get('source_url') or ''
+        source_html = (
+            f'<a href="{escape(source, quote=True)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>'
+            if source else ''
+        )
+        return f'''<article class="search-result" data-kind="{escape(kind)}">{art}<div class="search-result-body"><div class="meta"><span class="search-kind">{icon} {escape(kind_text)}</span>{location_html}</div><h3><a href="{url}">{name}</a></h3><p>{escape(item.get('snippet') or item.get('summary') or '')}</p><div class="search-result-foot">{matched_html}<span class="search-citations"><a href="{url}">Directory entry</a>{source_html}</span></div></div></article>'''
 
     def fallback_image(state):
         return STATE_COVER_IMAGES.get(state) or (f'/assets/states/{state}.jpg' if state else '/assets/state-cover.svg')
@@ -1428,7 +1855,7 @@ def create_app(database_path=None):
         state_cards = ''.join(server_region_link(r) for r in featured_states)
         hero_slideshow = server_hero_slideshow()
 
-        content = f'''<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore <span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p><form method="get" action="/explore" class="hero-search"><span>⌕</span><input name="q" placeholder="Search destinations, states or districts…"><button>Search</button></form></div>{hero_slideshow}</section><section class="section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips"><a class="category-chip" href="/explore?category=heritage">🏛 Heritage</a><a class="category-chip" href="/explore?category=beach">🏖 Beaches</a><a class="category-chip" href="/explore?category=nature">🌿 Nature</a><a class="category-chip" href="/explore?category=spiritual">🙏 Spiritual</a><a class="category-chip" href="/explore?category=culture">🎨 Culture</a></div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all ↗</a></div>{server_cards(featured)}</section><section class="section recent-section" id="recent-places-section" hidden><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Recently viewed destinations</h2></div></div><div class="cards" id="recent-places-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all 28 States & 8 UTs ↗</a></div><div class="cards">{state_cards}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All 28 States & 8 Union Territories ↗</a></div></section>'''
+        content = f'''<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore <span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p><form method="get" action="/explore" class="hero-search"><span>⌕</span><input name="q" placeholder="Search destinations, states or districts…"><button>Search</button></form><p class="hero-search-note"><a href="/search">Ask the directory →</a> Grounded answers with citations.</p></div>{hero_slideshow}</section><section class="section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips"><a class="category-chip" href="/explore?category=heritage">🏛 Heritage</a><a class="category-chip" href="/explore?category=beach">🏖 Beaches</a><a class="category-chip" href="/explore?category=nature">🌿 Nature</a><a class="category-chip" href="/explore?category=spiritual">🙏 Spiritual</a><a class="category-chip" href="/explore?category=culture">🎨 Culture</a></div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all ↗</a></div>{server_cards(featured)}</section><section class="section recent-section" id="recent-places-section" hidden><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Recently viewed destinations</h2></div></div><div class="cards" id="recent-places-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all 28 States & 8 UTs ↗</a></div><div class="cards">{state_cards}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All 28 States & 8 Union Territories ↗</a></div></section>'''
         website_schema = {
             "@context": "https://schema.org",
             "@type": "WebSite",
@@ -2037,6 +2464,100 @@ def create_app(database_path=None):
         }
         return page_document('Data insights', content, 'Live directory analytics for place coverage, festival provenance and data quality across India Explorer.', canonical_path='/insights', json_ld=insights_schema, og_image='/assets/states/odisha.jpg')
 
+    @app.get('/search', response_class=HTMLResponse)
+    def rendered_search(q: str = Query('', max_length=160), kind: str = Query('', max_length=60)):
+        query = ' '.join(q.split())
+        kinds = [item.strip() for item in kind.split(',') if item.strip() in SEARCH_KIND_LABELS]
+        results, answer, tokens, facets = search_directory(query, kinds, 24)
+        total_matches = sum(facets.values())
+        active_kind = kinds[0] if len(kinds) == 1 else ''
+
+        def search_href(kind_value='', term=None):
+            params = {}
+            if term is not None:
+                params['q'] = term
+            elif query:
+                params['q'] = query
+            if kind_value:
+                params['kind'] = kind_value
+            return '/search' + (('?' + urllib.parse.urlencode(params)) if params else '')
+
+        filter_items = [
+            ('', 'All'), ('place', 'Destinations'), ('district', 'Districts'),
+            ('region', 'States & UTs'), ('festival', 'Festivals'), ('circuit', 'Trails'),
+        ]
+        filter_html = ''.join(
+            f'<a class="search-filter {"active" if kind_value == active_kind else ""}" href="{escape(search_href(kind_value), quote=True)}">{escape(label)}</a>'
+            for kind_value, label in filter_items
+        )
+        hidden_kind = (
+            f'<input type="hidden" name="kind" value="{escape(kind, quote=True)}">'
+            if kinds else ''
+        )
+        form_html = f'''<form class="search-form" action="/search" method="get" role="search"><span class="search-form-icon" aria-hidden="true">⌕</span><input type="search" name="q" value="{escape(query, quote=True)}" placeholder="Try “beaches in Goa”, “Puri temples” or “UNESCO caves”…" aria-label="Search the directory"><button class="button" type="submit">Search directory</button>{hidden_kind}</form>'''
+
+        search_schema = {
+            '@context': 'https://schema.org',
+            '@type': 'SearchResultsPage',
+            'name': f'Search results for {query}' if query else 'Search the directory',
+            'url': f'{SITE_URL}{search_href()}',
+            'isAccessibleForFree': True,
+        }
+
+        if not query:
+            counts = directory_counts()
+            festival_count = rows('SELECT COUNT(*) AS n FROM festivals')[0]['n']
+            circuit_count = rows('SELECT COUNT(*) AS n FROM circuits')[0]['n']
+            examples = [
+                ('Beaches in Goa', 'beaches in Goa'),
+                ('UNESCO caves', 'UNESCO caves'),
+                ('Puri temples', 'Puri temples'),
+                ('Wildlife in Assam', 'wildlife in Assam'),
+                ('Kerala festivals', 'Kerala festivals'),
+            ]
+            example_html = ''.join(
+                f'<a class="search-example" href="{escape(search_href(term=term), quote=True)}">{escape(label)}</a>'
+                for label, term in examples
+            )
+            content = f'''{breadcrumb_html('Search')}<section class="search-hero"><p class="eyebrow">Grounded semantic search</p><h1>Ask the directory.</h1><p class="lead">Search across {counts['places']:,} detailed places, {counts['districts']:,} districts, {counts['states'] + counts['union_territories']} regions, {festival_count:,} festivals and {circuit_count:,} travel trails. Ranking uses only stored directory fields.</p>{form_html}<div class="search-examples" aria-label="Example searches">{example_html}</div><div class="search-answer search-answer-method"><p class="eyebrow">How it works</p><h2>Grounded, not generated.</h2><p>Results are retrieved with TF-IDF similarity over stored names, descriptions, categories, tags and locations. When an entry clearly matches, the answer quotes its stored description and shows citations. There are no invented places, dates, fees, routes or accessibility claims.</p><p class="search-answer-note">Missing details stay unknown. Confirm time-sensitive details with the linked official source.</p></div><p class="search-method">Try a destination name, a district, a state, a festival, a theme such as “caves”, or a travel trail.</p></section>'''
+            return page_document(
+                'Search the directory', content,
+                'Grounded semantic search across India Explorer destinations, districts, regions, festivals and trails.',
+                canonical_path='/search', json_ld=search_schema,
+                og_image='/assets/states/odisha.jpg',
+            )
+
+        answer_html = ''
+        if answer:
+            def citation_link(citation):
+                attrs = (
+                    ' target="_blank" rel="noopener noreferrer"'
+                    if citation.get('external') else ''
+                )
+                return f'<a href="{escape(citation["url"], quote=True)}"{attrs}>{escape(citation["label"])}</a>'
+
+            citations_html = ' · '.join(citation_link(item) for item in answer['citations'])
+            answer_html = f'''<section class="search-answer" aria-labelledby="grounded-answer"><p class="eyebrow">Grounded answer</p><h2 id="grounded-answer">From the directory</h2><p>{escape(answer['text'])}</p><p class="search-answer-sources">Sources: {citations_html}</p><p class="search-answer-note">Quotes stored fields only. Confirm time-sensitive details with the linked official source.</p></section>'''
+        elif results:
+            answer_html = '<p class="search-method">No single entry is a confident enough match for a grounded answer. The closest stored entries are listed below.</p>'
+
+        if results:
+            results_html = ''.join(server_search_result(item) for item in results)
+        else:
+            results_html = (
+                f'<div class="search-empty" role="status">No stored entry matched “{escape(query)}”. '
+                'Try a simpler place, district, state, festival or theme, or browse '
+                '<a href="/explore">Explore destinations</a>.</div>'
+            )
+        match_word = 'entry' if total_matches == 1 else 'entries'
+        content = f'''{breadcrumb_html('Search')}<section class="search-hero"><p class="eyebrow">Grounded semantic search</p><h1>Results for “{escape(query)}”</h1><p class="lead">{total_matches:,} stored {match_word} matched this query. Every result links to its directory record and, where available, its official source.</p>{form_html}<div class="search-filters" aria-label="Filter results by directory type">{filter_html}</div></section>{answer_html}<section class="section"><div class="section-head"><div><p class="eyebrow">Retrieved records</p><h2>Directory matches</h2></div><span class="meta">Showing {len(results)} of {total_matches:,}</span></div><div class="search-results">{results_html}</div></section><p class="search-method">Ranking uses TF-IDF similarity over stored names, descriptions, categories, tags and locations. Answers quote those fields and cite the entry and, where available, its official source. Missing details stay unknown.</p>'''
+        return page_document(
+            'Search the directory', content,
+            f'Grounded semantic search results for {query} across India Explorer destinations, districts, regions, festivals and trails.',
+            canonical_path='/search', json_ld=search_schema,
+            og_image='/assets/states/odisha.jpg', noindex=True,
+        )
+
     # Captured once per process so sitemap lastmod is stable rather than changing
     # on every request.
     SITEMAP_LASTMOD = datetime.now(timezone.utc).date().isoformat()
@@ -2045,7 +2566,7 @@ def create_app(database_path=None):
     def sitemap():
         # /saved is private and client-only, and /month/* now redirects to
         # /festivals?month=N, so neither belongs in the sitemap.
-        urls = ['/', '/explore', '/area', '/circuits', '/festivals', '/insights', '/about']
+        urls = ['/', '/explore', '/area', '/circuits', '/festivals', '/insights', '/search', '/about']
         urls.extend(f"/circuit/{item['slug']}" for item in rows('SELECT slug FROM circuits'))
         urls.extend(f"/state/{item['slug']}" for item in rows('SELECT slug FROM regions'))
         urls.extend(f"/district/{item['slug']}" for item in rows('SELECT slug FROM districts'))
