@@ -707,6 +707,24 @@ def test_gujarat_import_truncations_are_trimmed():
     assert by_slug['champaner-pavagadh']['entry_fee'] == UNKNOWN_ENTRY_FEE
 
 
+def test_data_quality_report_builds_review_report():
+    import importlib.util
+    from pathlib import Path
+    script = Path(__file__).resolve().parents[1] / 'scripts' / 'data_quality_report.py'
+    spec = importlib.util.spec_from_file_location('data_quality_report', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    report = module.build_report()
+    summary = report['summary']
+    assert summary['canonical_places'] > 3000
+    assert summary['unreviewed_duplicate_coordinate_groups'] == 0
+    assert summary['reviewed_duplicate_coordinate_groups'] >= 1
+    assert 'missing_field_clusters' in report
+    assert isinstance(report['near_duplicate_names'], list)
+    assert isinstance(report['category_inconsistencies'], list)
+
+
 def test_itinerary_optimizer_api_builds_grounded_day_plan(client):
     response = client.get('/api/itinerary/optimize?slugs=amber-fort,jantar-mantar,taj-mahal,hawa-mahal&days=2')
     assert response.status_code == 200

@@ -172,6 +172,16 @@ The website stores a destination-specific image URL for every place. All 3,568 c
 - `GET /api/insights` — live directory aggregates, coverage and provenance breakdowns
 - `GET /api/search?q=temples+in+Puri&kind=place&limit=12` — grounded semantic retrieval with citations and an extractive answer
 - `GET /api/itinerary/optimize?slugs=amber-fort,jantar-mantar,taj-mahal&days=2` — draft day-wise plan using stored coordinates/categories (straight-line distances only)
+
+## Data quality report
+
+Generate a repeatable editorial review report (JSON + Markdown) without changing data:
+
+```bash
+python scripts/data_quality_report.py
+```
+
+The report flags near-duplicate names, duplicate coordinates (reviewed vs unreviewed), missing-field clusters, low-completeness records, and possible category/name inconsistencies for human review. Generated files go to `reports/` (gitignored).
 - `GET /api/festivals?month=8&district=alappuzha`
 - `POST /api/corrections` — validated correction intake; JSON body with `place_slug`, `field`, `value`, optional `reason`, `source_url` and empty `website`
 - `GET /api/corrections?status=pending` — moderation queue; requires `CORRECTIONS_ADMIN_TOKEN` as an `X-Admin-Token` header (query `token` also accepted for manual checks)

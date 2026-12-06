@@ -9,3 +9,5 @@ tmp_*
 
 .vercel
 .env*
+
+reports/
