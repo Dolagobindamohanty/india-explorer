@@ -31,10 +31,10 @@ KNOWN_CATEGORIES = {
     'culture-and-heritage', 'dam', 'forest-and-nature-area', 'fossil-park',
     'heritage-and-spiritual-site', 'heritage-sites', 'hills-and-heritage',
     'historical-monument', 'industrial-attraction', 'jain-pilgrimage-site',
-    'nature-and-forest-area', 'nature-and-religious-site', 'nature-and-valley',
-    'nature-and-viewpoints', 'reservoir', 'river-confluence', 'rock-art',
-    'temple-and-archaeological-site', 'temple-and-nature-site', 'temple-and-waterfall',
-    'temples', 'university-and-heritage-site',
+    'natural-phenomenon', 'nature-and-forest-area', 'nature-and-religious-site',
+    'nature-and-valley', 'nature-and-viewpoints', 'reservoir', 'river-confluence',
+    'rock-art', 'temple-and-archaeological-site', 'temple-and-nature-site',
+    'temple-and-waterfall', 'temples', 'university-and-heritage-site',
 }
 
 CATEGORY_HINTS = {
