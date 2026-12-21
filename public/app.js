@@ -749,7 +749,9 @@ function initExploreLoadMore() {
 
 async function explorePage(query) {
   const params = new URLSearchParams(query || '');
-  const [states, places] = await Promise.all([api('states'), api('places?' + params)]);
+  const placeParams = new URLSearchParams(params);
+  placeParams.set('canonical_only', 'true');
+  const [states, places] = await Promise.all([api('states'), api('places?' + placeParams.toString())]);
   exploreAllPlaces = places;
   const placesJson = JSON.stringify(places.map(p => ({
     slug: p.slug, name: p.name, category: p.category, lat: p.latitude, lon: p.longitude,
@@ -758,7 +760,7 @@ async function explorePage(query) {
   const initial = places.slice(0, EXPLORE_BATCH);
   const remaining = places.length - initial.length;
   const loadMore = remaining > 0 ? `<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">${initial.length}</span> of ${places.length} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="${initial.length}" data-total="${places.length}">Show more places</button></div>` : '';
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found</p><div class="view-toggles"><button type="button" class="view-toggle active" id="view-grid-btn">⊞ Grid View</button><button type="button" class="view-toggle" id="view-map-btn">🗺 Interactive Map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
+  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>??</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles"><button type="button" class="view-toggle" id="explore-near-me" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn">Grid view</button><button type="button" class="view-toggle" id="view-map-btn">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
 }
 
 function circuitSlides(c) {
@@ -1146,7 +1148,7 @@ function initExploreMap() {
     placesList = [];
   }
 
-  function setupMap() {
+  function setupMap(userLocation) {
     if (exploreMapInstance) {
       exploreMapInstance.remove();
       exploreMapInstance = null;
@@ -1154,14 +1156,22 @@ function initExploreMap() {
     exploreMapInstance = L.map('explore-leaflet-map').setView([22.5, 82.0], 5);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
-      attribution: '© OpenStreetMap contributors'
+      attribution: '&copy; OpenStreetMap contributors'
     }).addTo(exploreMapInstance);
 
     const bounds = [];
     const cluster = (window.L && L.markerClusterGroup)
       ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true })
       : null;
-    placesList.forEach(p => {
+    const withCoords = placesList.filter(p => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon)));
+    let display = withCoords;
+    if (userLocation) {
+      display = withCoords
+        .map(p => ({ ...p, _km: haversineKm(userLocation.lat, userLocation.lon, Number(p.lat), Number(p.lon)) }))
+        .sort((a, b) => a._km - b._km)
+        .slice(0, 60);
+    }
+    display.forEach(p => {
       if (p.lat && p.lon) {
         bounds.push([p.lat, p.lon]);
         const marker = L.circleMarker([p.lat, p.lon], {
@@ -1180,6 +1190,7 @@ function initExploreMap() {
               <span class="badge">${(p.category || '').toUpperCase()}</span>
               <h4>${p.name}</h4>
               <p>${p.district}, ${p.state}</p>
+              ${Number.isFinite(p._km) ? `<p class="muted" style="margin:.25rem 0 0;">~${p._km} km straight-line from your location</p>` : ''}
               <a href="/place/${p.slug}">View destination &rarr;</a>
             </div>
           </div>
@@ -1189,6 +1200,20 @@ function initExploreMap() {
       }
     });
     if (cluster) exploreMapInstance.addLayer(cluster);
+
+    const countEl = document.getElementById('explore-map-count');
+    if (countEl) {
+      if (userLocation) countEl.textContent = `Showing ${display.length} nearest places on map (straight-line distance).`;
+      else countEl.textContent = `Showing ${display.length} mapped places for current filters.`;
+    }
+    const noteEl = document.getElementById('explore-map-note');
+    if (noteEl && userLocation) noteEl.textContent = 'Nearest places are based on your device location and stored place coordinates (straight-line distance). Distances are not travel times.';
+
+    if (userLocation) {
+      const you = L.circleMarker([userLocation.lat, userLocation.lon], { radius: 7, fillColor: '#1a6b8a', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(exploreMapInstance);
+      you.bindPopup('<strong>Your location</strong><p class="muted" style="margin:.25rem 0 0;">Used only to find nearby stored destinations on this map.</p>');
+      bounds.push([userLocation.lat, userLocation.lon]);
+    }
 
     if (bounds.length > 0) {
       exploreMapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
@@ -1213,6 +1238,32 @@ function initExploreMap() {
           if (exploreMapInstance) exploreMapInstance.invalidateSize();
         }, 150);
       };
+
+      const nearMeBtn = document.getElementById('explore-near-me');
+      if (nearMeBtn) {
+        nearMeBtn.onclick = () => {
+          if (!navigator.geolocation) {
+            const note = document.getElementById('explore-map-note');
+            if (note) note.textContent = 'Location is not available in this browser. You can still use the map filters and markers.';
+            return;
+          }
+          nearMeBtn.disabled = true;
+          nearMeBtn.textContent = 'Locating...';
+          navigator.geolocation.getCurrentPosition((pos) => {
+            const loc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+            mapBtn.click();
+            setupMap(loc);
+            setTimeout(() => { if (exploreMapInstance) exploreMapInstance.invalidateSize(); }, 150);
+            nearMeBtn.textContent = 'Near me';
+            nearMeBtn.disabled = false;
+          }, () => {
+            const note = document.getElementById('explore-map-note');
+            if (note) note.textContent = 'Could not access your location. Map still shows places matching current filters.';
+            nearMeBtn.textContent = 'Near me';
+            nearMeBtn.disabled = false;
+          }, { timeout: 8000, maximumAge: 300000 });
+        };
+      }
     }
 }
 
