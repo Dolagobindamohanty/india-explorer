@@ -1158,6 +1158,9 @@ function initExploreMap() {
     }).addTo(exploreMapInstance);
 
     const bounds = [];
+    const cluster = (window.L && L.markerClusterGroup)
+      ? L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 48, spiderfyOnMaxZoom: true })
+      : null;
     placesList.forEach(p => {
       if (p.lat && p.lon) {
         bounds.push([p.lat, p.lon]);
@@ -1168,22 +1171,24 @@ function initExploreMap() {
           weight: 2,
           opacity: 1,
           fillOpacity: 0.95
-        }).addTo(exploreMapInstance);
+        });
 
         const popupContent = `
           <div class="map-popup-card">
             <img src="${p.image_url}" alt="${p.name}">
             <div class="map-popup-body">
-              <span class="badge">${p.category.toUpperCase()}</span>
+              <span class="badge">${(p.category || '').toUpperCase()}</span>
               <h4>${p.name}</h4>
               <p>${p.district}, ${p.state}</p>
-              <a href="/place/${p.slug}">View destination ↗</a>
+              <a href="/place/${p.slug}">View destination &rarr;</a>
             </div>
           </div>
         `;
         marker.bindPopup(popupContent);
+        if (cluster) cluster.addLayer(marker); else marker.addTo(exploreMapInstance);
       }
     });
+    if (cluster) exploreMapInstance.addLayer(cluster);
 
     if (bounds.length > 0) {
       exploreMapInstance.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
