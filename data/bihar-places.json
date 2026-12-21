@@ -419,10 +419,10 @@
   },
   {
     "slug": "vishwa-shanti-stupa",
-    "name": "Vishwa Shanti Stupa",
+    "name": "Vishwa Shanti Stupa, Rajgir",
     "district_name": "Nalanda",
     "category": "spiritual",
-    "description": "The Vishwa Shanti Stupa is a white peace pagoda on Ratnagiri Hill in Rajgir.",
+    "description": "The Vishwa Shanti Stupa in Rajgir is a white peace pagoda on Ratnagiri Hill in Nalanda district.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1721,
@@ -609,10 +609,10 @@
   },
   {
     "slug": "vishwa-shanti-stupa-vaishali",
-    "name": "Vishwa Shanti Stupa",
+    "name": "Vishwa Shanti Stupa, Vaishali",
     "district_name": "Vaishali",
     "category": "spiritual",
-    "description": "The Vishwa Shanti Stupa in Vaishali is a peace pagoda built by the Japanese.",
+    "description": "The Vishwa Shanti Stupa in Vaishali is a peace pagoda built by the Japanese in Vaishali district.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1731,
@@ -780,10 +780,10 @@
   },
   {
     "slug": "ashokan-pillar-lauria",
-    "name": "Ashokan Pillar Lauria",
+    "name": "Ashokan Pillar, Lauria Nandangarh",
     "district_name": "Pashchim Champaran",
     "category": "heritage",
-    "description": "The Ashokan Pillar at Lauria is a polished sandstone pillar with a lion capital.",
+    "description": "The Ashokan Pillar at Lauria Nandangarh in West Champaran is a polished sandstone pillar with a lion capital.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1740,
@@ -894,10 +894,10 @@
   },
   {
     "slug": "ashokan-pillar-lauriya",
-    "name": "Ashokan Pillar Lauriya",
+    "name": "Ashokan Pillar, Lauriya Areraj",
     "district_name": "Purbi Champaran",
     "category": "heritage",
-    "description": "The Ashokan Pillar at Lauriya Areraj is a polished sandstone pillar with a lion capital.",
+    "description": "The Ashokan Pillar at Lauriya Areraj in East Champaran is a polished sandstone pillar with a lion capital.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1746,
@@ -947,7 +947,11 @@
     "address": "Baba Garibnath Temple, Muzaffarpur district, Bihar",
     "gallery_images": [],
     "latitude": 26.1167,
-    "longitude": 85.3833
+    "longitude": 85.3833,
+    "duplicate_group": "baba-garibnath-temple",
+    "canonical_slug": "baba-garibnath-temple",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy duplicate URL exists for the same temple and is retained for link stability."
   },
   {
     "slug": "litchi-gardens",
@@ -966,7 +970,11 @@
     "address": "Litchi Gardens, Muzaffarpur district, Bihar",
     "gallery_images": [],
     "latitude": 26.1168,
-    "longitude": 85.3834
+    "longitude": 85.3834,
+    "duplicate_group": "litchi-gardens",
+    "canonical_slug": "litchi-gardens",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy duplicate URL exists for the same place and is retained for link stability."
   },
   {
     "slug": "motijheel-muzaffarpur",
@@ -1882,10 +1890,10 @@
   },
   {
     "slug": "baba-garibnath-temple-muz",
-    "name": "Baba Garibnath Temple",
+    "name": "Baba Garibnath Temple, Muzaffarpur (legacy listing)",
     "district_name": "Muzaffarpur",
     "category": "spiritual",
-    "description": "Baba Garibnath Temple is a Shiva temple in Muzaffarpur, famed for its annual fair.",
+    "description": "Legacy duplicate listing for Baba Garibnath Temple in Muzaffarpur. See the canonical destination page for the main record.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1798,
@@ -1897,14 +1905,18 @@
     "address": "Baba Garibnath Temple, Muzaffarpur district, Bihar",
     "gallery_images": [],
     "latitude": 26.117,
-    "longitude": 85.3836
+    "longitude": 85.3836,
+    "duplicate_group": "baba-garibnath-temple",
+    "canonical_slug": "baba-garibnath-temple",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate of Baba Garibnath Temple retained for URL stability; use the canonical destination page."
   },
   {
     "slug": "litchi-gardens-muz",
-    "name": "Litchi Gardens",
+    "name": "Litchi Gardens, Muzaffarpur (legacy listing)",
     "district_name": "Muzaffarpur",
     "category": "nature",
-    "description": "Muzaffarpur is famed for its litchi orchards, a major agricultural attraction.",
+    "description": "Legacy duplicate listing for the litchi gardens of Muzaffarpur. See the canonical destination page for the main record.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://tourism.bihar.gov.in/",
     "id": 1799,
@@ -1916,7 +1928,11 @@
     "address": "Litchi Gardens, Muzaffarpur district, Bihar",
     "gallery_images": [],
     "latitude": 26.1171,
-    "longitude": 85.3837
+    "longitude": 85.3837,
+    "duplicate_group": "litchi-gardens",
+    "canonical_slug": "litchi-gardens",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate of Litchi Gardens retained for URL stability; use the canonical destination page."
   },
   {
     "slug": "kakolat-waterfall",

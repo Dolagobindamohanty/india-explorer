@@ -126,25 +126,25 @@ def test_full_destination_journey(client):
     assert client.get('/api/places/brahma-sarovar').json()['district'] == 'Kurukshetra'
     kerala = client.get('/api/states/kerala').json()
     assert len(kerala['districts']) == 14
-    assert len(kerala['places']) == 130
+    assert len(kerala['places']) == 129  # 1 legacy duplicate alias hidden (Option A)
     assert all((ASSETS / place['image_url'].lstrip('/')).exists() for place in kerala['places'])
     assert client.get('/api/places/munnar').json()['district'] == 'Idukki'
     assert client.get('/api/places/fort-kochi').json()['district'] == 'Ernakulam'
     maharashtra = client.get('/api/states/maharashtra').json()
     assert len(maharashtra['districts']) == 36
-    assert len(maharashtra['places']) == 126
+    assert len(maharashtra['places']) == 125  # 1 legacy duplicate alias hidden (Option A)
     assert all((ASSETS / place['image_url'].lstrip('/')).exists() for place in maharashtra['places'])
     assert client.get('/api/places/gateway-of-india').json()['district'] == 'Mumbai'
     assert client.get('/api/places/ajanta-caves').json()['district'] == 'Chhatrapati Sambhajinagar'
     assam = client.get('/api/states/assam').json()
     assert len(assam['districts']) == 35
-    assert len(assam['places']) == 130
+    assert len(assam['places']) == 129  # 1 legacy duplicate alias hidden (Option A)
     assert all((ASSETS / place['image_url'].lstrip('/')).exists() for place in assam['places'])
     assert client.get('/api/places/kamakhya-temple').json()['district'] == 'Kamrup Metro'
     assert client.get('/api/places/kaziranga-national-park').json()['district'] == 'Golaghat'
     bihar = client.get('/api/states/bihar').json()
     assert len(bihar['districts']) == 38
-    assert len(bihar['places']) == 127
+    assert len(bihar['places']) == 125  # 2 legacy duplicate aliases hidden (Option A)
     assert all((ASSETS / place['image_url'].lstrip('/')).exists() for place in bihar['places'])
     assert client.get('/api/places/mahabodhi-temple').json()['district'] == 'Gaya'
     assert client.get('/api/places/nalanda-mahavihara').json()['district'] == 'Nalanda'
@@ -1213,7 +1213,10 @@ def test_homepage_and_explore_use_the_same_place_count(client):
     count = len(places)
     assert client.get('/healthz').json()['places'] == count
     explore = client.get('/explore').text
-    assert f'<strong>{count}</strong> detailed places found' in explore
+    # Explore intentionally hides legacy duplicate alias records from the grid/map
+    # (Option A: URLs/count remain stable; canonical_only=true for listing UI).
+    assert '<strong>3562</strong> detailed places found' in explore
+    assert count == 3568
     homepage = client.get('/').text
     assert f'{count} detailed places' in homepage
 
@@ -1387,6 +1390,27 @@ def test_editorial_status(client):
         'unreviewed_places': 3238,
         'confirmed_festival_dates': 23,
     }
+
+
+def test_duplicate_place_aliases_are_canonicalized_without_breaking_urls(client):
+    canonical = client.get('/api/places/garampani-wildlife-sanctuary').json()
+    alias = client.get('/api/places/garampani-wildlife-sanctuary-karbi').json()
+    assert canonical['is_canonical'] == 1
+    assert alias['is_canonical'] == 0
+    assert alias['canonical_slug'] == 'garampani-wildlife-sanctuary'
+    assert alias['canonical']['slug'] == 'garampani-wildlife-sanctuary'
+
+    alias_page = client.get('/place/garampani-wildlife-sanctuary-karbi')
+    assert alias_page.status_code == 200
+    assert 'Legacy duplicate listing' in alias_page.text
+    assert 'href="/place/garampani-wildlife-sanctuary"' in alias_page.text
+    assert '<link rel="canonical" href="https://traveling-ketch.vercel.app/place/garampani-wildlife-sanctuary">' in alias_page.text
+
+    all_places = client.get('/api/places').json()
+    canonical_only = client.get('/api/places?canonical_only=true').json()
+    assert len(all_places) == 3568
+    assert len(canonical_only) == 3562
+    assert 'garampani-wildlife-sanctuary-karbi' not in {p['slug'] for p in canonical_only}
 
 
 def test_insights_dashboard_uses_existing_directory_data(client):

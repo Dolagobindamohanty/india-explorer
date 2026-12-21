@@ -51,6 +51,10 @@ CREATE TABLE IF NOT EXISTS places (
     accommodation_notes TEXT NOT NULL DEFAULT '',
     accommodation_source_url TEXT NOT NULL DEFAULT '',
     accommodation_verified_at TEXT,
+    canonical_slug TEXT,
+    duplicate_group TEXT,
+    is_canonical INTEGER NOT NULL DEFAULT 1 CHECK(is_canonical IN (0,1)),
+    duplicate_note TEXT NOT NULL DEFAULT '',
     CHECK(verification_status != 'verified' OR last_verified_at IS NOT NULL)
 );
 CREATE TABLE IF NOT EXISTS place_months (

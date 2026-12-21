@@ -1085,21 +1085,25 @@
   {
     "slug": "garampani-wildlife-sanctuary",
     "name": "Garampani Wildlife Sanctuary",
-    "district_name": "Golaghat",
+    "district_name": "Karbi Anglong",
     "category": "wildlife",
-    "description": "Garampani is a wildlife sanctuary with hot springs and forest trails.",
+    "description": "Garampani Wildlife Sanctuary is a wildlife sanctuary in Karbi Anglong district, Assam, known for hot springs and forest trails.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://assamtourism.gov.in/",
     "id": 1626,
-    "district_id": 165,
-    "how_to_reach": "Golaghat is about 6 hours by road from Guwahati.",
+    "district_id": 171,
+    "how_to_reach": "Diphu (Karbi Anglong) is about 5 hours by road from Guwahati.",
     "practical_notes": "Assam is well connected by road, rail and air. October to April is the pleasant season; monsoon (May-September) brings heavy rain.",
     "heritage_id": null,
     "image_url": "/assets/places/garampani-wildlife-sanctuary.jpg",
     "address": "Garampani Wildlife Sanctuary, Golaghat district, Assam",
     "gallery_images": [],
     "latitude": 26.45,
-    "longitude": 93.7
+    "longitude": 93.7,
+    "duplicate_group": "garampani-wildlife-sanctuary",
+    "canonical_slug": "garampani-wildlife-sanctuary",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy duplicate URL also exists for this same sanctuary; it is retained for link stability."
   },
   {
     "slug": "numaligarh",
@@ -2452,10 +2456,10 @@
   },
   {
     "slug": "garampani-wildlife-sanctuary-karbi",
-    "name": "Garampani Wildlife Sanctuary",
+    "name": "Garampani Wildlife Sanctuary (legacy listing)",
     "district_name": "Karbi Anglong",
     "category": "wildlife",
-    "description": "Garampani is a wildlife sanctuary with hot springs and forest trails in Karbi Anglong.",
+    "description": "Legacy duplicate listing for Garampani Wildlife Sanctuary in Karbi Anglong district, Assam. See the canonical destination page for the main record.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://assamtourism.gov.in/",
     "id": 1698,
@@ -2466,7 +2470,12 @@
     "image_url": "/assets/places/garampani-wildlife-sanctuary-karbi.jpg",
     "address": "Garampani Wildlife Sanctuary, Karbi Anglong district, Assam",
     "gallery_images": [],
-    "latitude": 26.4501,
-    "longitude": 93.7001
+    "latitude": 26.4502,
+    "longitude": 93.7002,
+    "duplicate_group": "garampani-wildlife-sanctuary",
+    "canonical_slug": "garampani-wildlife-sanctuary",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate of Garampani Wildlife Sanctuary retained for URL stability; use the canonical destination page.",
+    "coordinate_source": "legacy_nearby_coordinate_retained_for_duplicate_alias"
   }
 ]

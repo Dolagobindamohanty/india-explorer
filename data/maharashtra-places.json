@@ -947,7 +947,11 @@
     "address": "Ajanta Caves, Chhatrapati Sambhajinagar district, Maharashtra",
     "gallery_images": [],
     "latitude": 20.5519,
-    "longitude": 75.7033
+    "longitude": 75.7033,
+    "duplicate_group": "ajanta-caves",
+    "canonical_slug": "ajanta-caves",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy duplicate URL exists for the same site and is retained for link stability."
   },
   {
     "slug": "ellora-caves",
@@ -1502,10 +1506,10 @@
   },
   {
     "slug": "ajanta-caves-jalgaon",
-    "name": "Ajanta Caves",
+    "name": "Ajanta Caves (legacy listing)",
     "district_name": "Jalgaon",
     "category": "heritage",
-    "description": "Ajanta Caves is a UNESCO World Heritage Site of Buddhist rock-cut caves with ancient paintings.",
+    "description": "Legacy duplicate listing for Ajanta Caves. The Ajanta Caves are in Chhatrapati Sambhajinagar district, Maharashtra. See the canonical destination page for the main record.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://maharashtratourism.gov.in/",
     "id": 1522,
@@ -1517,7 +1521,11 @@
     "address": "Ajanta Caves, Jalgaon district, Maharashtra",
     "gallery_images": [],
     "latitude": 20.552,
-    "longitude": 75.7034
+    "longitude": 75.7034,
+    "duplicate_group": "ajanta-caves",
+    "canonical_slug": "ajanta-caves",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate of Ajanta Caves retained for URL stability; use the canonical destination page."
   },
   {
     "slug": "tadoba-national-park",

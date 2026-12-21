@@ -1033,7 +1033,7 @@
   },
   {
     "slug": "national-museum-delhi",
-    "name": "National Museum",
+    "name": "National Museum, New Delhi",
     "district_id": 21,
     "district_name": "New Delhi",
     "category": "culture",
@@ -1129,7 +1129,7 @@
   },
   {
     "slug": "national-rail-museum-delhi",
-    "name": "National Rail Museum",
+    "name": "National Rail Museum, New Delhi",
     "district_id": 21,
     "district_name": "New Delhi",
     "category": "culture",

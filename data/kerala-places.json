@@ -1714,7 +1714,7 @@
     "name": "Kadalundi Bird Sanctuary",
     "district_name": "Malappuram",
     "category": "wildlife",
-    "description": "Kadalundi is a bird sanctuary at the river mouth, hosting migratory shorebirds and terns.",
+    "description": "Kadalundi Bird Sanctuary is at the Kadalundi river mouth in Kerala, known for migratory shorebirds and terns.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://www.keralatourism.org/destination/kadalundi/109/",
     "id": 1403,
@@ -1726,7 +1726,11 @@
     "address": "Kadalundi Bird Sanctuary, Malappuram district, Kerala",
     "gallery_images": [],
     "latitude": 11.1333,
-    "longitude": 75.8333
+    "longitude": 75.8333,
+    "duplicate_group": "kadalundi-bird-sanctuary",
+    "canonical_slug": "kadalundi-bird-sanctuary",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy duplicate URL exists for the same sanctuary and is retained for link stability."
   },
   {
     "slug": "thirumandhamkunnu-temple",
@@ -1901,10 +1905,10 @@
   },
   {
     "slug": "kadalundi-bird-sanctuary-kozhikode",
-    "name": "Kadalundi Bird Sanctuary",
+    "name": "Kadalundi Bird Sanctuary (legacy listing)",
     "district_name": "Kozhikode",
     "category": "wildlife",
-    "description": "Kadalundi Bird Sanctuary at the river mouth hosts migratory shorebirds and terns.",
+    "description": "Legacy duplicate listing for Kadalundi Bird Sanctuary in Kerala. See the canonical destination page for the main record.",
     "entry_fee": "Not yet documented.",
     "source_url": "https://www.keralatourism.org/destination/kadalundi/109/",
     "id": 1413,
@@ -1916,7 +1920,11 @@
     "address": "Kadalundi Bird Sanctuary, Kozhikode district, Kerala",
     "gallery_images": [],
     "latitude": 11.1334,
-    "longitude": 75.8334
+    "longitude": 75.8334,
+    "duplicate_group": "kadalundi-bird-sanctuary",
+    "canonical_slug": "kadalundi-bird-sanctuary",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate of Kadalundi Bird Sanctuary retained for URL stability; use the canonical destination page."
   },
   {
     "slug": "banasura-sagar-dam",

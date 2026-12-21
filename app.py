@@ -300,6 +300,14 @@ def create_app(database_path=None):
             db.execute("ALTER TABLE places ADD COLUMN accommodation_source_url TEXT NOT NULL DEFAULT ''")
         if 'accommodation_verified_at' not in place_columns:
             db.execute("ALTER TABLE places ADD COLUMN accommodation_verified_at TEXT")
+        if 'canonical_slug' not in place_columns:
+            db.execute("ALTER TABLE places ADD COLUMN canonical_slug TEXT")
+        if 'duplicate_group' not in place_columns:
+            db.execute("ALTER TABLE places ADD COLUMN duplicate_group TEXT")
+        if 'is_canonical' not in place_columns:
+            db.execute("ALTER TABLE places ADD COLUMN is_canonical INTEGER NOT NULL DEFAULT 1")
+        if 'duplicate_note' not in place_columns:
+            db.execute("ALTER TABLE places ADD COLUMN duplicate_note TEXT NOT NULL DEFAULT ''")
         if 'source_kind' not in festival_columns:
             db.execute("ALTER TABLE festivals ADD COLUMN source_kind TEXT NOT NULL DEFAULT ''")
         db.execute('''CREATE TABLE IF NOT EXISTS place_images (
@@ -351,7 +359,7 @@ def create_app(database_path=None):
             return items
         # A prior Odisha import stored a dash after every character in some
         # records. Keep responses readable while old serverless databases drain.
-        repair_display_text(items, ('name', 'description', 'how_to_reach', 'practical_notes', 'entry_fee', 'address', 'district', 'state'))
+        repair_display_text(items, ('name', 'description', 'how_to_reach', 'practical_notes', 'entry_fee', 'address', 'district', 'state', 'duplicate_note'))
         ids = [item['id'] for item in items]
         months_by_place = {place_id: [] for place_id in ids}
         tags_by_place = {place_id: [] for place_id in ids}
@@ -1000,6 +1008,7 @@ def create_app(database_path=None):
                 JOIN regions r ON r.id=d.region_id
                 LEFT JOIN place_tags pt ON pt.place_id=p.id
                 LEFT JOIN tags t ON t.id=pt.tag_id
+                WHERE COALESCE(p.is_canonical, 1) = 1
                 GROUP BY p.id ORDER BY p.name'''):
                 location = f"{row['district']}, {row['state']}"
                 documents.append(search_document(
@@ -1299,7 +1308,7 @@ def create_app(database_path=None):
             rows('SELECT * FROM districts WHERE region_id=? ORDER BY name', (result['id'],)),
             ('name', 'description', 'food_notes'),
         )
-        result['places'] = enrich_places(rows(place_select + ' WHERE r.id=? ORDER BY p.name', (result['id'],)))
+        result['places'] = enrich_places(rows(place_select + ' WHERE r.id=? AND COALESCE(p.is_canonical,1)=1 ORDER BY p.name', (result['id'],)))
         seen = set()
         result['places'] = [p for p in result['places'] if p['id'] not in seen and not seen.add(p['id'])]
         return result
@@ -1480,14 +1489,16 @@ def create_app(database_path=None):
         result = one('''SELECT d.*, r.name AS state, r.slug AS state_slug
             FROM districts d JOIN regions r ON r.id=d.region_id WHERE d.slug=?''', (slug,))
         repair_display_text([result], ('name', 'description', 'food_notes', 'state'))
-        result['places'] = enrich_places(rows(place_select + ' WHERE d.id=? ORDER BY p.name', (result['id'],)))
+        result['places'] = enrich_places(rows(place_select + ' WHERE d.id=? AND COALESCE(p.is_canonical,1)=1 ORDER BY p.name', (result['id'],)))
         seen = set()
         result['places'] = [p for p in result['places'] if p['id'] not in seen and not seen.add(p['id'])]
         result['festivals'] = festivals(month=None, district=slug)
         return result
 
-    def query_places(q='', state='', district='', month=None, category='', unesco=False, limit=None, offset=0, accessibility=''):
+    def query_places(q='', state='', district='', month=None, category='', unesco=False, limit=None, offset=0, accessibility='', canonical_only=False):
         clauses, params = ['1=1'], []
+        if canonical_only:
+            clauses.append("COALESCE(p.is_canonical, 1) = 1")
         if q.strip():
             search = q.strip().replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
             clauses.append('''(p.name LIKE ? ESCAPE '\\' OR p.description LIKE ? ESCAPE '\\'
@@ -1537,14 +1548,17 @@ def create_app(database_path=None):
     def places(q: str = Query('', max_length=120), state: str = '', district: str = '',
                month: int | None = Depends(_month_param), category: str = '', unesco: bool = False,
                limit: int | None = Query(None, ge=1, le=5000), offset: int = Query(0, ge=0),
-               accessibility: str = ''):
+               accessibility: str = '', canonical_only: bool = False):
+        # Default keeps all existing records/URLs/count stable (option A).
+        # Pass canonical_only=true to hide legacy duplicate records from listing UIs.
         return query_places(q=q, state=state, district=district, month=month, category=category,
-                            unesco=unesco, limit=limit, offset=offset, accessibility=accessibility)
+                            unesco=unesco, limit=limit, offset=offset, accessibility=accessibility,
+                            canonical_only=canonical_only)
 
     @app.get('/api/places/{slug}')
     def place(slug: str):
         result = enrich_places([one(place_select + ' WHERE p.slug=?', (slug,))])[0]
-        coordinates = rows('SELECT id, latitude, longitude FROM places WHERE id != ?', (result['id'],))
+        coordinates = rows('SELECT id, latitude, longitude FROM places WHERE id != ? AND COALESCE(is_canonical,1)=1', (result['id'],))
         nearest = sorted(
             ((round(distance(result, candidate), 1), candidate['id']) for candidate in coordinates),
             key=lambda item: item[0]
@@ -1552,7 +1566,7 @@ def create_app(database_path=None):
         nearest_ids = [item[1] for item in nearest]
         if nearest_ids:
             placeholders = ','.join('?' for _ in nearest_ids)
-            nearby = enrich_places(rows(place_select + f' WHERE p.id IN ({placeholders})', nearest_ids))
+            nearby = enrich_places(rows(place_select + f' WHERE p.id IN ({placeholders}) AND COALESCE(p.is_canonical,1)=1', nearest_ids))
             distances = {place_id: distance_km for distance_km, place_id in nearest}
             for candidate in nearby:
                 candidate['distance_km'] = distances[candidate['id']]
@@ -1560,6 +1574,11 @@ def create_app(database_path=None):
         else:
             result['nearby'] = []
         result['similar'] = similar_places(result, limit=6)
+        canonical_slug = result.get('canonical_slug')
+        if canonical_slug and canonical_slug != result.get('slug'):
+            canonical = rows(place_select + ' WHERE p.slug=?', (canonical_slug,))
+            if canonical:
+                result['canonical'] = enrich_places(canonical)[0]
         return result
 
     def rows_chunked(sql, ids, chunk_size=400):
@@ -2033,7 +2052,7 @@ def create_app(database_path=None):
     @app.get('/explore', response_class=HTMLResponse)
     def rendered_explore(q: str = '', state: str = '', month: int | None = Depends(_month_param), category: str = '', unesco: bool = False):
         query = {'q': q, 'state': state, 'month': str(month) if month else '', 'category': category, 'unesco': 'true' if unesco else ''}
-        result = query_places(q=q, state=state, month=month, category=category, unesco=unesco)
+        result = query_places(q=q, state=state, month=month, category=category, unesco=unesco, canonical_only=True)
         places_json = json.dumps([{'slug': p['slug'], 'name': p['name'], 'category': p['category'], 'lat': p['latitude'], 'lon': p['longitude'], 'image_url': p.get('image_url') or fallback_image(p.get('state_slug')), 'district': p['district'], 'state': p['state']} for p in result])
         initial = result[:48]
         remaining = len(result) - len(initial)
@@ -2079,7 +2098,7 @@ def create_app(database_path=None):
             rows('SELECT * FROM districts WHERE region_id=? ORDER BY name', (result['id'],)),
             ('name', 'description', 'food_notes'),
         )
-        result['places'] = enrich_places(rows(place_select + ' WHERE r.id=? GROUP BY p.id ORDER BY p.name', (result['id'],)))
+        result['places'] = enrich_places(rows(place_select + ' WHERE r.id=? AND COALESCE(p.is_canonical,1)=1 GROUP BY p.id ORDER BY p.name', (result['id'],)))
         # Deduplicate by id as safety net
         seen = set()
         result['places'] = [p for p in result['places'] if p['id'] not in seen and not seen.add(p['id'])]
@@ -2121,7 +2140,7 @@ def create_app(database_path=None):
             return RedirectResponse(f'/district/{canonical_slug}', status_code=301)
         result = one('''SELECT d.*, r.name AS state, r.slug AS state_slug FROM districts d JOIN regions r ON r.id=d.region_id WHERE d.slug=?''', (slug,))
         repair_display_text([result], ('name', 'description', 'food_notes', 'state'))
-        result['places'] = enrich_places(rows(place_select + ' WHERE d.id=? GROUP BY p.id ORDER BY p.name', (result['id'],)))
+        result['places'] = enrich_places(rows(place_select + ' WHERE d.id=? AND COALESCE(p.is_canonical,1)=1 GROUP BY p.id ORDER BY p.name', (result['id'],)))
         seen = set()
         result['places'] = [p for p in result['places'] if p['id'] not in seen and not seen.add(p['id'])]
         result['festivals'] = festivals(month=None, district=slug)
@@ -2229,6 +2248,18 @@ def create_app(database_path=None):
             fallback_img = image_url
             gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{fallback_img}" target="_blank" rel="noopener noreferrer"><img src="{fallback_img}" alt="{escape(result['name'])} destination photo" loading="eager"></a></section>'''
 
+        duplicate_notice = ''
+        canonical_slug = result.get('canonical_slug') or result.get('slug')
+        is_canonical = bool(result.get('is_canonical', 1))
+        canonical_path = f'/place/{canonical_slug}'
+        if not is_canonical and result.get('canonical'):
+            canon = result['canonical']
+            duplicate_notice = f'''<div class="notice"><strong>Legacy duplicate listing.</strong> This URL is kept for backward compatibility. Use the canonical destination page: <a href="/place/{escape(canon['slug'])}">{escape(canon['name'])}</a>. {escape(result.get('duplicate_note') or '')}</div>'''
+        elif result.get('duplicate_group') and is_canonical:
+            alt = rows(place_select + ' WHERE p.duplicate_group=? AND p.slug!=? ORDER BY p.name LIMIT 1', (result['duplicate_group'], result['slug']))
+            if alt:
+                alt = enrich_places(alt)[0]
+                duplicate_notice = f'''<div class="notice"><strong>Canonical destination record.</strong> A legacy duplicate URL is retained for link stability: <a href="/place/{escape(alt['slug'])}">{escape(alt['name'])}</a>.</div>'''
         content = f'''{breadcrumb_html(result['name'], 'Destinations', '/explore')}{header_html}{gallery_html}<div class="detail"><div><p class="lead">{escape(result['description'])}</p>{unesco_badge}<h2>How to reach</h2><p>{escape(result['how_to_reach'])}</p><h2>Before you go &amp; practical notes</h2><p>{escape(result['practical_notes'])}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> {escape(tip)}</div><p class="notice">{verification_note}. Confirm access, fees and opening hours with the linked source before you travel.</p><a class="source" href="{escape(result['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>{correction_form_html(slug)}</div><aside>{fee_box}{addr_box}{season_box}{accessibility_box}{accommodation_box}{weather_box}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat={result['latitude']}&mlon={result['longitude']}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p><button class="save" data-save="{escape(result['slug'])}" data-name="{escape(result['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(result['name'])}">♡ Save</button></div></aside></div><section class="section"><h2>A little further along</h2><p class="muted">Nearby places are sorted by straight-line distance, not road travel time.</p>{server_cards(result['nearby'])}</section><section class="section"><h2>Similar places</h2><p class="muted">Ranked by stored description, category, tags and location fields — never paid placement.</p>{server_cards(result.get('similar') or [])}</section>'''
         place_schema = {
             "@context": "https://schema.org",
@@ -2273,7 +2304,8 @@ def create_app(database_path=None):
             og_image = fallback_image(result.get('state_slug'))
             if og_image.endswith('.svg'):
                 og_image = '/assets/states/odisha.jpg'
-        return page_document(result['name'], content, result['description'], canonical_path=f'/place/{slug}', json_ld=[place_schema, breadcrumb_schema], og_image=og_image)
+        page_canonical = f'/place/{canonical_slug}' if canonical_slug else f'/place/{slug}'
+        return page_document(result['name'], content, result['description'], canonical_path=page_canonical, json_ld=[place_schema, breadcrumb_schema], og_image=og_image)
 
     @app.get('/circuits', response_class=HTMLResponse)
     def rendered_circuits():

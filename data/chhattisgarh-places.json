@@ -724,12 +724,12 @@
   {
     "district_id": 237,
     "slug": "kunakuri-cathedral",
-    "name": "Kunakuri Cathedral",
+    "name": "Kunkuri Cathedral (legacy listing)",
     "district_name": "Jashpur",
     "category": "heritage",
     "latitude": 22.883,
     "longitude": 84.15,
-    "description": "Asia's second-largest church, a notable Christian pilgrimage site.",
+    "description": "Legacy duplicate listing (misspelled slug) for Kunkuri Cathedral in Jashpur district, Chhattisgarh. See the canonical destination page for the main record.",
     "how_to_reach": "In Kunakuri, Jashpur district.",
     "practical_notes": "Best October-March",
     "heritage_id": null,
@@ -738,7 +738,11 @@
     "entry_fee": "Not yet documented.",
     "address": "Kunakuri, Jashpur district",
     "gallery_images": [],
-    "id": 1864
+    "id": 1864,
+    "duplicate_group": "kunkuri-cathedral",
+    "canonical_slug": "kunkuri-cathedral",
+    "is_canonical": false,
+    "duplicate_note": "Duplicate/misspelled listing of Kunkuri Cathedral retained for URL stability; use the canonical destination page."
   },
   {
     "district_id": 239,
@@ -3308,7 +3312,7 @@
   {
     "district_id": 237,
     "slug": "kunkuri-cathedral",
-    "name": "Kunkuri Cathedral",
+    "name": "Kunkuri Cathedral, Jashpur",
     "district_name": "Jashpur",
     "category": "church",
     "latitude": 22.74199,
@@ -3322,7 +3326,11 @@
     "entry_fee": "Not yet documented.",
     "address": "Kunkuri, Jashpur, Chhattisgarh 496225",
     "gallery_images": [],
-    "id": 2001
+    "id": 2001,
+    "duplicate_group": "kunkuri-cathedral",
+    "canonical_slug": "kunkuri-cathedral",
+    "is_canonical": true,
+    "duplicate_note": "Canonical record. A legacy misspelled duplicate URL exists and is retained for link stability."
   },
   {
     "district_id": 237,

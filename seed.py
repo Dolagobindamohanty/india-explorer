@@ -713,6 +713,19 @@ def seed(db):
                 )
                 for op in canonical_extra
             ])
+        db.executemany('''UPDATE places SET
+                canonical_slug=?, duplicate_group=?, is_canonical=?, duplicate_note=?
+            WHERE slug=?''', [
+                (
+                    op.get('canonical_slug'),
+                    op.get('duplicate_group'),
+                    1 if op.get('is_canonical', True) else 0,
+                    op.get('duplicate_note', ''),
+                    op['slug'],
+                )
+                for op in canonical_extra
+                if op.get('duplicate_group') or op.get('canonical_slug') or op.get('duplicate_note')
+            ])
         # Carry editorial verification state from maintained datasets into the
         # database so source-checked places no longer appear as unreviewed.
         db.executemany('''UPDATE places SET verification_status=?, last_verified_at=?

@@ -719,7 +719,8 @@ function initExploreLoadMore() {
       offset += EXPLORE_BATCH;
     } else {
       const query = btn.dataset.query || '';
-      const qs = query ? `?${query}&offset=${offset}&limit=${EXPLORE_BATCH}` : `?offset=${offset}&limit=${EXPLORE_BATCH}`;
+      const base = query ? `?${query}&offset=${offset}&limit=${EXPLORE_BATCH}` : `?offset=${offset}&limit=${EXPLORE_BATCH}`;
+      const qs = base + '&canonical_only=true';
       btn.disabled = true;
       btn.textContent = 'Loading…';
       try {
