@@ -995,11 +995,11 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
         <div>
           <span class="eyebrow">Route planner</span>
           <h2>Your Custom ${days.length}-Day Route</h2>
-          <p>${totalStops} destinations · estimated times assume 90 minutes per stop and straight-line distances only; travel time between stops is not included.</p>
+          <p><strong>${days.length} day${days.length === 1 ? '' : 's'}</strong> ? <strong>${totalStops} stop${totalStops === 1 ? '' : 's'}</strong>. Estimated times assume 90 minutes per stop and straight-line distances only; travel time between stops is not included.</p>
         </div>
         <div class="itinerary-actions">
-          <a class="button" id="itinerary-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">💬 Share to WhatsApp</a>
-          <button class="button secondary" type="button" onclick="window.print()">🖨 Print / PDF</button>
+          <a class="button" id="itinerary-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">Share to WhatsApp</a>
+          <button class="button secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
         </div>
       </div>
       <div class="itinerary-days">
@@ -1047,10 +1047,10 @@ function tripPlannerHtml(userPlaces) {
   return `
     <div class="section trip-planner" id="trip-planner">
       <div class="trip-planner-head">
-        <div><p class="eyebrow">Day-by-day planner</p><h2>Build your trip</h2><p class="lead" style="font-size:.9rem;margin:.4rem 0 0;">Drag destinations into days. Add days, reorder stops, and your plan is saved on this device.</p></div>
+        <div><p class="eyebrow">Day-by-day planner</p><h2>Build your trip</h2><p class="lead" style="font-size:.9rem;margin:.4rem 0 0;">Drag destinations into days. Add days, reorder stops, and your plan is saved on this device. The route and day plan are included in the share link.</p><p class="muted" id="trip-plan-summary" style="margin:.5rem 0 0;"></p></div>
         <div class="trip-planner-actions">
           <button class="button secondary" type="button" id="trip-add-day">+ Add day</button>
-          <button class="button secondary" type="button" id="trip-auto">⚡ Auto-plan</button>
+          <button class="button secondary" type="button" id="trip-auto">Auto-plan</button>
           <button class="button secondary" type="button" id="trip-clear">Clear</button>
         </div>
       </div>
@@ -1095,7 +1095,7 @@ async function savedPage(query) {
     ? 'This route came from another traveler’s link. Save it here to keep planning, or open any stop to explore it in full.'
     : 'Save destinations across India as you explore. Turn your collection into a day-by-day travel itinerary, see straight-line distance estimates, and share directly to WhatsApp.';
   const shareButton = (!isShared && ownPlaces.length >= 2)
-    ? `<button class="button secondary" type="button" id="copy-saved-link" data-share-url="${esc(shareUrl)}">🔗 Copy shareable link</button>`
+    ? `<button class="button secondary" type="button" id="copy-saved-link" data-share-url="${esc(shareUrl)}">Copy shareable link</button>`
     : '';
   const backupButtons = (!isShared)
     ? `<div class="section"><div class="section-head"><div><p class="eyebrow">Backup your collection</p><h2>Export / import</h2><p class="lead" style="font-size:.9rem;">Save a JSON backup of your favorites and collections to this device, or restore one later. Nothing leaves your browser.</p></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;"><button class="button secondary" type="button" id="export-saved">⬇ Export JSON</button><label class="button secondary" for="import-saved-file" style="cursor:pointer;margin:0;">⬆ Import JSON</label><input type="file" id="import-saved-file" accept="application/json" style="display:none;"></div></div></div>`
@@ -1354,9 +1354,12 @@ function initTripPlanner() {
     if (poolHead) poolHead.textContent = `Unscheduled (${poolSlugs.length})`;
     poolBody.innerHTML = poolSlugs.map(slug => stopHtml(slug, -1)).join('');
     // days
+    const plannedCount = trip.days.reduce((n,d)=>n+d.length,0);
+    const summary = root.querySelector('#trip-plan-summary');
+    if (summary) summary.textContent = `${trip.days.length} day${trip.days.length===1?'':'s'} planned ? ${plannedCount} stop${plannedCount===1?'':'s'} scheduled`;
     board.innerHTML = trip.days.map((day, di) => `
       <div class="trip-day" data-day="${di}">
-        <div class="trip-day-head">Day ${di + 1}<button class="trip-day-remove" type="button" data-remove-day="${di}" aria-label="Remove day">×</button></div>
+        <div class="trip-day-head">Day ${di + 1}<button class="trip-day-remove" type="button" data-remove-day="${di}" aria-label="Remove day">Remove day</button></div>
         <div class="trip-day-meta">
           <label>Start <input type="time" data-day-start="${di}" value="${esc(dayStartValue(trip.meta, di))}" aria-label="Day ${di + 1} start time"></label>
           <label>Note <input type="text" maxlength="120" data-day-note="${di}" value="${esc((trip.meta[di] && trip.meta[di].note) || '')}" placeholder="e.g. market morning" aria-label="Day ${di + 1} note"></label>
