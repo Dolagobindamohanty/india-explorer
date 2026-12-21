@@ -63,13 +63,15 @@
     "longitude": 78.136,
     "description": "Chanderi Fort, also known as Kirti Durg, crowns a hill above the historic town of Chanderi in Ashoknagar district and reflects the region's layered heritage.",
     "how_to_reach": "Chanderi is in Ashoknagar district, Madhya Pradesh. Reach the town by road from Ashoknagar, Lalitpur, or Guna and continue uphill to the fort area.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): The best time to visit Chanderi is between the months of October and February, when the weather is pleasant enough to explore the attractions.",
     "source_url": "https://www.mptourism.com/destination-chanderi.php",
     "image_url": "/assets/places/chanderi-fort.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Chanderi Fort, Ashoknagar, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42416
+    "id": 42416,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 391,
@@ -159,7 +161,9 @@
     "entry_fee": "Not yet documented.",
     "address": "Upper Lake (Bhojtal), Bhopal, Bhopal, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42421
+    "id": 42421,
+    "verification_status": "needs_review",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 396,
@@ -171,13 +175,15 @@
     "longitude": 76.23,
     "description": "Shahi Qila is a historic fort-palace complex in Burhanpur, reflecting the city's Mughal-era and Deccan heritage.",
     "how_to_reach": "Shahi Qila is in Burhanpur district, Madhya Pradesh. Reach Burhanpur by rail or road and continue by local transport to the fort complex.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): The ideal time to explore Burhanpur is from October to March. The weather remains pleasant, making heritage walks and outdoor visits comfortable. Summers can be quite hot, while the monsoon season brings lush greenery but occasional heavy showers.",
     "source_url": "https://www.mptourism.com/destination-burhanpur.php",
     "image_url": "/assets/places/shahi-qila-burhanpur.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Shahi Qila, Burhanpur, Burhanpur, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42422
+    "id": 42422,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 397,
@@ -207,13 +213,15 @@
     "longitude": 78.78,
     "description": "Patalkot Valley in Chhindwara district is a deep horseshoe-shaped valley known for its forested landscape and scenic viewpoints.",
     "how_to_reach": "Patalkot is in Chhindwara district, Madhya Pradesh. Reach the Tamia area by road from Chhindwara and continue with local guidance to valley viewpoints.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Tamia is a serene place that can be visited throughout the year. With green foliage spread across the valley, it gives you the feel of a hill station. But to get the most out of your trip, consider planning a vacation in Tamia during the monsoon season i.e., between June and September.",
     "source_url": "https://www.mptourism.com/destination-tamia.php",
     "image_url": "/assets/places/patalkot-valley-chhindwara.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Patalkot Valley, Chhindwara, Chhindwara, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42424
+    "id": 42424,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 399,
@@ -333,13 +341,15 @@
     "longitude": 78.1689,
     "description": "Gwalior Fort is a massive hilltop fort complex in Gwalior, renowned for its palaces, temples, and long history in central India.",
     "how_to_reach": "Gwalior Fort is in Gwalior district, Madhya Pradesh. Reach Gwalior by rail, road, or air and continue uphill to the fort by local transport.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Gwalior can be toured throughout the year. However, the summer season is recommended to be avoided if you want to explore the prominent as well as the offbeat places of the city . The best time to visit the city without any hassle and heat wave is in between October to March.",
     "source_url": "https://www.mptourism.com/destination-gwalior.php",
     "image_url": "/assets/places/gwalior-fort.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Gwalior Fort, Gwalior, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42431
+    "id": 42431,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 406,
@@ -369,13 +379,15 @@
     "longitude": 75.8552,
     "description": "Rajwada Palace is a historic royal palace in the heart of Indore, reflecting the Holkar dynasty's architectural legacy.",
     "how_to_reach": "Rajwada is in central Indore, Madhya Pradesh. Reach Indore by air, rail, or road and continue by local transport to the palace area.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Although the city can be toured anytime in the year, the best time to visit is between October and March when the weather is conducive enough for sightseeing and outdoor activities. The temperature during this period ranges between 12 degrees C and 30 degrees C.",
     "source_url": "https://www.mptourism.com/destination-indore.php",
     "image_url": "/assets/places/rajwada-palace-indore.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Rajwada Palace, Indore, Indore, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42433
+    "id": 42433,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 408,
@@ -477,13 +489,15 @@
     "longitude": 80.761,
     "description": "Maa Sharda Devi Temple on Trikuta hill in Maihar is a major Shakti shrine and pilgrimage destination in Maihar district.",
     "how_to_reach": "Maihar is in Maihar district, Madhya Pradesh. Reach by rail or road to Maihar and continue uphill to the temple by steps, ropeway, or local transport as available.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): October to March offers pleasant weather, ideal for temple visits and sightseeing.",
     "source_url": "https://www.mptourism.com/destination-maihar.php",
     "image_url": "/assets/places/maa-sharda-devi-temple-maihar.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Maa Sharda Devi Temple, Maihar, Maihar, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42439
+    "id": 42439,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 414,
@@ -513,13 +527,15 @@
     "longitude": 75.069,
     "description": "Pashupatinath Temple in Mandsaur is a renowned Shiva temple on the banks of the Shivna River, known for its distinctive idol and pilgrimage significance.",
     "how_to_reach": "The temple is in Mandsaur district, Madhya Pradesh. Reach Mandsaur by rail or road and continue by local transport to the temple on the Shivna riverfront.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): October to March offers the most pleasant weather for sightseeing, temple visits, and exploring archaeological sites.",
     "source_url": "https://www.mptourism.com/destination-mandsaur.php",
     "image_url": "/assets/places/pashupatinath-temple-mandsaur.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Pashupatinath Temple, Mandsaur, Mandsaur, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42441
+    "id": 42441,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 416,
@@ -621,13 +637,15 @@
     "longitude": 78.64,
     "description": "Jahangir Mahal is a grand palace within the Orchha fort complex in Niwari district, known for its Bundela-era architecture.",
     "how_to_reach": "Orchha is in Niwari district, Madhya Pradesh. Reach by road from Jhansi or Tikamgarh and explore the Orchha fort complex.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Monsoon is the best time to visit Orchha and explore its architectural grandeur. The clouds in the sky and misty environment amplifies the visiting experience to the temples and the palaces. People also like to visit the city during winters but it is advisable to avoid a trip to Orchha during peak summers to stay away from scorching heat.",
     "source_url": "https://www.mptourism.com/destination-orchha.php",
     "image_url": "/assets/places/jahangir-mahal-orchha.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Jahangir Mahal, Orchha, Niwari, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42447
+    "id": 42447,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 422,
@@ -657,13 +675,15 @@
     "longitude": 80.189,
     "description": "Pandav Falls in Panna district is a scenic waterfall and cave area within the Panna landscape, associated with local legend and natural beauty.",
     "how_to_reach": "Pandav Falls is in Panna district, Madhya Pradesh. Reach Panna by road and continue to the falls area, following local access routes.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Plan your visit between October and June to make the most of your Panna National Park experience. This timeframe offers optimal conditions for wildlife sightings and ensures a comfortable and enjoyable stay.",
     "source_url": "https://www.mptourism.com/destination-panna.php",
     "image_url": "/assets/places/pandav-falls-panna.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Pandav Falls, Panna, Panna, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42449
+    "id": 42449,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 424,
@@ -855,13 +875,15 @@
     "longitude": 77.167,
     "description": "Kuno National Park in Sheopur district is a protected wildlife landscape in the Chambal region, known for its forests, grasslands, and conservation efforts.",
     "how_to_reach": "Kuno National Park is in Sheopur district, Madhya Pradesh. Reach Sheopur by road and follow park access and safari arrangements to enter designated zones.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Kuno National Park is available for tourism all year round, except during the monsoon season (as per forest guidelines). Nonetheless, due to its tropical location, vegetation, and geographical features, the ideal time to visit Kuno is between October and March, as the weather is pleasant and the stay is comfortable.",
     "source_url": "https://www.mptourism.com/destination-kuno-national-park.php",
     "image_url": "/assets/places/kuno-national-park-sheopur.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Kuno National Park, Sheopur, Sheopur, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42460
+    "id": 42460,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 435,
@@ -873,13 +895,15 @@
     "longitude": 77.664,
     "description": "The Scindia Chhatris in Shivpuri are ornate cenotaphs set in a landscaped complex, reflecting the Scindia-era heritage of the town.",
     "how_to_reach": "The chhatri complex is in Shivpuri district, Madhya Pradesh. Reach Shivpuri by road or rail and continue by local transport to the memorial complex.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): Shivpuri welcomes visitors throughout the year. The best time to visit this location is during winter because it offers comfortable travel conditions and cooler temperatures compared to other seasons. Summers generally bring temperatures as high as 40 degrees Celsius, and the scorching heat could be deemed uncomfortable for sightseeing.",
     "source_url": "https://www.mptourism.com/destination-shivpuri.php",
     "image_url": "/assets/places/scindia-chhatris-shivpuri.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Scindia Chhatris, Shivpuri, Shivpuri, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42461
+    "id": 42461,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 436,
@@ -963,13 +987,15 @@
     "longitude": 80.963,
     "description": "Bandhavgarh National Park in Umaria district is a renowned tiger reserve known for its wildlife, forest landscapes, and historic fort hill.",
     "how_to_reach": "Bandhavgarh is in Umaria district, Madhya Pradesh. Reach by road or rail via Umaria or Katni and follow reserve access and safari arrangements.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Madhya Pradesh Tourism): The winter season or the period from October to March is the best time to visit Bandhavgarh National Park. These months are usually when the temperature drops and the weather is less humid, offering an ideal time for a pleasant experience in the park.",
     "source_url": "https://www.mptourism.com/destination-bandhavgarh.php",
     "image_url": "/assets/places/bandhavgarh-national-park-umaria.jpg",
     "entry_fee": "Not yet documented.",
     "address": "Bandhavgarh National Park, Umaria, Umaria, Madhya Pradesh",
     "gallery_images": [],
-    "id": 42466
+    "id": 42466,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "district_id": 441,
