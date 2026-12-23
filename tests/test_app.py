@@ -1386,8 +1386,8 @@ def test_dynamic_content_is_never_cached():
 def test_editorial_status(client):
     assert client.get('/api/editorial-status').json() == {
         'detailed_places': 3568,
-        'reviewed_places': 396,
-        'unreviewed_places': 3172,
+        'reviewed_places': 439,
+        'unreviewed_places': 3129,
         'confirmed_festival_dates': 23,
     }
 
