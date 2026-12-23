@@ -767,7 +767,7 @@
     "latitude": 32.5558,
     "longitude": 76.0656,
     "description": "A saucer-shaped alpine meadow with a small lake and deodar forest near Chamba, popularly nicknamed Mini Switzerland of India.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Dalhousie destination page): By air: The nearest domestic airport to Dalhousie is Gaggal Airport ( Kangra) which is 110 km away. By rail: Nearest train station to Dalhousie is Pathankot, 87 km away. By road: Dalhousie is well connected by road. Public and private transport services are available for Pathankot, Amritsar, Delhi, Shimla and other cities. There are regular bus services for Chamba, Bharmaur and other destinations. For customised travel, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Khajjiar (Mini Switzerland of India), Chamba, Himachal Pradesh",
@@ -779,7 +779,9 @@
     "image_url": "/assets/places/khajjiar-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Khajjiar (Chamba)",
-    "id": 50034
+    "id": 50034,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chamera-lake",
@@ -790,7 +792,7 @@
     "latitude": 32.612,
     "longitude": 76.15,
     "description": "A reservoir on the Ravi river near Chamba, used for scenic boating and as a base for exploring the surrounding hills.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Chamba destination page): By air: The nearest airport to Chamba is the Pathankot Airport, at a distance of 120 km. The other closest airport is at Gaggal, Kangra, which is at a distance of 150 km from Chamba. By rail: Nearest railway station is Pathankot, about 120 km from Chamba. By road: Chamba is well connected by road. Public and private bus operators run regular services to Shimla, Chandigarh, Delhi and other stations. Taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Chamera Lake, Chamba, Himachal Pradesh",
@@ -802,7 +804,9 @@
     "image_url": "/assets/places/chamera-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chamera Lake",
-    "id": 50035
+    "id": 50035,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "joginder-nagar",
@@ -859,7 +863,7 @@
     "latitude": 31.766,
     "longitude": 77.047,
     "description": "A sacred lake revered in Hindu, Buddhist and Sikh traditions, with temples, a monastery and a gurdwara along its shore.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Mandi destination page): By air: The nearest airport for Mandi is at Bhuntar, Kullu. The airport is 60 Km from Mandi. By rail: The nearest broad gauge train travels up to Pathankot, from where a narrow gauge train gets to Jogindernagar. The 55 km distance from Jogindernagar to Mandi has to be covered by road. By road: Mandi is approachable by road from Shimla, Chandigarh, and Delhi. Luxury and ordinary buses connect Mandi to other tourist towns of Manali, Palampur and Dharamshala.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Rewalsar Lake, Mandi, Himachal Pradesh",
@@ -871,7 +875,9 @@
     "image_url": "/assets/places/rewalsar-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Rewalsar Lake, Mandi",
-    "id": 50038
+    "id": 50038,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tarna-devi-temple",
@@ -882,7 +888,7 @@
     "latitude": 31.706,
     "longitude": 76.98,
     "description": "A hilltop goddess temple overlooking Mandi town in Mandi district, reached by a short climb through forest and offering wide valley views.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Mandi destination page): By air: The nearest airport for Mandi is at Bhuntar, Kullu. The airport is 60 Km from Mandi. By rail: The nearest broad gauge train travels up to Pathankot, from where a narrow gauge train gets to Jogindernagar. The 55 km distance from Jogindernagar to Mandi has to be covered by road. By road: Mandi is approachable by road from Shimla, Chandigarh, and Delhi. Luxury and ordinary buses connect Mandi to other tourist towns of Manali, Palampur and Dharamshala.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Tarna Devi Temple, Mandi, Himachal Pradesh",
@@ -894,7 +900,9 @@
     "image_url": "/assets/places/tarna-devi-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Tarna Devi Temple, Mandi",
-    "id": 50039
+    "id": 50039,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "panchvakhtra-temple",
@@ -905,7 +913,7 @@
     "latitude": 31.704,
     "longitude": 76.982,
     "description": "An ancient five-faced Shiva temple in the old town of Mandi, part of the town’s extensive cluster of historic shrines.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Mandi destination page): By air: The nearest airport for Mandi is at Bhuntar, Kullu. The airport is 60 Km from Mandi. By rail: The nearest broad gauge train travels up to Pathankot, from where a narrow gauge train gets to Jogindernagar. The 55 km distance from Jogindernagar to Mandi has to be covered by road. By road: Mandi is approachable by road from Shimla, Chandigarh, and Delhi. Luxury and ordinary buses connect Mandi to other tourist towns of Manali, Palampur and Dharamshala.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Panchvakhtra Temple, Mandi, Himachal Pradesh",
@@ -917,7 +925,9 @@
     "image_url": "/assets/places/panchvakhtra-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Panchvakhtra Temple, Mandi",
-    "id": 50040
+    "id": 50040,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "gobind-sagar-lake",
@@ -951,8 +961,8 @@
     "latitude": 31.317,
     "longitude": 76.188,
     "description": "A hilltop goddess temple in Bilaspur district with broad views over Gobind Sagar and the surrounding Sutlej valley.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Bilaspur destination page): By air: The closest airports for Bilaspur are at Chandigarh and Shimla. By rail: The nearest railway station at Kiratpur is 65 kms away. By road: Bilaspur can only be reached by road. It is 88 km from Shimla, 135 km from Chandigarh and 360 km from Delhi. It is well served by public and private transport services. Taxis are readily available for travelling in comfort.",
+    "practical_notes": "Best time to visit Bilaspur (Himachal Pradesh Tourism): In spring, autumn and winter – when temperatures are mild and the weather is pleasant. In summers, the valley experiences high temperatures.",
     "entry_fee": "Not yet documented.",
     "address": "Shree Naina Devi Temple, Bilaspur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/bilaspur/",
@@ -963,7 +973,9 @@
     "image_url": "/assets/places/naina-devi-temple-bilaspur.jpg",
     "gallery_images": [],
     "alt_or_caption": "Naina Devi temple, Bilaspur",
-    "id": 50042
+    "id": 50042,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "baba-balak-nath-temple",
@@ -997,7 +1009,7 @@
     "latitude": 31.797,
     "longitude": 76.485,
     "description": "A riverside fort and palace complex built by the Katoch rulers, known for its wall paintings and religious structures.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Hamirpur destination page): By air: The nearest domestic airport is Gaggal, Kangra at a distance of 84 km. Regular flights from Kangra – Delhi operate around the year. By rail: Nearest rail head for Hamirpur is Una Railway Station, which is 66 km away. By road: Hamirpur has excellent road connectivity. State and privately owned buses regularly ply for Shimla, Mandi, Chandigarh, Dharamshala and other cities. For travel in comfort, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Sujanpur Tira Fort, Hamirpur, Himachal Pradesh",
@@ -1009,7 +1021,9 @@
     "image_url": "/assets/places/sujanpur-tira-fort.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sujanpur Tihra fort",
-    "id": 50044
+    "id": 50044,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "gasota-mahadev-temple",
@@ -1020,7 +1034,7 @@
     "latitude": 31.72,
     "longitude": 76.505,
     "description": "A historic Shiva temple in Hamirpur district, notable for its carved stone elements and relation to the nearby Deotsidh pilgrimage route.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Hamirpur destination page): By air: The nearest domestic airport is Gaggal, Kangra at a distance of 84 km. Regular flights from Kangra – Delhi operate around the year. By rail: Nearest rail head for Hamirpur is Una Railway Station, which is 66 km away. By road: Hamirpur has excellent road connectivity. State and privately owned buses regularly ply for Shimla, Mandi, Chandigarh, Dharamshala and other cities. For travel in comfort, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Gasota Mahadev Temple, Hamirpur, Himachal Pradesh",
@@ -1032,7 +1046,9 @@
     "image_url": "/assets/places/gasota-mahadev-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Gasota Mahadev, Hamirpur",
-    "id": 50045
+    "id": 50045,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "amtar-nadaun-cricket-ground",
@@ -1043,7 +1059,7 @@
     "latitude": 31.815,
     "longitude": 76.37,
     "description": "A local cricket ground at Amtar near Nadaun, reflecting the strong sporting tradition in the Hamirpur foothills.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Hamirpur destination page): By air: The nearest domestic airport is Gaggal, Kangra at a distance of 84 km. Regular flights from Kangra – Delhi operate around the year. By rail: Nearest rail head for Hamirpur is Una Railway Station, which is 66 km away. By road: Hamirpur has excellent road connectivity. State and privately owned buses regularly ply for Shimla, Mandi, Chandigarh, Dharamshala and other cities. For travel in comfort, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Amtar Cricket Ground, Nadaun, Hamirpur, Himachal Pradesh",
@@ -1055,7 +1071,9 @@
     "image_url": "/assets/places/amtar-nadaun-cricket-ground.jpg",
     "gallery_images": [],
     "alt_or_caption": "Cricket Ground at Amtar, Nadaun",
-    "id": 50046
+    "id": 50046,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chintpurni-devi-temple",
@@ -1066,7 +1084,7 @@
     "latitude": 31.829,
     "longitude": 76.112,
     "description": "A major Shakti temple in Una district, where devotees gather for regular worship and large seasonal fairs.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Una destination page): By air: The nearest airport for Una is the Chandigarh International Airport at a distance of 132 km. By rail: Una is connected by train and Indian railways plies regular train service between Una – Chandigarh – Delhi. By road: Una is well connected by road. Regular public and private bus services operate to cities of Kangra, Dharamshala, Hamirpur, Chamba, Chandigarh, Delhi and other places. For more comfort travel, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Chintpurni Devi Temple, Una, Himachal Pradesh",
@@ -1078,7 +1096,9 @@
     "image_url": "/assets/places/chintpurni-devi-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chintpurni Devi Temple (Una)",
-    "id": 50047
+    "id": 50047,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "guru-drona-shiva-temple",
@@ -1089,7 +1109,7 @@
     "latitude": 31.489,
     "longitude": 76.28,
     "description": "A Shiva temple in Una district associated in local tradition with Guru Dronacharya and the nearby foothill landscape.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Una destination page): By air: The nearest airport for Una is the Chandigarh International Airport at a distance of 132 km. By rail: Una is connected by train and Indian railways plies regular train service between Una – Chandigarh – Delhi. By road: Una is well connected by road. Regular public and private bus services operate to cities of Kangra, Dharamshala, Hamirpur, Chamba, Chandigarh, Delhi and other places. For more comfort travel, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Guru Drona Shiva Temple, Una, Himachal Pradesh",
@@ -1101,7 +1121,9 @@
     "image_url": "/assets/places/guru-drona-shiva-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Guru Drona Shiva Temple Una",
-    "id": 50048
+    "id": 50048,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "solah-singhi-dhar",
@@ -1112,7 +1134,7 @@
     "latitude": 31.64,
     "longitude": 76.25,
     "description": "A ruins-and-viewpoint site in the Una hills, valued for its historic fort remains and panoramic views over the lower Himalaya.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Una destination page): By air: The nearest airport for Una is the Chandigarh International Airport at a distance of 132 km. By rail: Una is connected by train and Indian railways plies regular train service between Una – Chandigarh – Delhi. By road: Una is well connected by road. Regular public and private bus services operate to cities of Kangra, Dharamshala, Hamirpur, Chamba, Chandigarh, Delhi and other places. For more comfort travel, taxis are readily available.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Solah Singhi Dhar Fort, Una, Himachal Pradesh",
@@ -1124,7 +1146,9 @@
     "image_url": "/assets/places/solah-singhi-dhar.jpg",
     "gallery_images": [],
     "alt_or_caption": "View from Fort at Solah Singhi Dhar",
-    "id": 50049
+    "id": 50049,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kasauli-baptist-church",
@@ -1158,7 +1182,7 @@
     "latitude": 30.901,
     "longitude": 77.092,
     "description": "The painted interiors of the former royal palace at Arki in Solan district, an important example of Pahari court art.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Solan destination page): By air: Nearest airports are at Chandigarh and Shimla. Distance from these airports to Solan can be covered by road. By rail: Solan can be conveniently reached by train through the narrow gauge rail track from Kalka. Nearest broad gauge railway station is at Kalka. By road: Solan is well connected with other parts of country by roads. Luxury, deluxe and ordinary busses regularly ply between Solan – Delhi, Chandigarh and Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Arki Palace Wall Paintings, Solan, Himachal Pradesh",
@@ -1170,7 +1194,9 @@
     "image_url": "/assets/places/arki-palace.jpg",
     "gallery_images": [],
     "alt_or_caption": "Wall paintings at Arki Palace",
-    "id": 50051
+    "id": 50051,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chail",
@@ -1181,7 +1207,7 @@
     "latitude": 30.975,
     "longitude": 77.25,
     "description": "A quiet hill station in Solan district, known for pine and deodar forests, the Chail Palace and a high-altitude cricket ground.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Solan destination page): By air: Nearest airports are at Chandigarh and Shimla. Distance from these airports to Solan can be covered by road. By rail: Solan can be conveniently reached by train through the narrow gauge rail track from Kalka. Nearest broad gauge railway station is at Kalka. By road: Solan is well connected with other parts of country by roads. Luxury, deluxe and ordinary busses regularly ply between Solan – Delhi, Chandigarh and Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Chail, Solan, Himachal Pradesh",
@@ -1193,7 +1219,9 @@
     "image_url": "/assets/places/chail.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chail",
-    "id": 50052
+    "id": 50052,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "gurudwara-paonta-sahib",
@@ -1227,7 +1255,7 @@
     "latitude": 30.608,
     "longitude": 77.449,
     "description": "Himachal Pradesh’s largest natural lake, set in forested hills and associated with the Renuka temple and local wildlife.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Sirmaur destination page): By air: The nearest airport for Nahan, Paonta Sahib, Renuka and other destinations of Sirmaur is Chandigarh and Dehradun Airport. By rail: For much of Sirmaur, the closest train station is Chandigarh and Ambala. Barog and Solan station on the Kalka Shimla narrow gauge track also provide easy access to Rajgarh and other areas of Sirmaur. By road: All of Sirmaur is well connected by road and regular private and public transport services are available to Chandigarh, Dehradun, Delhi, Shimla, Solan and for destinations within the district. Taxis are readily available for all customised travel plans.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Renuka Lake, Sirmaur, Himachal Pradesh",
@@ -1239,7 +1267,9 @@
     "image_url": "/assets/places/renuka-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Renuka Lake, Sirmaur",
-    "id": 50054
+    "id": 50054,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "ranital-nahan",
@@ -1250,7 +1280,7 @@
     "latitude": 30.525,
     "longitude": 77.437,
     "description": "A pleasant picnic and garden area just outside Nahan, known for its water reservoir and views toward the lower hills.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Sirmaur destination page): By air: The nearest airport for Nahan, Paonta Sahib, Renuka and other destinations of Sirmaur is Chandigarh and Dehradun Airport. By rail: For much of Sirmaur, the closest train station is Chandigarh and Ambala. Barog and Solan station on the Kalka Shimla narrow gauge track also provide easy access to Rajgarh and other areas of Sirmaur. By road: All of Sirmaur is well connected by road and regular private and public transport services are available to Chandigarh, Dehradun, Delhi, Shimla, Solan and for destinations within the district. Taxis are readily available for all customised travel plans.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Ranital, Nahan, Sirmaur, Himachal Pradesh",
@@ -1262,7 +1292,9 @@
     "image_url": "/assets/places/ranital-nahan.jpg",
     "gallery_images": [],
     "alt_or_caption": "Ranital, Nahan (Sirmaur)",
-    "id": 50055
+    "id": 50055,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "suketi-fossil-park",
@@ -1273,7 +1305,7 @@
     "latitude": 30.515,
     "longitude": 77.43,
     "description": "A fossil park near Nahan displaying prehistoric mammalian remains and replicas found in the nearby Siwalik hills.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Sirmaur destination page): By air: The nearest airport for Nahan, Paonta Sahib, Renuka and other destinations of Sirmaur is Chandigarh and Dehradun Airport. By rail: For much of Sirmaur, the closest train station is Chandigarh and Ambala. Barog and Solan station on the Kalka Shimla narrow gauge track also provide easy access to Rajgarh and other areas of Sirmaur. By road: All of Sirmaur is well connected by road and regular private and public transport services are available to Chandigarh, Dehradun, Delhi, Shimla, Solan and for destinations within the district. Taxis are readily available for all customised travel plans.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Suketi Fossil Park, Sirmaur, Himachal Pradesh",
@@ -1285,7 +1317,9 @@
     "image_url": "/assets/places/suketi-fossil-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Suketi Fossil Park",
-    "id": 50056
+    "id": 50056,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "churdhar",
@@ -1296,7 +1330,7 @@
     "latitude": 30.87,
     "longitude": 77.39,
     "description": "The highest peak of the Shivalik range in Sirmaur, a pilgrimage and trekking destination with a shrine near the summit.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Sirmaur destination page): By air: The nearest airport for Nahan, Paonta Sahib, Renuka and other destinations of Sirmaur is Chandigarh and Dehradun Airport. By rail: For much of Sirmaur, the closest train station is Chandigarh and Ambala. Barog and Solan station on the Kalka Shimla narrow gauge track also provide easy access to Rajgarh and other areas of Sirmaur. By road: All of Sirmaur is well connected by road and regular private and public transport services are available to Chandigarh, Dehradun, Delhi, Shimla, Solan and for destinations within the district. Taxis are readily available for all customised travel plans.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Churdhar Peak, Sirmaur, Himachal Pradesh",
@@ -1308,7 +1342,9 @@
     "image_url": "/assets/places/churdhar.jpg",
     "gallery_images": [],
     "alt_or_caption": "Churdhar (Sirmaur)",
-    "id": 50057
+    "id": 50057,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nahan",
@@ -1388,8 +1424,8 @@
     "latitude": 31.42,
     "longitude": 78.26,
     "description": "A green Himalayan valley along the Baspa river, known for apple orchards, slate-roofed villages and mountain scenery.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Sangla Valley, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1400,7 +1436,9 @@
     "image_url": "/assets/places/sangla-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sangla in Spring, Kinnaur",
-    "id": 50061
+    "id": 50061,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kamru-fort",
@@ -1411,8 +1449,8 @@
     "latitude": 31.412,
     "longitude": 78.257,
     "description": "A multi-storeyed wooden-and-stone fort above Sangla, associated with the former rulers of the Baspa valley.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Kamru Fort, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1423,7 +1461,9 @@
     "image_url": "/assets/places/kamru-fort.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kamru Fort, Sangla (Kinnaur)",
-    "id": 50062
+    "id": 50062,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chitkul-village",
@@ -1434,8 +1474,8 @@
     "latitude": 31.44,
     "longitude": 78.37,
     "description": "One of the last inhabited villages before the Shipki La route, known for traditional houses and the rushing Baspa river.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Chitkul Village, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1446,7 +1486,9 @@
     "image_url": "/assets/places/chitkul-village.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chitkul village (Kinnaur)",
-    "id": 50063
+    "id": 50063,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kalpa",
@@ -1457,8 +1499,8 @@
     "latitude": 31.535,
     "longitude": 78.225,
     "description": "A scenic village opposite the Kinner Kailash range, with orchards, slate-roofed houses and broad views of snow-clad peaks.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Kalpa, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1469,7 +1511,9 @@
     "image_url": "/assets/places/kalpa.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kalpa, Kinnaur",
-    "id": 50064
+    "id": 50064,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nako-lake",
@@ -1480,8 +1524,8 @@
     "latitude": 32.02,
     "longitude": 78.37,
     "description": "A high-altitude village lake in upper Kinnaur, ringed by willows, fields and traditional homes.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Nako Lake, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1492,7 +1536,9 @@
     "image_url": "/assets/places/nako-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nako Lake (Kinnaur)",
-    "id": 50065
+    "id": 50065,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bhawa-valley",
@@ -1503,8 +1549,8 @@
     "latitude": 31.36,
     "longitude": 78.4,
     "description": "A lesser-known Kinnaur valley landscape of steep hills, forests and mountain streams.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kinnaur destination page): By road: The route is on NH – 22 (The Hindustan Tibet Road). Buses and Taxis are available at Shimla and Rampur. One can also reach Kalpa via Manali – Rohtang Pass – Kunzam Pass – Kaza (400 Km). Regular bus services are available linking it to the other towns like Manali, Delhi, and Haridwar. By rail: Nearest Railhead (244 Km) is Shimla. By air: Nearest Airport (267 Km) is Shimla",
+    "practical_notes": "Best time to visit Kinnaur (Himachal Pradesh Tourism): April to October is a good time to visit Kinnaur. In winters, starting from November, the temperature starts to fall and they do drop well below the freezing point in December and January.",
     "entry_fee": "Not yet documented.",
     "address": "Bhawa Valley, Kinnaur, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kinnaur/",
@@ -1515,7 +1561,9 @@
     "image_url": "/assets/places/bhawa-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Bhawa Valley (Kinnaur)",
-    "id": 50066
+    "id": 50066,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tabo-monastery",
@@ -1573,7 +1621,7 @@
     "latitude": 32.234,
     "longitude": 78.06,
     "description": "The main township of Spiti valley and a base for exploring nearby monasteries, villages and high-altitude trekking routes.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Spiti Valley destination page): By air: Flights from New Delhi and Chandigarh operate to Bhuntar and Shimla airports, which are the nearest airports to the distant cold desert. The onward journey has to be covered by road transport. By rail: Chandigarh and Kalka are the closest broad gauge train stations for Spiti. Jogindernagar and Shimla are the nearest narrow gauge train stops for reaching this remote region. From any of these stations, rest of the journey has to be done by road transport. By road: From Manali to Kaza, there are regular buses from July to October and from Shimla via Kinnaur, there are regular buses from May to October. Sturdy vehicles used as off-roading taxis are recommended for a travel tour to Spiti from Manali or Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Kaza, Lahaul and Spiti, Himachal Pradesh",
@@ -1585,7 +1633,9 @@
     "image_url": "/assets/places/kaza.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kaza, Lahaul & Spiti",
-    "id": 50069
+    "id": 50069,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "key-monastery",
@@ -1596,7 +1646,7 @@
     "latitude": 32.255,
     "longitude": 78.035,
     "description": "A large Tibetan Buddhist monastery perched on a conical hill above the Spiti river, with a long history and extensive murals.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Spiti Valley destination page): By air: Flights from New Delhi and Chandigarh operate to Bhuntar and Shimla airports, which are the nearest airports to the distant cold desert. The onward journey has to be covered by road transport. By rail: Chandigarh and Kalka are the closest broad gauge train stations for Spiti. Jogindernagar and Shimla are the nearest narrow gauge train stops for reaching this remote region. From any of these stations, rest of the journey has to be done by road transport. By road: From Manali to Kaza, there are regular buses from July to October and from Shimla via Kinnaur, there are regular buses from May to October. Sturdy vehicles used as off-roading taxis are recommended for a travel tour to Spiti from Manali or Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Key Monastery (Kye Gompa), Lahaul and Spiti, Himachal Pradesh",
@@ -1608,7 +1658,9 @@
     "image_url": "/assets/places/key-monastery.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kee Monastery, Lahaul & Spiti",
-    "id": 50070
+    "id": 50070,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kibber-village",
@@ -1619,7 +1671,7 @@
     "latitude": 32.19,
     "longitude": 78.01,
     "description": "A high-altitude village in Spiti known for traditional stone-and-mud houses and as a base for wildlife and mountain excursions.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Spiti Valley destination page): By air: Flights from New Delhi and Chandigarh operate to Bhuntar and Shimla airports, which are the nearest airports to the distant cold desert. The onward journey has to be covered by road transport. By rail: Chandigarh and Kalka are the closest broad gauge train stations for Spiti. Jogindernagar and Shimla are the nearest narrow gauge train stops for reaching this remote region. From any of these stations, rest of the journey has to be done by road transport. By road: From Manali to Kaza, there are regular buses from July to October and from Shimla via Kinnaur, there are regular buses from May to October. Sturdy vehicles used as off-roading taxis are recommended for a travel tour to Spiti from Manali or Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Kibber Village, Lahaul and Spiti, Himachal Pradesh",
@@ -1631,7 +1683,9 @@
     "image_url": "/assets/places/kibber-village.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kibber village, Lahaul & Spiti",
-    "id": 50071
+    "id": 50071,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pin-valley",
@@ -1642,7 +1696,7 @@
     "latitude": 32.09,
     "longitude": 78.04,
     "description": "A cold-desert valley in Spiti noted for sparse villages, Buddhist monasteries and habitat of the snow leopard and ibex.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Spiti Valley destination page): By air: Flights from New Delhi and Chandigarh operate to Bhuntar and Shimla airports, which are the nearest airports to the distant cold desert. The onward journey has to be covered by road transport. By rail: Chandigarh and Kalka are the closest broad gauge train stations for Spiti. Jogindernagar and Shimla are the nearest narrow gauge train stops for reaching this remote region. From any of these stations, rest of the journey has to be done by road transport. By road: From Manali to Kaza, there are regular buses from July to October and from Shimla via Kinnaur, there are regular buses from May to October. Sturdy vehicles used as off-roading taxis are recommended for a travel tour to Spiti from Manali or Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Pin Valley, Lahaul and Spiti, Himachal Pradesh",
@@ -1654,7 +1708,9 @@
     "image_url": "/assets/places/pin-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Pin Valley, Lahaul & Spiti",
-    "id": 50072
+    "id": 50072,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chandratal-lake",
@@ -1665,7 +1721,7 @@
     "latitude": 32.4824,
     "longitude": 77.6167,
     "description": "A crescent-shaped high-altitude lake near Kunzum Pass, known for changing blue-green colours and a short approach trek.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Spiti Valley destination page): By air: Flights from New Delhi and Chandigarh operate to Bhuntar and Shimla airports, which are the nearest airports to the distant cold desert. The onward journey has to be covered by road transport. By rail: Chandigarh and Kalka are the closest broad gauge train stations for Spiti. Jogindernagar and Shimla are the nearest narrow gauge train stops for reaching this remote region. From any of these stations, rest of the journey has to be done by road transport. By road: From Manali to Kaza, there are regular buses from July to October and from Shimla via Kinnaur, there are regular buses from May to October. Sturdy vehicles used as off-roading taxis are recommended for a travel tour to Spiti from Manali or Shimla.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Chandratal Lake (Lake of the Moon), Lahaul and Spiti, Himachal Pradesh",
@@ -1677,7 +1733,9 @@
     "image_url": "/assets/places/chandratal-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chandra Tal, Lahaul & Spiti",
-    "id": 50073
+    "id": 50073,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "shashur-monastery",
@@ -1688,7 +1746,7 @@
     "latitude": 32.586,
     "longitude": 77.03,
     "description": "A Buddhist monastery near Keylong in Lahaul, associated with the Guru Padmasambhava tradition and known for seasonal mask dances.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
+    "how_to_reach": "Himachal Pradesh Tourism (Lahaul Valley destination page): By air: The nearest airport for Lahaul is at Bhuntar, Kullu. Keylong, the district headquarter of Lahaul, is 170 km from the airport. By rail: The nearest narrow gauge is at Jogindernagar. The further journey to Keylong has to be done by road only. By road: Heavy snow cuts off road connectivity to Lahaul valley at Rohtang Pass for nearly six months, starting from late November to mid-May. State-owned coaches ply regularly from Manali to Keylong and taxis are easily available from Manali from June to October. A tunnel under construction below the Rohtang Pass is likely to become operational soon that will provide year round access to Lahaul.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Shashur Monastery, Lahaul and Spiti, Himachal Pradesh",
@@ -1700,7 +1758,9 @@
     "image_url": "/assets/places/shashur-monastery.jpg",
     "gallery_images": [],
     "alt_or_caption": "Shashur Monastery near Keylong",
-    "id": 50074
+    "id": 50074,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "masroor-temple",
@@ -1711,8 +1771,8 @@
     "latitude": 32.0108,
     "longitude": 76.0907,
     "description": "A group of monolithic rock-cut temples in the Kangra foothills, noted for their carved façades and unusual single-stone construction.",
-    "how_to_reach": "Reach by road within Himachal Pradesh; confirm current road conditions with Himachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "how_to_reach": "Himachal Pradesh Tourism (Kangra destination page): By air: Kangra Airport at Gaggal is just 10 km from Kangra. Between Kangra and Delhi there are regular daily flights. By rail: Kangra is connected by the Pathankot – Jogindernagar narrow gauge rail line. A journey on this track passes through scenic valley. By road: Kangra is well connected by road to cities like Delhi, Chandigarh and Shimla. Shimla – Kangra distance is 220 km, Delhi – Kangra is 456 km and Chandigarh – Kangra is 223 km. Luxury coaches, public carrier buses and taxis are readily available for all destinations.",
+    "practical_notes": "Best time to visit Kangra (Himachal Pradesh Tourism): From September to May. This is an ideal time to go sightseeing, indulge in adventure sports and join in other outdoor escapades.",
     "entry_fee": "Not yet documented.",
     "address": "Masroor Rock-Cut Temples, Kangra, Himachal Pradesh",
     "source_url": "https://himachaltourism.gov.in/destination/kangra/",
@@ -1723,7 +1783,9 @@
     "image_url": "/assets/places/masroor-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Masroor Temple",
-    "id": 50075
+    "id": 50075,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bhimakali-temple-sarahan",
