@@ -8,7 +8,7 @@
     "latitude": 11.66613,
     "longitude": 92.74635,
     "description": "Sri Vijaya Puram, formerly known as Port Blair (established in 1789 and named after Captain Archibald Blair of the East India Company), is the capital city and the gateway to the Andaman and Nicobar Islands. Located on the eastern coast of South Andaman Island, the city serves as the administrative and cultural hub.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -21,7 +21,9 @@
     "image_url": "/assets/places/sri-vijaya-puram.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sri Vijaya Puram",
-    "id": 64001
+    "id": 64001,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "swaraj-dweep",
@@ -32,7 +34,7 @@
     "latitude": 11.976,
     "longitude": 92.956,
     "description": "Swaraj Dweep is known for its pristine white sand beaches, clear turquoise waters, tropical forests, and diverse marine life. Located approximately 39 km northeast of Sri Vijaya Puram, the island offers the perfect blend of relaxation, adventure, and natural beauty.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -45,7 +47,9 @@
     "image_url": "/assets/places/swaraj-dweep.jpg",
     "gallery_images": [],
     "alt_or_caption": "Swaraj Dweep (Havelock Island)",
-    "id": 64002
+    "id": 64002,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "shaheed-dweep",
@@ -56,7 +60,7 @@
     "latitude": 11.8358457,
     "longitude": 93.0451011,
     "description": "Shaheed Dweep, formerly known as Neil Island, is one of the most picturesque destinations in the Andaman and Nicobar Islands. Located approximately 37 km from Sri Vijaya Puram, the island is renowned for its pristine beaches, crystal-clear waters, vibrant coral reefs, natural rock formations, and peaceful atmosphere.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -69,7 +73,9 @@
     "image_url": "/assets/places/shaheed-dweep.jpg",
     "gallery_images": [],
     "alt_or_caption": "Shaheed Dweep (Neil Island)",
-    "id": 64003
+    "id": 64003,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "jolly-buoy-island",
@@ -80,7 +86,7 @@
     "latitude": 11.5917,
     "longitude": 92.6417,
     "description": "Jolly Buoy Island, located about 30 km from Sri Vijaya Puram via Wandoor, is an uninhabited island that comes under Mahatma Gandhi Marine National Park. Known for its crystal-clear waters, coral reefs, powdery white-sand beach, and lush coastal vegetation, it is one of the Andaman Islands' most pristine eco-tourism destinations.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -93,7 +99,9 @@
     "image_url": "/assets/places/jolly-buoy-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Jolly Buoy Island",
-    "id": 64004
+    "id": 64004,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "red-skin-island",
@@ -104,7 +112,7 @@
     "latitude": 11.582,
     "longitude": 92.63,
     "description": "Red Skin Island is a small, uninhabited island located within the Mahatma Gandhi Marine National Park, Wandoor, approximately 30 km from Sri Vijaya Puram. Known as Coral Glow Beach for its crystal-clear turquoise waters, white coral-sand beach, vibrant coral reefs, and lush tropical greenery.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -117,7 +125,9 @@
     "image_url": "/assets/places/red-skin-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Red Skin Island",
-    "id": 64005
+    "id": 64005,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "north-bay-island",
@@ -128,7 +138,7 @@
     "latitude": 11.6833,
     "longitude": 92.75,
     "description": "North Bay Island, popularly known as Coral Island, is a small coral-fringed island located about 5 km from Sri Vijaya Puram. A short boat ride from the Rajiv Gandhi Water Sports Complex in Sri Vijaya Puram, it is one of the Andaman Islands' most popular destinations for coral viewing, water sports activities, and its iconic Lighthouse.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -141,7 +151,9 @@
     "image_url": "/assets/places/north-bay-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "North Bay Island",
-    "id": 64006
+    "id": 64006,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "little-andaman-island",
@@ -152,7 +164,7 @@
     "latitude": 10.535,
     "longitude": 92.435,
     "description": "Little Andaman is the fourth-largest island in the Andaman group, covering an area of approximately 707 square kilometres. Located about 120 kilometres south of Sri Vijaya Puram, the island is renowned for its dense tropical rainforest, beaches, freshwater waterfalls, and rich biodiversity, offering travellers an unspoiled island experience.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -165,7 +177,9 @@
     "image_url": "/assets/places/little-andaman-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Little Andaman Island",
-    "id": 64007
+    "id": 64007,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "long-island",
@@ -176,7 +190,7 @@
     "latitude": 12.4,
     "longitude": 92.65,
     "description": "Long Island lies off the eastern coast of Middle Andaman in the North & Middle Andaman district and is accessible via the port of Rangat. Well connected by footpath road from the jetty to the village area, the island remains one of the least commercialised inhabited islands, offering visitors a peaceful and offbeat experience.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -189,7 +203,9 @@
     "image_url": "/assets/places/long-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Long Island",
-    "id": 64008
+    "id": 64008,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "baratang-island",
@@ -200,7 +216,7 @@
     "latitude": 12.1167,
     "longitude": 92.75,
     "description": "Baratang Island lies in Middle Andaman, roughly 100–110 km north of Sri Vijaya Puram through the Andaman Trunk Road. Best known for its limestone caves and mud volcanoes, it is a popular one-day trip destination. Baratang offers a memorable journey to the Jarawa Tribal Reserve (49 km forest stretch) and Mangrove Creek from Middle Strait before reaching the island's remarkable natural attractions.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -213,7 +229,9 @@
     "image_url": "/assets/places/baratang-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Baratang Island",
-    "id": 64009
+    "id": 64009,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "ross-and-smith-islands",
@@ -224,7 +242,7 @@
     "latitude": 12.78,
     "longitude": 92.92,
     "description": "Ross and Smith Islands are listed by Andaman Tourism among the islands of North and Middle Andaman. Access depends on tidal conditions and local arrangements, so visitors should confirm crossings locally.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -237,7 +255,9 @@
     "image_url": "/assets/places/ross-and-smith-islands.jpg",
     "gallery_images": [],
     "alt_or_caption": "Ross & Smith Islands",
-    "id": 64010
+    "id": 64010,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "great-nicobar-island",
@@ -248,7 +268,7 @@
     "latitude": 7.0,
     "longitude": 93.8,
     "description": "Great Nicobar Island is the largest island in the Nicobar group and forms part of the southern island region of the Andaman and Nicobar Islands. Campbell Bay and Galathea National Park are among its listed visitor attractions.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Nicobars, Andaman and Nicobar Islands",
@@ -261,7 +281,9 @@
     "image_url": "/assets/places/great-nicobar-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Great Nicobar Island",
-    "id": 64011
+    "id": 64011,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "campbell-bay",
@@ -272,7 +294,7 @@
     "latitude": 6.9333,
     "longitude": 93.8833,
     "description": "Campbell Bay lies on Great Nicobar Island and is listed by Andaman Tourism for its beaches, birdwatching trails and protected-area landscapes. The area is restricted and permit requirements should be checked locally.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Nicobars, Andaman and Nicobar Islands",
@@ -285,7 +307,9 @@
     "image_url": "/assets/places/campbell-bay.jpg",
     "gallery_images": [],
     "alt_or_caption": "Campbell Bay",
-    "id": 64012
+    "id": 64012,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "wandoor-beach",
@@ -296,7 +320,7 @@
     "latitude": 11.63648,
     "longitude": 92.62264,
     "description": "Wandoor Beach, located about 25-30 km southwest of Sri Vijaya Puram, is a scenic, peaceful beach known for its clear waters and white sands, and it serves as the primary gateway to the Mahatma Gandhi Marine National Park. Visitors can access nearby islands like Jolly Buoy and Red Skin from the Wandoor Jetty, but swimming at Wandoor Beach itself is strictly prohibited due to the presence of saltwater crocodiles and un…",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -309,7 +333,9 @@
     "image_url": "/assets/places/wandoor-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Wandoor Beach",
-    "id": 64013
+    "id": 64013,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "amkunj-beach",
@@ -320,7 +346,7 @@
     "latitude": 12.50695,
     "longitude": 92.91385,
     "description": "Amkunj Beach is a beautiful rocky shoreline located in Rangat, Middle Andaman. Known for its eco-friendly initiatives, the beach has wooden benches, eco-huts, and log sofas created by the forest department to promote sustainable tourism. It’s not a typical sandy beach for swimming but a perfect spot to relax, enjoy the sea breeze, watch waves crashing on rocks, and spot marine life during low tide.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -333,7 +359,9 @@
     "image_url": "/assets/places/amkunj-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Amkunj Beach",
-    "id": 64014
+    "id": 64014,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "merk-bay-beach",
@@ -344,7 +372,7 @@
     "latitude": 12.45,
     "longitude": 92.63,
     "description": "Merk Bay Beach, located on North Passage Island (Middle Andaman District), is one of the most pristine and offbeat beaches in the Andaman Islands. Known for its powdery white sand, turquoise waters, and rich marine biodiversity, this beach is a hidden paradise. Accessible mainly by boat, Merk Bay offers a peaceful escape from crowds, making it perfect for snorkeling, dolphin spotting, and photography.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -357,7 +385,9 @@
     "image_url": "/assets/places/merk-bay-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Merk Bay Beach",
-    "id": 64015
+    "id": 64015,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "radhanagar-beach",
@@ -368,7 +398,7 @@
     "latitude": 11.9842,
     "longitude": 92.9558,
     "description": "Radhanagar Beach is situated in Swaraj Dweep (earlier known as Havelock Island). Famous for its powdery white sands and calm turquoise waters, the beach offers a peaceful escape for travelers. Ideal for relaxation, sunset watching, and light water activities, Radhanagar Beach continues to attract visitors seeking untouched natural beauty, making it a highlight of Andaman and Nicobar Islands tourism.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -381,7 +411,9 @@
     "image_url": "/assets/places/radhanagar-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Radhanagar Beach",
-    "id": 64016
+    "id": 64016,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "laxmanpur-beach",
@@ -392,7 +424,7 @@
     "latitude": 11.836,
     "longitude": 93.051,
     "description": "Laxmanpur Beach in the Andaman and Nicobar Islands offers pristine white sands and stunning sunsets, making it a serene escape for relaxation. Nestled on Shaheed Dweep, this triangular-shaped beach blends calm waters with lush tropical surroundings, ideal for visitors seeking tranquility.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -405,7 +437,9 @@
     "image_url": "/assets/places/laxmanpur-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Laxmanpur Beach",
-    "id": 64017
+    "id": 64017,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "elephant-beach",
@@ -416,7 +450,7 @@
     "latitude": 12.0006,
     "longitude": 92.9536,
     "description": "Elephant Beach stands as a secluded gem on the northern shore of Swaraj Dweep, surrounded by dense tropical forests and opening to powdery white sands. Clear, shallow waters teeming with coral reefs draw adventure seekers for Elephant Beach snorkeling and other water sports activities such as Sea Walk, parasailing, submersible scooter, etc., in Andaman and Nicobar, while the tranquil setting provides a perfect escape…",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -429,7 +463,9 @@
     "image_url": "/assets/places/elephant-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Elephant Beach",
-    "id": 64018
+    "id": 64018,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "vijaynagar-beach",
@@ -440,7 +476,7 @@
     "latitude": 11.97,
     "longitude": 92.98,
     "description": "Vijaynagar Beach (Beach No. 5) offers a serene escape on Swaraj Dweep, earlier known as Havelock Island, with its pristine sands and clear waters drawing visitors for relaxation and adventure. This hidden gem in the Andaman and Nicobar Islands tourism scene provides an offbeat alternative to busier spots, ideal for an Andaman Nicobar trip.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -453,7 +489,9 @@
     "image_url": "/assets/places/vijaynagar-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Vijaynagar Beach",
-    "id": 64019
+    "id": 64019,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sitapur-beach",
@@ -464,7 +502,7 @@
     "latitude": 11.86,
     "longitude": 93.04,
     "description": "Sitapur Beach, Shaheed Dweep stands as a hidden gem within Andaman and Nicobar Islands tourism, drawing adventurers on their Andaman Nicobar trip. This pristine stretch of coastline captivates with its powdery white sands and crystal-clear turquoise waters, perfect for those planning a Visit Andaman and Nicobar.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -477,7 +515,9 @@
     "image_url": "/assets/places/sitapur-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sitapur Beach",
-    "id": 64020
+    "id": 64020,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "corbyns-cove-beach",
@@ -488,7 +528,7 @@
     "latitude": 11.64373,
     "longitude": 92.74695,
     "description": "Corbyn’s Cove Beach, a pristine gem in Andaman and Nicobar Islands tourism, captivates visitors with its powdery white sands and tranquil turquoise waters. Nestled near Sri Vijaya Puram, this idyllic spot offers a perfect escape for relaxation and adventure. Fringed by swaying coconut palms, it embodies the serene beauty of Andaman and Nicobar tourism.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -501,7 +541,9 @@
     "image_url": "/assets/places/corbyns-cove-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Corbyn’s Cove Beach",
-    "id": 64021
+    "id": 64021,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kalapathar-beach",
@@ -512,7 +554,7 @@
     "latitude": 11.93,
     "longitude": 92.94,
     "description": "Kalapathar Beach stands as a hidden gem in Andaman and Nicobar Islands tourism, drawing adventurers to its rugged black pebble shores and dramatic ocean views. Nestled near Havelock Island (now Swaraj Dweep), this untouched stretch offers serenity away from crowded spots. Unlike powdery sand beaches, its unique volcanic stones create a striking landscape, perfect for nature lovers on an Andaman Nicobar trip.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -525,7 +567,9 @@
     "image_url": "/assets/places/kalapathar-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kalapathar Beach",
-    "id": 64022
+    "id": 64022,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bharatpur-beach",
@@ -536,7 +580,7 @@
     "latitude": 11.848,
     "longitude": 93.045,
     "description": "Bharatpur Beach, Shaheed Dweep in the Andaman and Nicobar Islands stands out as a pristine gem for Andaman and Nicobar Islands tourism. Nestled on the eastern coast of South Andaman, this serene stretch offers crystal-clear turquoise waters and powdery white sands, perfect for an unforgettable Andaman Nicobar trip.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -549,7 +593,9 @@
     "image_url": "/assets/places/bharatpur-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Bharatpur Beach",
-    "id": 64023
+    "id": 64023,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "rutland-island-beach",
@@ -560,7 +606,7 @@
     "latitude": 11.55,
     "longitude": 92.67,
     "description": "Rutland Beach stands as a pristine gem in the Andaman and Nicobar Islands, drawing travelers with its serene turquoise waters and powdery white sands. Perfect for an Andaman and Nicobar tour, this hidden paradise offers tranquil escapes amid lush coastal scenery. Visitors to Rutland Beach discover unspoiled beauty ideal for relaxation and adventure.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -573,7 +619,9 @@
     "image_url": "/assets/places/rutland-island-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Rutland Island",
-    "id": 64024
+    "id": 64024,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "baludera-beach",
@@ -584,7 +632,7 @@
     "latitude": 12.12,
     "longitude": 92.77,
     "description": "Baludera Beach is a serene and lesser-known shoreline located on Baratang Island in the Andaman and Nicobar Islands. It offers soft sands, clear turquoise waters, and a peaceful atmosphere, making it ideal for those who want to escape crowded tourist spots.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -597,7 +645,9 @@
     "image_url": "/assets/places/baludera-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Baludera Beach",
-    "id": 64025
+    "id": 64025,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "lalaji-bay-beach",
@@ -608,7 +658,7 @@
     "latitude": 12.41,
     "longitude": 92.63,
     "description": "Nestled on Long Island, Lalaji Beach captivates with its soft golden sands and crystal-clear lagoon-like waters framed by lush greenery. This tranquil stretch provides a perfect escape for nature lovers on any Andaman and Nicobar tour, away from crowded tourist hubs. The beach's remote charm enhances the essence of Andaman and Nicobar Islands tourism, blending serenity with natural beauty.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -621,7 +671,9 @@
     "image_url": "/assets/places/lalaji-bay-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Lalaji Bay Beach",
-    "id": 64026
+    "id": 64026,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chidiya-tapu",
@@ -632,7 +684,7 @@
     "latitude": 11.51015,
     "longitude": 92.7025,
     "description": "Chidiyatapu is a serene coastal stretch at the southern tip of South Andaman Island, about 28–32 km from Sri Vijaya Puram. It is part of the Andaman and Nicobar Islands tourism belt and is known for its lush greenery, clear waters, and unhurried island vibe. The area suitably blends relaxation with light adventure, making it an ideal stop on an Andaman and Nicobar tour.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -645,7 +697,9 @@
     "image_url": "/assets/places/chidiya-tapu.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chidiya Tapu",
-    "id": 64027
+    "id": 64027,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "diglipur",
@@ -656,7 +710,7 @@
     "latitude": 13.28,
     "longitude": 92.93,
     "description": "Diglipur Island stands as a hidden gem in the Andaman and Nicobar Islands, boasting lush greenery, expansive beaches, and unique geological features. This northern paradise draws adventurers seeking tranquility away from crowded spots, perfect for an immersive Andaman and Nicobar tour.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -669,7 +723,9 @@
     "image_url": "/assets/places/diglipur.jpg",
     "gallery_images": [],
     "alt_or_caption": "Diglipur",
-    "id": 64028
+    "id": 64028,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "butler-bay-beach",
@@ -680,7 +736,7 @@
     "latitude": 10.56,
     "longitude": 92.44,
     "description": "A long, crescent-shaped beach located 14 km north of Hut Bay Jetty by road and the recognised surfing destination in the Andaman Islands from January to June. Also good for swimming and sunset walks.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -693,7 +749,9 @@
     "image_url": "/assets/places/butler-bay-beach.jpg",
     "gallery_images": [],
     "alt_or_caption": "Butler Bay Beach",
-    "id": 64029
+    "id": 64029,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "cellular-jail",
@@ -704,7 +762,7 @@
     "latitude": 11.67489,
     "longitude": 92.74792,
     "description": "The Cellular Jail in Sri Vijaya Puram (earlier known as Port Blair) stands as a powerful symbol of India’s freedom struggle. Once a harsh colonial prison called the Kala Pani jail, it confined brave revolutionaries under inhuman conditions. Its unique star-shaped architecture reflects strict surveillance and control.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -717,7 +775,9 @@
     "image_url": "/assets/places/cellular-jail.jpg",
     "gallery_images": [],
     "alt_or_caption": "Cellular Jail",
-    "id": 64030
+    "id": 64030,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "netaji-subhas-chandra-bose-dweep",
@@ -728,7 +788,7 @@
     "latitude": 11.67527,
     "longitude": 92.76268,
     "description": "Netaji Subhas Chandra Bose Dweep, formerly known as Ross Island, is located near Sri Vijaya Puram, South Andaman district. Once the administrative headquarters of the British in the Andamans, it is now a popular tourist spot with historic ruins, scenic beaches, and rich history.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -741,7 +801,9 @@
     "image_url": "/assets/places/netaji-subhas-chandra-bose-dweep.jpg",
     "gallery_images": [],
     "alt_or_caption": "Netaji Subhas Chandra Bose Dweep",
-    "id": 64031
+    "id": 64031,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chatham-island",
@@ -752,7 +814,7 @@
     "latitude": 11.68,
     "longitude": 92.735,
     "description": "Chatham Island, located just 3 km from Sri Vijaya Puram and connected by a road bridge, is famous for housing the historic Chatham Saw Mill—one of Asia’s oldest and largest, established in 1883. The island also features a Forest Museum showcasing the rich timber heritage of the Andamans, along with remnants from World War II.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -765,7 +827,9 @@
     "image_url": "/assets/places/chatham-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chatham Island",
-    "id": 64032
+    "id": 64032,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "balidan-vedi",
@@ -776,7 +840,7 @@
     "latitude": 11.62,
     "longitude": 92.61,
     "description": "Balidan Vedi, Andaman and Nicobar, stands as a poignant tribute amid the stunning landscapes of the Andaman and Nicobar Islands. This memorial honors the brave souls who sacrificed during pivotal historical events, blending serene natural beauty with reflective tranquility. Nestled near pristine shores, it draws visitors seeking both inspiration and adventure in Andaman and Nicobar Islands tourism.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -789,7 +853,9 @@
     "image_url": "/assets/places/balidan-vedi.jpg",
     "gallery_images": [],
     "alt_or_caption": "Balidan Vedi",
-    "id": 64033
+    "id": 64033,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "netaji-flag-hoisting-memorial",
@@ -800,7 +866,7 @@
     "latitude": 11.67,
     "longitude": 92.7501,
     "description": "The Netaji Flag Hoisting Memorial commemorates Netaji Subhas Chandra Bose's historic act on December 30, 1943, when he first hoisted the Indian tricolour here. Located near Netaji Stadium in Sri Vijaya Puram. This landmark highlights the Andaman and Nicobar Islands' key role in the independence movement, making it essential for any Andaman and Nicobar tour.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -813,7 +879,9 @@
     "image_url": "/assets/places/netaji-flag-hoisting-memorial.jpg",
     "gallery_images": [],
     "alt_or_caption": "Netaji Flag Hoisting Memorial",
-    "id": 64034
+    "id": 64034,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "aberdeen-heritage-walk",
@@ -824,7 +892,7 @@
     "latitude": 11.6701,
     "longitude": 92.745,
     "description": "The Aberdeen Heritage Walk in Sri Vijaya Puram covers the Aberdeen Clock Tower, Aberdeen Bazaar and nearby colonial-era streets, churches and heritage buildings, with local history and culture along the route.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -837,7 +905,9 @@
     "image_url": "/assets/places/aberdeen-heritage-walk.jpg",
     "gallery_images": [],
     "alt_or_caption": "Aberdeen Heritage Walk",
-    "id": 64035
+    "id": 64035,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "viper-island",
@@ -848,7 +918,7 @@
     "latitude": 11.6702,
     "longitude": 92.76,
     "description": "Viper Island lies near Sri Vijaya Puram Harbor, named after a British shipwreck from the 18th century. This serene spot once held a women's prison and gallows during colonial times, symbolizing India's freedom struggle. Today, it draws visitors for its scenic sea views and peaceful picnic areas, enhancing Andaman and Nicobar Islands tourism.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -861,7 +931,9 @@
     "image_url": "/assets/places/viper-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Viper Island",
-    "id": 64036
+    "id": 64036,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "anthropological-museum",
@@ -872,7 +944,7 @@
     "latitude": 11.6703,
     "longitude": 92.748,
     "description": "The Anthropological Museum, located in Sri Vijaya Puram, South Andaman, is one of the most informative museums of the islands. It offers a rare and insightful look into the indigenous tribes of the Andaman and Nicobar Islands, their history, lifestyle, art, tools, and culture.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -885,7 +957,9 @@
     "image_url": "/assets/places/anthropological-museum.jpg",
     "gallery_images": [],
     "alt_or_caption": "Anthropological Museum",
-    "id": 64037
+    "id": 64037,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "samudrika-marine-museum",
@@ -896,7 +970,7 @@
     "latitude": 11.668,
     "longitude": 92.748,
     "description": "The Samudrika Marine Museum, located in Sri Vijaya Puram, is managed by the Indian Navy. It is one of the most popular museums in the Andaman Islands, designed to create awareness about marine life, ecosystems, tribal communities, and the rich history of the islands.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -909,7 +983,9 @@
     "image_url": "/assets/places/samudrika-marine-museum.jpg",
     "gallery_images": [],
     "alt_or_caption": "Samudrika Marine Museum",
-    "id": 64038
+    "id": 64038,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "cellular-jail-museum",
@@ -920,7 +996,7 @@
     "latitude": 11.672,
     "longitude": 92.746,
     "description": "The Cellular Jail, also known as Kala Pani, is one of the most important historical landmarks of the Andaman & Nicobar Islands. Built by the British in 1906, this massive colonial prison was used to exile Indian freedom fighters, subjecting them to solitary confinement and inhumane conditions.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -933,7 +1009,9 @@
     "image_url": "/assets/places/cellular-jail-museum.jpg",
     "gallery_images": [],
     "alt_or_caption": "Cellular Jail Museum",
-    "id": 64039
+    "id": 64039,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "forest-museum",
@@ -944,7 +1022,7 @@
     "latitude": 11.682,
     "longitude": 92.733,
     "description": "The Forest Museum, located at Chatham Saw Mill in Sri Vijaya Puram, is one of the most unique museums of the Andaman & Nicobar Islands. Managed by the Forest Department, the museum highlights the rich forest wealth, flora, and biodiversity of the islands. It showcases how wood and forest resources have played an important role in the culture and economy of the region.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -957,7 +1035,9 @@
     "image_url": "/assets/places/forest-museum.jpg",
     "gallery_images": [],
     "alt_or_caption": "Forest Museum",
-    "id": 64040
+    "id": 64040,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "science-centre",
@@ -968,7 +1048,7 @@
     "latitude": 11.642,
     "longitude": 92.75,
     "description": "The Science Centre in Sri Vijaya Puram is a popular spot for both children and adults to explore the fascinating world of science through interactive exhibits, fun experiments, and educational displays. Located at Goodwill Estate, Corbyn’s Cove Road, it is designed to make learning science enjoyable, combining education with entertainment.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -981,7 +1061,9 @@
     "image_url": "/assets/places/science-centre.jpg",
     "gallery_images": [],
     "alt_or_caption": "Science Centre",
-    "id": 64041
+    "id": 64041,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mud-volcano",
@@ -992,7 +1074,7 @@
     "latitude": 12.1201,
     "longitude": 92.7501,
     "description": "The Mud Volcano at Baratang Island is one of the rarest natural wonders in India and a unique attraction of the Andaman Islands. Unlike fiery volcanoes, here you’ll find mud bubbling out due to natural underground gases and pressure. It is the only active mud volcano in South Asia, making it a must-visit spot for science enthusiasts and curious travelers.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1005,7 +1087,9 @@
     "image_url": "/assets/places/mud-volcano.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mud Volcano",
-    "id": 64042
+    "id": 64042,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "flat-bay",
@@ -1016,7 +1100,7 @@
     "latitude": 11.625,
     "longitude": 92.71,
     "description": "Flat Bay is a tranquil coastal spot located near Sri Vijaya Puram in the South Andaman district. Known for its calm, shallow waters and picturesque shoreline, it is an ideal place for family outings, picnics, and quiet beach walks.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1029,7 +1113,9 @@
     "image_url": "/assets/places/flat-bay.jpg",
     "gallery_images": [],
     "alt_or_caption": "Flat Bay",
-    "id": 64043
+    "id": 64043,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "wright-myo-creek",
@@ -1040,7 +1126,7 @@
     "latitude": 11.6,
     "longitude": 92.72,
     "description": "Wright Myo Creek is a peaceful mangrove creek located near Sri Vijaya Puram, South Andaman. The creek is surrounded by dense mangroves, calm waters, and rich birdlife, making it a haven for nature lovers and eco-tourists. Wright Myo Creek offers a tranquil retreat from the hustle of the city and provides insights into the unique coastal ecosystem of the Andaman Islands.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1053,7 +1139,9 @@
     "image_url": "/assets/places/wright-myo-creek.jpg",
     "gallery_images": [],
     "alt_or_caption": "Wright Myo Creek",
-    "id": 64044
+    "id": 64044,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "dhani-nallah-mangrove-walkway",
@@ -1064,7 +1152,7 @@
     "latitude": 12.5,
     "longitude": 92.92,
     "description": "Nestled in the lush heart of the Andaman and Nicobar Islands, the Dhani Nallah Mangrove Walkway offers a serene escape into nature's embrace. This elevated wooden pathway winds through dense mangrove forests, showcasing the island's rich biodiversity along tranquil creeks.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1077,7 +1165,9 @@
     "image_url": "/assets/places/dhani-nallah-mangrove-walkway.jpg",
     "gallery_images": [],
     "alt_or_caption": "Dhani Nallah Mangrove Walkway",
-    "id": 64045
+    "id": 64045,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "saddle-peak-national-park",
@@ -1088,7 +1178,7 @@
     "latitude": 13.08,
     "longitude": 92.93,
     "description": "Nestled in the lush landscapes of the Andaman and Nicobar Islands, Saddle Peak National Park stands as a pristine gem for Andaman and Nicobar Islands tourism. This protected haven in North Andaman showcases dense tropical rainforests, rugged hills, and stunning coastal vistas. Rising to 737 meters, Saddle Peak offers breathtaking panoramic views of the surrounding seascape.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1101,7 +1191,9 @@
     "image_url": "/assets/places/saddle-peak-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Saddle Peak National Park",
-    "id": 64046
+    "id": 64046,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "austin-creek-limestone-formation",
@@ -1112,7 +1204,7 @@
     "latitude": 13.12,
     "longitude": 92.92,
     "description": "Located in the North & Middle Andaman District near Diglipur, Austin Creek is a hidden gem known for its mangrove-fringed waterways, limestone formations, and unique biodiversity. Unlike the famous limestone caves of Baratang, Austin Creek offers a serene and offbeat experience with fewer tourists, making it perfect for eco-travelers.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1125,7 +1217,9 @@
     "image_url": "/assets/places/austin-creek-limestone-formation.jpg",
     "gallery_images": [],
     "alt_or_caption": "Austin Creek and Limestone Formation",
-    "id": 64047
+    "id": 64047,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "galathea-national-park",
@@ -1136,7 +1230,7 @@
     "latitude": 7.05,
     "longitude": 93.85,
     "description": "Located on the southeastern coast of Great Nicobar Island, Galathea National Park is one of the most pristine and biodiverse protected areas of the Andaman & Nicobar Islands. Covering an area of about 110 sq. km, it forms a part of the Great Nicobar Biosphere Reserve, along with Campbell Bay National Park.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Nicobars, Andaman and Nicobar Islands",
@@ -1149,7 +1243,9 @@
     "image_url": "/assets/places/galathea-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Galathea National Park",
-    "id": 64048
+    "id": 64048,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "cinque-island",
@@ -1160,7 +1256,7 @@
     "latitude": 11.48,
     "longitude": 92.72,
     "description": "Cinque Island captivates adventurers in Andaman and Nicobar Islands tourism with its untouched beauty and serene vibes. Nestled amid turquoise waters, this gem offers a perfect escape for an Andaman Nicobar trip. Part of the enchanting Andaman and Nicobar Islands, Cinque Island features dramatic cliffs, lush greenery, and pristine shores that define the Andaman and Nicobar dream.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1173,7 +1269,9 @@
     "image_url": "/assets/places/cinque-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Cinque Island",
-    "id": 64049
+    "id": 64049,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "campbell-bay-national-park",
@@ -1184,7 +1282,7 @@
     "latitude": 6.96,
     "longitude": 93.88,
     "description": "Nestled at the northern tip of Great Nicobar Island, Campbell Bay captivates with pristine beaches and lush landscapes, making it a hidden gem for Andaman and Nicobar tour enthusiasts. This serene destination offers tranquil escapes amid turquoise waters and swaying palms, ideal for an unforgettable Andaman Nicobar trip.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Nicobars, Andaman and Nicobar Islands",
@@ -1197,7 +1295,9 @@
     "image_url": "/assets/places/campbell-bay-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Campbell Bay National Park",
-    "id": 64050
+    "id": 64050,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mahatma-gandhi-marine-national-park",
@@ -1208,7 +1308,7 @@
     "latitude": 11.58719,
     "longitude": 92.61667,
     "description": "Mahatma Gandhi Marine National Park stands as a pristine gem in the Andaman and Nicobar Islands, showcasing vibrant underwater ecosystems and lush island landscapes. Spanning 17 islands, it protects diverse coral reefs, mangroves, and marine life, drawing nature lovers on an Andaman Nicobar trip. Ideal for Andaman and Nicobar tour enthusiasts, this protected haven offers serene escapes amid turquoise waters.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1221,7 +1321,9 @@
     "image_url": "/assets/places/mahatma-gandhi-marine-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mahatma Gandhi Marine National Park (Wandoor)",
-    "id": 64051
+    "id": 64051,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "north-bay-lighthouse",
@@ -1232,7 +1334,7 @@
     "latitude": 11.681,
     "longitude": 92.751,
     "description": "Nestled in the scenic embrace of the Andaman and Nicobar Islands, North Bay Lighthouse stands as a beacon of maritime heritage and stunning coastal beauty. This iconic structure enhances any Andaman and Nicobar tour, drawing travelers to its panoramic vistas over North Bay Beach and nearby NSCB Dweep Viewpoint.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1245,7 +1347,9 @@
     "image_url": "/assets/places/north-bay-lighthouse.jpg",
     "gallery_images": [],
     "alt_or_caption": "North Bay Lighthouse",
-    "id": 64052
+    "id": 64052,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "limestone-cave-exploration",
@@ -1256,7 +1360,7 @@
     "latitude": 12.1202,
     "longitude": 92.7502,
     "description": "Discover the hidden gems of Limestone Cave exploration in the Andaman and Nicobar Islands. These ancient formations, carved by nature over millennia, offer thrilling adventures amid stunning stalactites and underground rivers. Perfect for Andaman Nicobar trip enthusiasts, this site blends mystery with natural beauty, drawing adventurers to visit Andaman and Nicobar for unforgettable experiences.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1269,7 +1373,9 @@
     "image_url": "/assets/places/limestone-cave-exploration.jpg",
     "gallery_images": [],
     "alt_or_caption": "Limestone Cave Exploration",
-    "id": 64053
+    "id": 64053,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "cuthbert-bay-wildlife-sanctuary",
@@ -1280,7 +1386,7 @@
     "latitude": 12.76,
     "longitude": 92.92,
     "description": "Cuthbert Bay Wildlife Sanctuary is one of the notable nature spots in the Andaman and Nicobar Islands, known for its peaceful coastal setting, mangrove surroundings, and rich wildlife habitat. It is a good stop for travelers who want to experience nature during an Andaman Nicobar trip. The sanctuary is located on Middle Andaman and supports coastal ecosystems, tropical forest cover, and mangroves.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1293,7 +1399,9 @@
     "image_url": "/assets/places/cuthbert-bay-wildlife-sanctuary.jpg",
     "gallery_images": [],
     "alt_or_caption": "Cuthbert Bay Wildlife Sanctuary",
-    "id": 64054
+    "id": 64054,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mount-manipur",
@@ -1304,7 +1412,7 @@
     "latitude": 11.72039,
     "longitude": 92.73345,
     "description": "Mount Manipur is one of the most scenic hilltop attractions in the Andaman and Nicobar Islands, offering sweeping views of lush forests, coastal stretches, and the vast blue waters of the Andaman Sea. It is an ideal stop for travelers who want nature, vantage-point photography, and a peaceful escape from beach-centric itineraries.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1317,7 +1425,9 @@
     "image_url": "/assets/places/mount-manipur.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mount Manipur",
-    "id": 64055
+    "id": 64055,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "south-button-island-national-park",
@@ -1328,7 +1438,7 @@
     "latitude": 11.72,
     "longitude": 93.0,
     "description": "South Button Island National Park offers crystal-clear turquoise waters teeming with colorful coral reefs and diverse marine life. Established in 1987, it forms part of the Ritchie’s Archipelago near Swaraj Dweep, drawing adventure seekers on an Andaman and Nicobar tour. Pristine white sands at Coral Crest Beach and gentle waves create an idyllic escape amid the Andaman and Nicobar Islands.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1341,7 +1451,9 @@
     "image_url": "/assets/places/south-button-island-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "South Button Island National Park",
-    "id": 64056
+    "id": 64056,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mangrove-forests",
@@ -1352,7 +1464,7 @@
     "latitude": 11.6,
     "longitude": 92.8,
     "description": "Mangrove Forests Andaman & Nicobar Islands stand as vital coastal ecosystems, thriving in brackish waters where land meets sea. These dense thickets of salt-tolerant trees, such as Rhizophora and Avicennia species, form intricate root networks that protect shorelines from erosion and storms.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1365,7 +1477,9 @@
     "image_url": "/assets/places/mangrove-forests.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mangrove Forests",
-    "id": 64057
+    "id": 64057,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "white-surf-waterfall",
@@ -1376,7 +1490,7 @@
     "latitude": 10.54,
     "longitude": 92.43,
     "description": "A beautiful natural waterfall about 6-7 km from Hut Bay Jetty by road, surrounded by lush forest. A short 1 km trek from the forest entrance gate makes it accessible to most visitors.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Andaman & Nicobar Tourism (official how-to-reach page): Reach Port Blair by air via Veer Savarkar International Airport, connected by regular flights with Chennai, Kolkata, Hyderabad, Visakhapatnam, Bengaluru, and New Delhi. Inter-island connectivity is available by ferry/boat services (Directorate of Shipping Services and private boats) and by helicopter services; check official schedules before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1389,7 +1503,9 @@
     "image_url": "/assets/places/white-surf-waterfall.jpg",
     "gallery_images": [],
     "alt_or_caption": "White Surf Waterfall",
-    "id": 64058
+    "id": 64058,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "barren-island",

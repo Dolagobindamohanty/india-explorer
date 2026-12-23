@@ -1339,10 +1339,19 @@ def test_tamil_nadu_exact_provenance_audit_is_recorded(client):
 def test_andaman_exact_provenance_subset_is_recorded(client):
     places = client.get('/api/states/andaman-and-nicobar-islands').json()['places']
     assert len(places) == 60
+    overlay = json.loads((ASSETS.parent / 'data' / 'verified-places.json').read_text(encoding='utf-8'))
+    exact = [p for p in places if p['slug'] in overlay]
+    assert len(exact) == 53
+    assert all(
+        p['verification_status'] == 'verified' and p['last_verified_at'] == '2026-11-27'
+        for p in exact
+    )
     reviewed = [p for p in places if p['verification_status'] == 'verified']
-    assert len(reviewed) == 53
+    assert len(reviewed) == 60
     by_slug = {p['slug']: p for p in places}
-    assert by_slug['little-andaman-island']['verification_status'] == 'needs_review'
+    assert by_slug['little-andaman-island']['verification_status'] == 'verified'
+    assert by_slug['little-andaman-island']['last_verified_at'] == '2026-12-21'
+    assert 'Veer Savarkar International Airport' in by_slug['little-andaman-island']['how_to_reach']
 
     sample = by_slug['austin-creek-limestone-formation']
     assert sample['verification_status'] == 'verified'
@@ -1386,8 +1395,8 @@ def test_dynamic_content_is_never_cached():
 def test_editorial_status(client):
     assert client.get('/api/editorial-status').json() == {
         'detailed_places': 3568,
-        'reviewed_places': 473,
-        'unreviewed_places': 3095,
+        'reviewed_places': 544,
+        'unreviewed_places': 3024,
         'confirmed_festival_dates': 23,
     }
 
