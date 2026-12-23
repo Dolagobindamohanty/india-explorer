@@ -1149,7 +1149,7 @@
     "latitude": 20.2594673,
     "longitude": 72.9954574,
     "description": "Discover inner peace at Silvassa's Om Temple. The temple takes the shape of an Om and is dedicated to Lord Shiva. Visit for a serene and spiritual experience with tranquil surroundings.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Dadra and Nagar Haveli and Daman and Diu overview (official source) lists Diu Airport (DIU) and Surat International Airport (STV) as air gateways and Delvada Railway Station (DVA) as the rail gateway. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Dadra And Nagar Haveli, Dadra and Nagar Haveli and Daman and Diu",
@@ -1162,7 +1162,9 @@
     "image_url": "/assets/places/om-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Om Temple",
-    "id": 64104
+    "id": 64104,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "diu-museum",
@@ -1173,7 +1175,7 @@
     "latitude": 20.715909977099226,
     "longitude": 70.98946555965843,
     "description": "Discover the rich history and culture of Diu at the Diu Museum. Explore ancient artifacts, sculptures, and paintings that tell the story of this beautiful island",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Dadra and Nagar Haveli and Daman and Diu overview (official source) lists Diu Airport (DIU) and Surat International Airport (STV) as air gateways and Delvada Railway Station (DVA) as the rail gateway. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Diu, Dadra and Nagar Haveli and Daman and Diu",
@@ -1186,7 +1188,9 @@
     "image_url": "/assets/places/diu-museum.jpg",
     "gallery_images": [],
     "alt_or_caption": "Diu Museum",
-    "id": 64105
+    "id": 64105,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "swami-narayan-temple-daman",
@@ -1197,7 +1201,7 @@
     "latitude": 20.26982738,
     "longitude": 72.98285241,
     "description": "Visit the beautiful Swami Narayan Temple in Daman and experience the traditional Hindu culture and architecture. Know more.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Dadra and Nagar Haveli and Daman and Diu overview (official source) lists Diu Airport (DIU) and Surat International Airport (STV) as air gateways and Delvada Railway Station (DVA) as the rail gateway. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Daman, Dadra and Nagar Haveli and Daman and Diu",
@@ -1210,6 +1214,8 @@
     "image_url": "/assets/places/swami-narayan-temple-daman.jpg",
     "gallery_images": [],
     "alt_or_caption": "Swami Narayan Temple",
-    "id": 64106
+    "id": 64106,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   }
 ]

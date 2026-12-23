@@ -1516,7 +1516,7 @@
     "latitude": 12.283231171887444,
     "longitude": 93.86162738393563,
     "description": "Situated in the Andaman Sea, Barren Island is approximately 138 kilometres northeast of Sri Vijaya Puram, the capital city of the Andaman and Nicobar Islands. It is renowned for being South Asia's only active volcano, which last erupted in 2017. The island spans about 3 square kilometres and is predominantly covered by volcanic cones and ash, with little vegetation visible from afar.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Andaman and Nicobar Islands overview (official source) lists Veer Savarkar International Airport (IXZ), Port Blair, as the air gateway. Confirm place-specific route and inter-island transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "South Andamans, Andaman and Nicobar Islands",
@@ -1529,7 +1529,9 @@
     "image_url": "/assets/places/barren-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Barren Island",
-    "id": 64059
+    "id": 64059,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "avis-island",
@@ -1540,7 +1542,7 @@
     "latitude": 12.917596665510414,
     "longitude": 92.93428779486574,
     "description": "Welcome to Avis Island, a peaceful sanctuary on Mayabunder island of the Andaman and Nicobar archipelago. If you're seeking a serene and picturesque beach experience, look no further than this small yet exquisite beach surrounded by crystal-clear waters and lush coconut plantations - Avis Island provides visitors with an exclusive retreat amidst nature's abundance.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Andaman and Nicobar Islands overview (official source) lists Veer Savarkar International Airport (IXZ), Port Blair, as the air gateway. Confirm place-specific route and inter-island transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "North And Middle Andaman, Andaman and Nicobar Islands",
@@ -1553,6 +1555,8 @@
     "image_url": "/assets/places/avis-island.jpg",
     "gallery_images": [],
     "alt_or_caption": "Avis Island",
-    "id": 64060
+    "id": 64060,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   }
 ]

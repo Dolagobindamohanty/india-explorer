@@ -9,7 +9,7 @@
     "longitude": 91.8591,
     "description": "Founded in the 17th century, Tawang Monastery is the largest Buddhist monastery in India and the spiritual centre of the Monpa community.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Tawang Monastery, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/tawang-monastery-sunset1-3/",
@@ -19,7 +19,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/tawang-monastery.jpg",
     "gallery_images": [],
-    "id": 42648
+    "id": 42648,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sela-pass-and-lake",
@@ -31,7 +33,7 @@
     "longitude": 92.1157,
     "description": "The high mountain pass on the route to Tawang is a gateway between West Kameng and Tawang, with broad Himalayan views and alpine lakes.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Sela Pass, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/sela-pass/",
@@ -41,7 +43,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/sela-pass-and-lake.jpg",
     "gallery_images": [],
-    "id": 42649
+    "id": 42649,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bum-la-pass",
@@ -53,7 +57,7 @@
     "longitude": 91.95,
     "description": "Bumla Pass lies on the Indo-China border route beyond Tawang and is known for its high-altitude landscape and strategic frontier history.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bumla Pass, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/bumla-pass/",
@@ -63,7 +67,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bum-la-pass.jpg",
     "gallery_images": [],
-    "id": 42650
+    "id": 42650,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nuranang-falls",
@@ -75,7 +81,7 @@
     "longitude": 92.08,
     "description": "Also called Jang Falls, Nuranang Falls drops from the high ranges near the Tawang-Chu river and is one of the best-known waterfalls in Tawang district.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Nuranang Falls, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/nuranang-waterfall/",
@@ -85,7 +91,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/nuranang-falls.jpg",
     "gallery_images": [],
-    "id": 42651
+    "id": 42651,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tawang-war-memorial",
@@ -97,7 +105,7 @@
     "longitude": 91.863,
     "description": "The war memorial in Tawang commemorates soldiers of the 1962 Indo-China conflict and stands as a prominent landmark in the town.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Tawang War Memorial, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/tawang-war-memorial-2/",
@@ -107,7 +115,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/tawang-war-memorial.jpg",
     "gallery_images": [],
-    "id": 42652
+    "id": 42652,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chumi-gyatse-waterfalls",
@@ -119,7 +129,7 @@
     "longitude": 91.88,
     "description": "Chumi Gyatse, also known as the 108 Holy Waterfalls, is a sacred waterfall complex in the Tawang hills.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Chumi Gyatse Falls, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/chumi-gyatse-holy-waterfalls/",
@@ -129,7 +139,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/chumi-gyatse-waterfalls.jpg",
     "gallery_images": [],
-    "id": 42653
+    "id": 42653,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "urgelling-gompa",
@@ -141,7 +153,7 @@
     "longitude": 91.85,
     "description": "Urgelling Gompa is a small monastery near Tawang associated with the birthplace of the sixth Dalai Lama.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Urgelling Gompa, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/urgelling-gompa-2/",
@@ -151,7 +163,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/urgelling-gompa.jpg",
     "gallery_images": [],
-    "id": 42654
+    "id": 42654,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "jaswant-garh-war-memorial",
@@ -163,7 +177,7 @@
     "longitude": 92.09,
     "description": "This frontier memorial on the Tawang route honours Rifleman Jaswant Singh Rawat and the soldiers who fought in the 1962 conflict.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Jaswant Garh War Memorial, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/jaswant-garh-war-memorial/",
@@ -173,7 +187,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/jaswant-garh-war-memorial.jpg",
     "gallery_images": [],
-    "id": 42655
+    "id": 42655,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nyukmadong-war-memorial",
@@ -185,7 +201,7 @@
     "longitude": 92.06,
     "description": "The Nyukmadong memorial marks another important frontier site on the approach to Tawang.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Nyukmadong War Memorial, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/nyukmadong-war-memorial/",
@@ -195,7 +211,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/nyukmadong-war-memorial.jpg",
     "gallery_images": [],
-    "id": 42656
+    "id": 42656,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "ball-of-fire-museum",
@@ -207,7 +225,7 @@
     "longitude": 92.03,
     "description": "The Ball of Fire Museum at Tenga preserves military history from the 1962 conflict in the Tawang sector.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Ball of Fire Museum, Tawang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/ball-of-fire-museum/",
@@ -217,7 +235,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/ball-of-fire-museum.jpg",
     "gallery_images": [],
-    "id": 42657
+    "id": 42657,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bomdila-monastery",
@@ -229,7 +249,7 @@
     "longitude": 92.4,
     "description": "The upper Gompa at Bomdila is a prominent Buddhist monastery overlooking the town and the surrounding Himalayan ranges.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bomdila Monastery, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/upper-gompa-bomdila/",
@@ -239,7 +259,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bomdila-monastery.jpg",
     "gallery_images": [],
-    "id": 42658
+    "id": 42658,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bomdila-view-point",
@@ -251,7 +273,7 @@
     "longitude": 92.405,
     "description": "Bomdila View Point offers wide views over the town, orchards and the mountain skyline of West Kameng.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bomdila View Point, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/bomdila-view-point-2/",
@@ -261,7 +283,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bomdila-view-point.jpg",
     "gallery_images": [],
-    "id": 42659
+    "id": 42659,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bomdila-craft-centre",
@@ -273,7 +297,7 @@
     "longitude": 92.402,
     "description": "The craft centre at Bomdila showcases the weaving and craft traditions of the Monpa and Sherdukpen communities.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bomdila Craft Centre, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/craft-center-bomdila/",
@@ -283,7 +307,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bomdila-craft-centre.jpg",
     "gallery_images": [],
-    "id": 42660
+    "id": 42660,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "dirang-valley",
@@ -295,7 +321,7 @@
     "longitude": 92.27,
     "description": "Dirang sits in a broad valley of orchards, rivers and Buddhist settlements on the route between Bomdila and Tawang.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Dirang Valley, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/dirang-view/",
@@ -305,7 +331,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/dirang-valley.jpg",
     "gallery_images": [],
-    "id": 42661
+    "id": 42661,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "dirang-river",
@@ -317,7 +345,7 @@
     "longitude": 92.275,
     "description": "The river running through Dirang adds to the valley landscape and is visible along the main travel corridor.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Dirang River, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/dirang-river/",
@@ -327,7 +355,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/dirang-river.jpg",
     "gallery_images": [],
-    "id": 42662
+    "id": 42662,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chillipam-monastery",
@@ -339,7 +369,7 @@
     "longitude": 92.26,
     "description": "Chillipam Monastery is an older Buddhist monastery near Dirang, set amidst the hills of West Kameng.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Chillipam Monastery, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/chillipam-monastery/",
@@ -349,7 +379,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/chillipam-monastery.jpg",
     "gallery_images": [],
-    "id": 42663
+    "id": 42663,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bhalukpong",
@@ -361,7 +393,7 @@
     "longitude": 92.65,
     "description": "Bhalukpong lies on the Kameng river at the edge of Arunachal Pradesh and is a gateway to the Tawang and Dirang route.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bhalukpong, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/bhalukpong/",
@@ -371,7 +403,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bhalukpong.jpg",
     "gallery_images": [],
-    "id": 42664
+    "id": 42664,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bhalukpong-river",
@@ -383,7 +417,7 @@
     "longitude": 92.655,
     "description": "The Kameng river around Bhalukpong is known for mountain scenery, angling and riverside views.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bhalukpong River, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/bhalukpong-river-2/",
@@ -393,7 +427,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bhalukpong-river.jpg",
     "gallery_images": [],
-    "id": 42665
+    "id": 42665,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tipi-orchidarium",
@@ -405,7 +441,7 @@
     "longitude": 92.59,
     "description": "Tipi is known for its orchidarium and the surrounding forest landscape along the route towards Tawang.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Tipi Orchidarium, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/arunachal-tourism-tippi-1/",
@@ -415,7 +451,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/tipi-orchidarium.jpg",
     "gallery_images": [],
-    "id": 42666
+    "id": 42666,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sessa",
@@ -427,7 +465,7 @@
     "longitude": 92.43,
     "description": "Sessa is a scenic forested area in West Kameng, known locally for its elephant habitat and mountain views.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Sessa, West Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/arunachal-tourism-sessa/",
@@ -437,7 +475,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/sessa.jpg",
     "gallery_images": [],
-    "id": 42667
+    "id": 42667,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "seppa",
@@ -449,7 +489,7 @@
     "longitude": 93.05,
     "description": "Seppa is the headquarters of East Kameng district and a base for exploring the surrounding valleys.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Seppa, East Kameng, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/seppa-2/",
@@ -459,7 +499,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/seppa.jpg",
     "gallery_images": [],
-    "id": 42668
+    "id": 42668,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pakke-tiger-reserve",
@@ -471,7 +513,7 @@
     "longitude": 92.85,
     "description": "Pakke Tiger Reserve, also called Pakke Wildlife Sanctuary, protects lowland and hill forests in the Pakke Kessang area.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Pakke Tiger Reserve, Pakke Kessang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/pakke-kesang-tiger-reserve/",
@@ -481,7 +523,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/pakke-tiger-reserve.jpg",
     "gallery_images": [],
-    "id": 42669
+    "id": 42669,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pakke-kessang",
@@ -493,7 +537,7 @@
     "longitude": 92.82,
     "description": "Pakke Kessang is a district headquarters surrounded by forested hills and river valleys in western Arunachal Pradesh.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Pakke Kessang, Pakke Kessang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/pakke-kesang/",
@@ -503,7 +547,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/pakke-kessang.jpg",
     "gallery_images": [],
-    "id": 42670
+    "id": 42670,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "itanagar",
@@ -515,7 +561,7 @@
     "longitude": 93.37,
     "description": "Itanagar is the capital of Arunachal Pradesh, set in the foothills with museums, cultural institutions and nearby hill viewpoints.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Itanagar, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/itanagar-2/",
@@ -525,7 +571,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/itanagar.jpg",
     "gallery_images": [],
-    "id": 42671
+    "id": 42671,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "ziro-valley",
@@ -537,7 +585,7 @@
     "longitude": 93.83,
     "description": "Ziro Valley is home to the Apatani community and is known for its distinctive rice-fish cultivation, bamboo houses and cultural landscape.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Ziro Valley, Lower Subansiri, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/ziro-paddy-fields/",
@@ -547,7 +595,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/ziro-valley.jpg",
     "gallery_images": [],
-    "id": 42672
+    "id": 42672,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "talley-valley",
@@ -559,7 +609,7 @@
     "longitude": 93.9,
     "description": "Talley Valley is a protected area of dense forest and rich biodiversity in the hills above the Ziro region.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Talley Valley Wildlife Sanctuary, Lower Subansiri, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/talley-valley/",
@@ -569,7 +619,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/talley-valley.jpg",
     "gallery_images": [],
-    "id": 42673
+    "id": 42673,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "daporijo",
@@ -581,7 +633,7 @@
     "longitude": 94.21,
     "description": "Daporijo is the district headquarters of Upper Subansiri and a river town on the Subansiri travel corridor.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Daporijo, Upper Subansiri, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/daporijo/",
@@ -591,7 +643,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/daporijo.jpg",
     "gallery_images": [],
-    "id": 42674
+    "id": 42674,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "daporijo-river",
@@ -603,7 +657,7 @@
     "longitude": 94.22,
     "description": "The Subansiri river near Daporijo shapes the town landscape and the surrounding valley routes.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Daporijo River, Upper Subansiri, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/daporijo-river/",
@@ -613,7 +667,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/daporijo-river.jpg",
     "gallery_images": [],
-    "id": 42675
+    "id": 42675,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "koloriang",
@@ -625,7 +681,7 @@
     "longitude": 93.43,
     "description": "Koloriang is the district headquarters of Kurung Kumey, set amid steep hills and river valleys.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Koloriang, Kurung Kumey, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/koloriang-landscape/",
@@ -635,7 +691,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/koloriang.jpg",
     "gallery_images": [],
-    "id": 42676
+    "id": 42676,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sangram",
@@ -647,7 +705,7 @@
     "longitude": 93.45,
     "description": "Sangram is a hill settlement in the Kurung Kumey region, reached along the mountain route from Ziro.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Sangram, Kurung Kumey, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/sangram/",
@@ -657,7 +715,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/sangram.jpg",
     "gallery_images": [],
-    "id": 42677
+    "id": 42677,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nyapin-valley",
@@ -669,7 +729,7 @@
     "longitude": 93.4,
     "description": "Nyapin Valley is a mountainous landscape in the Kra Daadi district with terraced hillsides and remote villages.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Nyapin Valley, Kra Daadi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/1487327067_nyapin_valley-jpg/",
@@ -679,7 +739,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/nyapin-valley.jpg",
     "gallery_images": [],
-    "id": 42678
+    "id": 42678,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mechuka-valley",
@@ -691,7 +753,7 @@
     "longitude": 94.0,
     "description": "Mechuka Valley is a high Himalayan valley known for broad meadows, Buddhist sites and snow-clad peaks.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mechuka Valley, Shi Yomi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mechuka-valley/",
@@ -701,7 +763,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mechuka-valley.jpg",
     "gallery_images": [],
-    "id": 42679
+    "id": 42679,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mechuka-town",
@@ -713,7 +777,7 @@
     "longitude": 94.01,
     "description": "Mechuka town is the main settlement in the Shi Yomi highlands and the base for exploring the valley.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mechuka Town, Shi Yomi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mechuka-town/",
@@ -723,7 +787,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mechuka-town.jpg",
     "gallery_images": [],
-    "id": 42680
+    "id": 42680,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mechuka-stupa",
@@ -735,7 +801,7 @@
     "longitude": 94.005,
     "description": "A Buddhist stupa stands in the Mechuka landscape, reflecting the valley’s long-standing spiritual traditions.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mechuka Stupa, Shi Yomi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mechuka-stupa/",
@@ -745,7 +811,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mechuka-stupa.jpg",
     "gallery_images": [],
-    "id": 42681
+    "id": 42681,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mechuka-bridge",
@@ -757,7 +825,7 @@
     "longitude": 94.015,
     "description": "The bridge at Mechuka crosses the valley river and is part of the approach to the highland settlement.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mechuka Bridge, Shi Yomi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mechuka-bridge/",
@@ -767,7 +835,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mechuka-bridge.jpg",
     "gallery_images": [],
-    "id": 42682
+    "id": 42682,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mechuka-paragliding",
@@ -779,7 +849,7 @@
     "longitude": 94.02,
     "description": "Mechuka is promoted by Arunachal Tourism as a paragliding destination, using the valley’s mountain terrain and open skies.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mechuka Paragliding, Shi Yomi, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/paragliding-in-arunahal-pradesh-mechuka/",
@@ -789,7 +859,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mechuka-paragliding.jpg",
     "gallery_images": [],
-    "id": 42683
+    "id": 42683,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pasighat",
@@ -801,7 +873,7 @@
     "longitude": 95.33,
     "description": "Pasighat is one of the oldest towns in Arunachal Pradesh and sits beside the Siang river in the eastern foothills.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Pasighat, East Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/pasighat-2/",
@@ -811,7 +883,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/pasighat.jpg",
     "gallery_images": [],
-    "id": 42684
+    "id": 42684,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "siang-river",
@@ -823,7 +897,7 @@
     "longitude": 95.34,
     "description": "The Siang river flows through East Siang and is central to the region’s landscape and adventure activities.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Siang River, East Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/siang-river-2/",
@@ -833,7 +907,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/siang-river.jpg",
     "gallery_images": [],
-    "id": 42685
+    "id": 42685,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "siang-river-rafting",
@@ -845,7 +921,7 @@
     "longitude": 95.35,
     "description": "Arunachal Tourism highlights rafting on the Siang as one of the state’s signature river adventures.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Siang River Rafting, East Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/rafting-in-arunachal-pradesh/",
@@ -855,7 +931,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/siang-river-rafting.jpg",
     "gallery_images": [],
-    "id": 42686
+    "id": 42686,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pasighat-hanging-bridge",
@@ -867,7 +945,7 @@
     "longitude": 95.32,
     "description": "The hanging bridge at Pasighat is a local landmark over the river channels near the town.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Pasighat Hanging Bridge, East Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/hanging-bridge-pasighat/",
@@ -877,7 +955,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/pasighat-hanging-bridge.jpg",
     "gallery_images": [],
-    "id": 42687
+    "id": 42687,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "yingkiong",
@@ -889,7 +969,7 @@
     "longitude": 94.98,
     "description": "Yingkiong is the district headquarters of Upper Siang and a base for travel deeper into the Siang valley.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Yingkiong, Upper Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/yingkiong-2/",
@@ -899,7 +979,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/yingkiong.jpg",
     "gallery_images": [],
-    "id": 42688
+    "id": 42688,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tuting",
@@ -911,7 +993,7 @@
     "longitude": 94.88,
     "description": "Tuting is a remote upper Siang settlement near the route towards the Pemako region.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Tuting, Upper Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/tuting/",
@@ -921,7 +1003,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/tuting.jpg",
     "gallery_images": [],
-    "id": 42689
+    "id": 42689,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "dehang",
@@ -933,7 +1017,7 @@
     "longitude": 94.95,
     "description": "Dehang is an Adi hill village in the Upper Siang landscape, known for traditional village life and mountain scenery.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Dehang, Upper Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/dehang-pic/",
@@ -943,7 +1027,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/dehang.jpg",
     "gallery_images": [],
-    "id": 42690
+    "id": 42690,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "komsing-bridge",
@@ -955,7 +1041,7 @@
     "longitude": 94.93,
     "description": "Komsing Bridge is a traditional bridge associated with the Adi village of Komsing in Upper Siang.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Komsing Bridge, Upper Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/komsing-bridge/",
@@ -965,7 +1051,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/komsing-bridge.jpg",
     "gallery_images": [],
-    "id": 42691
+    "id": 42691,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "malinithan",
@@ -977,7 +1065,7 @@
     "longitude": 94.65,
     "description": "Malinithan is an archaeological site with temple ruins on a hill overlooking the Siang plains.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Malinithan, Lower Siang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/malinithan/",
@@ -987,7 +1075,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/malinithan.jpg",
     "gallery_images": [],
-    "id": 42692
+    "id": 42692,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "roing",
@@ -999,7 +1089,7 @@
     "longitude": 95.68,
     "description": "Roing is the headquarters of Lower Dibang Valley and the gateway to Mayudia, Bhismaknagar and the Anini route.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Roing, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/roing-2/",
@@ -1009,7 +1099,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/roing.jpg",
     "gallery_images": [],
-    "id": 42693
+    "id": 42693,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mayodia-pass",
@@ -1021,7 +1113,7 @@
     "longitude": 95.6,
     "description": "Mayodia Pass is a high pass on the route beyond Roing, known in winter for snowfall and wide mountain views.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mayodia Pass, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mayudia-pass/",
@@ -1031,7 +1123,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mayodia-pass.jpg",
     "gallery_images": [],
-    "id": 42694
+    "id": 42694,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mayudia",
@@ -1043,7 +1137,7 @@
     "longitude": 95.61,
     "description": "Mayudia is a hill area above Roing with forests, cold-weather scenery and views towards the Dibang ranges.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Mayudia, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/mayudia-2/",
@@ -1053,7 +1147,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/mayudia.jpg",
     "gallery_images": [],
-    "id": 42695
+    "id": 42695,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sally-lake",
@@ -1065,7 +1161,7 @@
     "longitude": 95.7,
     "description": "Sally Lake is a scenic highland lake in the Lower Dibang Valley, reached on the route through the hill stations above Roing.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Sally Lake, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/sally-lake-2/",
@@ -1075,7 +1171,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/sally-lake.jpg",
     "gallery_images": [],
-    "id": 42696
+    "id": 42696,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bhismaknagar-fort",
@@ -1087,7 +1185,7 @@
     "longitude": 95.75,
     "description": "Bhismaknagar Fort is an archaeological site near Roing associated with the ancient Chutiya kingdom.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Bhismaknagar Fort, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/bhismaknagar-3/",
@@ -1097,7 +1195,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/bhismaknagar-fort.jpg",
     "gallery_images": [],
-    "id": 42697
+    "id": 42697,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "akashiganga",
@@ -1109,7 +1209,7 @@
     "longitude": 95.65,
     "description": "Akashiganga is a scenic river and forest area in the Lower Dibang Valley, promoted by Arunachal Tourism.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Akashiganga, Lower Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/akashiganga/",
@@ -1119,7 +1219,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/akashiganga.jpg",
     "gallery_images": [],
-    "id": 42698
+    "id": 42698,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "anini",
@@ -1131,7 +1233,7 @@
     "longitude": 95.9,
     "description": "Anini is the headquarters of Dibang Valley district, set in a remote landscape of mist-covered hills and river valleys.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Anini, Dibang Valley, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/anini-2/",
@@ -1141,7 +1243,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/anini.jpg",
     "gallery_images": [],
-    "id": 42699
+    "id": 42699,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "parashuram-kund",
@@ -1153,7 +1257,7 @@
     "longitude": 96.1,
     "description": "Parashuram Kund is a pilgrimage site on the Lohit river, visited especially during the annual Makar Jyoti fair.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Parashuram Kund, Lohit, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/parasuram-khund11/",
@@ -1163,7 +1267,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/parashuram-kund.jpg",
     "gallery_images": [],
-    "id": 42700
+    "id": 42700,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "golden-pagoda-namsai",
@@ -1175,7 +1281,7 @@
     "longitude": 95.85,
     "description": "The Golden Pagoda at Namsai is a prominent Buddhist complex associated with the Tai Khamti community.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Golden Pagoda, Namsai, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/namsai-golden-pagoda/",
@@ -1185,7 +1291,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/golden-pagoda-namsai.jpg",
     "gallery_images": [],
-    "id": 42701
+    "id": 42701,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "empong-monastery",
@@ -1197,7 +1305,7 @@
     "longitude": 95.87,
     "description": "Empong Monastery is a Buddhist monastery in the Namsai area, set among the district’s pagodas and tea landscapes.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Empong Monastery, Namsai, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/empong-monastery/",
@@ -1207,7 +1315,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/empong-monastery.jpg",
     "gallery_images": [],
-    "id": 42702
+    "id": 42702,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "namsai",
@@ -1219,7 +1329,7 @@
     "longitude": 95.86,
     "description": "Namsai is known for its pagodas, Buddha statues, tea gardens and Tai Khamti cultural settlements.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Namsai, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/namsai-5/",
@@ -1229,7 +1339,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/namsai.jpg",
     "gallery_images": [],
-    "id": 42703
+    "id": 42703,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "namdapha-national-park",
@@ -1241,7 +1353,7 @@
     "longitude": 96.4,
     "description": "Namdapha National Park is a large protected area in Changlang district, known for its exceptional biodiversity.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Namdapha National Park, Changlang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/namdahapa-national-park/",
@@ -1251,7 +1363,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/namdapha-national-park.jpg",
     "gallery_images": [],
-    "id": 42704
+    "id": 42704,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pangsau-pass",
@@ -1263,7 +1377,7 @@
     "longitude": 96.3,
     "description": "Pangsau Pass lies near the Indo-Myanmar border and is linked to the historic Stilwell Road corridor.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Pangsau Pass, Changlang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/pangsu-pass/",
@@ -1273,7 +1387,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/pangsau-pass.jpg",
     "gallery_images": [],
-    "id": 42705
+    "id": 42705,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "stilwell-road",
@@ -1285,7 +1401,7 @@
     "longitude": 96.25,
     "description": "The Stilwell Road route crosses the Patkai hills and is remembered for its wartime history in the Nampong area.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Stilwell Road, Changlang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/sitwell-road/",
@@ -1295,7 +1411,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/stilwell-road.jpg",
     "gallery_images": [],
-    "id": 42706
+    "id": 42706,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "vijoynagar",
@@ -1307,7 +1425,7 @@
     "longitude": 96.55,
     "description": "Vijoynagar is a remote settlement in Changlang district, reached through the Namdapha and Patkai hill region.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Vijoynagar, Changlang, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/vijoynagar/",
@@ -1317,7 +1435,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/vijoynagar.jpg",
     "gallery_images": [],
-    "id": 42707
+    "id": 42707,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tirap-hills",
@@ -1329,7 +1449,7 @@
     "longitude": 95.2,
     "description": "The Tirap hills form the southernmost hill tract of Arunachal Pradesh and are home to Nocte and other communities.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Tirap Hills, Tirap, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/tirap/",
@@ -1339,7 +1459,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/tirap-hills.jpg",
     "gallery_images": [],
-    "id": 42708
+    "id": 42708,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "longding",
@@ -1351,7 +1473,7 @@
     "longitude": 95.2,
     "description": "Longding is the district headquarters of Longding district, in the Wancho hill country of southeastern Arunachal Pradesh.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with Arunachal Tourism before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Longding, Longding, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/longding/",
@@ -1361,7 +1483,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/longding.jpg",
     "gallery_images": [],
-    "id": 42709
+    "id": 42709,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kaho",
@@ -2099,7 +2223,7 @@
     "longitude": 93.6812,
     "description": "A tall natural Shiva lingam in the Kardo forest near Yachuli, one of the largest unearthed in recent times and a pilgrimage stop in the Keyi Panyor area.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with the district administration before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Shivalinga at Kardo Hills, Keyi Panyor, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/spiritual-2/",
@@ -2109,7 +2233,9 @@
     "note": "Official Arunachal Pradesh Tourism image; verified exact.",
     "image_url": "/assets/places/shivalinga-at-kardo.jpg",
     "gallery_images": [],
-    "id": 42743
+    "id": 42743,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hido-hidi-falls",
@@ -2121,7 +2247,7 @@
     "longitude": 94.6254,
     "description": "A sacred waterfall near Piri village in Lepa Rada district, reached by a guided forest trek and revered by local communities.",
     "how_to_reach": "Reached by road within Arunachal Pradesh; confirm current road and permit conditions with the district administration before travel.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Arunachal Tourism (official state-level permit requirement): For domestic tourists an Inner Line Permit (ILP) is required; for foreign tourists a Protected Area Permit (PAP) is required. Tourist eILP applies to Indian citizens only and for stays up to 14 days; foreign nationals may apply for PAP/RAP.",
     "entry_fee": "Not yet documented.",
     "address": "Hido Hidi Falls, Leparada, Arunachal Pradesh",
     "source_url": "https://arunachaltourism.com/wp-content/uploads/2021/07/Spirtitual.pdf",
@@ -2131,6 +2257,8 @@
     "note": "Official Arunachal Pradesh Tourism publication photograph; verified exact.",
     "image_url": "/assets/places/hido-hidi-falls.jpg",
     "gallery_images": [],
-    "id": 42744
+    "id": 42744,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   }
 ]

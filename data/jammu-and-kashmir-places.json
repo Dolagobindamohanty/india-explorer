@@ -8,7 +8,7 @@
     "latitude": 34.1105857,
     "longitude": 74.8682569,
     "description": "Dal Lake is the celebrated lake beside Srinagar, fringed by houseboats and Mughal gardens. Incredible India presents it as a central Kashmir attraction with shikaras and views towards the Zabarwan hills.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -21,7 +21,9 @@
     "image_url": "/assets/places/dal-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Dal Lake",
-    "id": 62001
+    "id": 62001,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "shankaracharya-temple",
@@ -32,7 +34,7 @@
     "latitude": 34.0789218,
     "longitude": 74.8437241,
     "description": "Shankarachary Temple in Srinagar is dedicated to Lord Shiva. Its location on top of the Shankarachary Hill affords a spectacular view of Srinagar.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -45,7 +47,9 @@
     "image_url": "/assets/places/shankaracharya-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Shankaracharya Temple",
-    "id": 62002
+    "id": 62002,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hazratbal-mosque",
@@ -56,7 +60,7 @@
     "latitude": 34.1289329,
     "longitude": 74.8424909,
     "description": "Visit Hazratbal Mosque in Srinagar, a sacred Islamic shrine housing a revered hair relic of Prophet Muhammad and showcasing exquisite architecture, culture, and history.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -69,7 +73,9 @@
     "image_url": "/assets/places/hazratbal-mosque.jpg",
     "gallery_images": [],
     "alt_or_caption": "Hazratbal Mosque",
-    "id": 62003
+    "id": 62003,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nishat-shalimar-gardens",
@@ -80,7 +86,7 @@
     "latitude": 34.1229156,
     "longitude": 74.8793917,
     "description": "Nishat Bagh is a terraced Mughal garden on the eastern shore of Dal Lake. Incredible India describes its garden terraces, water channels and wide views over the lake and surrounding mountains.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -93,7 +99,9 @@
     "image_url": "/assets/places/nishat-shalimar-gardens.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nishat Bagh",
-    "id": 62004
+    "id": 62004,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "burzahama",
@@ -200,7 +208,7 @@
     "latitude": 33.7458,
     "longitude": 75.2206,
     "description": "Anantnag Martand Sun Temple-Marvel At The Grandeur Of This Ancient Sun Temple, A Testament To Kashmir's Architectural Heritage.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -213,7 +221,9 @@
     "image_url": "/assets/places/martand-sun-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Martand Sun Temple",
-    "id": 62009
+    "id": 62009,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "pahalgam-betaab-valley",
@@ -224,7 +234,7 @@
     "latitude": 34.0108615,
     "longitude": 75.3160962,
     "description": "The Lidder River runs through the Pahalgam valley in Anantnag. Incredible India highlights the river and its mountain setting as one of the area’s principal natural attractions.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -237,7 +247,9 @@
     "image_url": "/assets/places/pahalgam-betaab-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Lidder River at Pahalgam",
-    "id": 62010
+    "id": 62010,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "achabal-gardens",
@@ -512,7 +524,7 @@
     "latitude": 34.3696106,
     "longitude": 74.5580454,
     "description": "Wular Lake is a lake in Srinagar district, Jammu and Kashmir.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -525,7 +537,9 @@
     "image_url": "/assets/places/wular-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Wular Lake",
-    "id": 62022
+    "id": 62022,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "gurez-valley",
@@ -752,7 +766,7 @@
     "latitude": 33.055689,
     "longitude": 74.9521241,
     "description": "Embark on a spiritual journey to Vaishno Devi Temple near Jammu, a sacred Hindu pilgrimage site nestled in the picturesque Trikuta Mountains.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -765,7 +779,9 @@
     "image_url": "/assets/places/vaishno-devi.jpg",
     "gallery_images": [],
     "alt_or_caption": "Shri Mata Vaishno Devi",
-    "id": 62032
+    "id": 62032,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "shiv-khori",
@@ -848,7 +864,7 @@
     "latitude": 33.0207993,
     "longitude": 75.3420923,
     "description": "Find inner peace and spirituality in the serene ambiance of Patnitop, a sacred destination for soulful reflection and connection with the divine.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -861,7 +877,9 @@
     "image_url": "/assets/places/sudh-mahadev-mantalai.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sudh Mahadev Temple",
-    "id": 62036
+    "id": 62036,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "natha-top",
@@ -872,7 +890,7 @@
     "latitude": 33.0926281,
     "longitude": 75.257584,
     "description": "Unwind at Nathatop in Patnitop a captivating spot known for its scenic beauty and panoramic views.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -885,7 +903,9 @@
     "image_url": "/assets/places/natha-top.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nathatop",
-    "id": 62037
+    "id": 62037,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "krimchi-temples",
@@ -1232,7 +1252,7 @@
     "latitude": 33.3115906,
     "longitude": 75.7662194,
     "description": "Discover the hidden treasures of Kishtwar National Park, a picturesque wildlife sanctuary located in the majestic mountains of Jammu, India.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1245,7 +1265,9 @@
     "image_url": "/assets/places/kishtwar-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Kishtwar National Park",
-    "id": 62052
+    "id": 62052,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sinthan-top",
@@ -1304,7 +1326,7 @@
     "latitude": 33.1227198,
     "longitude": 75.2624898,
     "description": "Explore Sanasar in Patnitop, an adventure hub with paragliding, camping, and panoramic views, ensuring an exciting escape in the mountains.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1317,7 +1339,9 @@
     "image_url": "/assets/places/sanasar.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sanasar",
-    "id": 62055
+    "id": 62055,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mansar-lake",
@@ -1328,7 +1352,7 @@
     "latitude": 32.6965559,
     "longitude": 75.1443226,
     "description": "Mansar Lake is a lake in Jammu district, Jammu and Kashmir.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1341,7 +1365,9 @@
     "image_url": "/assets/places/mansar-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mansar Lake",
-    "id": 62056
+    "id": 62056,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "surinsar-lake",
@@ -1352,7 +1378,7 @@
     "latitude": 32.7715653,
     "longitude": 75.0417571,
     "description": "Where calm waters surround you with peace",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1365,7 +1391,9 @@
     "image_url": "/assets/places/surinsar-lake.jpg",
     "gallery_images": [],
     "alt_or_caption": "Surinsar Lake",
-    "id": 62057
+    "id": 62057,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mubarak-mandi-palace",
@@ -1376,7 +1404,7 @@
     "latitude": 32.7393379,
     "longitude": 74.8745093,
     "description": "Discover the 19th-century Mubarak Mandi Palace in Jammu, India. Experience the opulence of its rich history and marvel at its magnificent architecture.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1389,7 +1417,9 @@
     "image_url": "/assets/places/mubarak-mandi-palace.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mubarak Mandi Palace",
-    "id": 62058
+    "id": 62058,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "bahu-fort",
@@ -1400,7 +1430,7 @@
     "latitude": 32.7264656,
     "longitude": 74.8801782,
     "description": "Experience the enchantment of Bahu Fort in Jammu. Immerse yourself in its rich history and take in the breathtaking views from this ancient citadel.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1413,7 +1443,9 @@
     "image_url": "/assets/places/bahu-fort.jpg",
     "gallery_images": [],
     "alt_or_caption": "Bahu Fort",
-    "id": 62059
+    "id": 62059,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "raghunath-temple",
@@ -1424,7 +1456,7 @@
     "latitude": 32.7305615,
     "longitude": 74.8618356,
     "description": "Discover the charm of Raghunath Temple in Jammu. Immerse yourself in the spiritual atmosphere and admire the ancient architecture of this revered landmark.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Jammu and Kashmir overview (official source) lists Jammu Airport (IXJ) and Jammu Tawi Railway Station (JAT) as the state's air and rail gateways. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
@@ -1437,6 +1469,8 @@
     "image_url": "/assets/places/raghunath-temple.jpg",
     "gallery_images": [],
     "alt_or_caption": "Raghunath Temple",
-    "id": 62060
+    "id": 62060,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   }
 ]

@@ -1126,7 +1126,7 @@
     "latitude": 11.933074568893032,
     "longitude": 79.83524511484383,
     "description": "Welcome to Puducherry's charming French Quarter, a captivating destination that takes you on an amazing journey back in time. This captivating \"White Town,\" or Ville Blanche as locals often refer to it, stands as an irresistibly charming reminder of Puducherry's rich colonial heritage, where its distinctive blend of French and Indian architecture creates an incredible ambiance. Begin to be mesmerized by the stunning architecture of Puducherry's French Quarter, reflecting its vibrant cultural history.",
-    "how_to_reach": "Not yet documented.",
+    "how_to_reach": "Incredible India's Puducherry overview (official source) lists Puducherry Airport (PNY), Chennai International Airport (MAA), and Tiruchirappalli International Airport (TRZ) as air gateways and Puducherry Railway Station (PDY) as the rail gateway. Confirm place-specific route and local transport before travel.",
     "practical_notes": "Not yet documented.",
     "entry_fee": "Not yet documented.",
     "address": "Puducherry, Puducherry",
@@ -1139,6 +1139,8 @@
     "image_url": "/assets/places/white-town-pondicherry.jpg",
     "gallery_images": [],
     "alt_or_caption": "White Town (French Quarter), Puducherry",
-    "id": 64150
+    "id": 64150,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   }
 ]
