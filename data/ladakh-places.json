@@ -9,7 +9,7 @@
     "longitude": 78.667,
     "description": "Pangong Tso is a stunning high-altitude lake sitting at about 4,350 metres, known for its calm beauty and ever-changing colours that shift from deep blue to green and gold with the light. Despite being a saltwater lake, it completely freezes in winter, creating a surreal icy landscape.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -21,7 +21,9 @@
     "image_url": "/assets/places/pangong-tso.jpg",
     "gallery_images": [],
     "alt_or_caption": "Pangong Tso",
-    "id": 63001
+    "id": 63001,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tso-kar",
@@ -33,7 +35,7 @@
     "longitude": 78.0,
     "description": "Tso Kar is a serene and offbeat destination in Ladakh's Changthang region, ideal for travellers seeking raw landscapes and quiet escapes. Located at around 4,500 meters, the lake captivates visitors with its turquoise waters, white salt flats, and dramatic mountain scenery.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -45,7 +47,9 @@
     "image_url": "/assets/places/tso-kar.jpg",
     "gallery_images": [],
     "alt_or_caption": "Tso Kar",
-    "id": 63002
+    "id": 63002,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tso-moriri",
@@ -57,7 +61,7 @@
     "longitude": 78.3,
     "description": "Tso Moriri is a quiet, soul-soothing lake set high at 4,522 metres on the Changthang plateau, where open skies reflect gently on crystal-clear waters, it supports migratory birds like the bar-headed goose while remaining beautifully untouched.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -69,7 +73,9 @@
     "image_url": "/assets/places/tso-moriri.jpg",
     "gallery_images": [],
     "alt_or_caption": "Tso Moriri",
-    "id": 63003
+    "id": 63003,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "alchi-monastery",
@@ -81,7 +87,7 @@
     "longitude": 77.3136,
     "description": "Alchi Monastery dates back to around 11th century and is one of the oldest surviving monastic complexes in Ladakh. Unlike most monasteries in the region, it is located on flat ground along the Indus River rather than on a hilltop.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -93,7 +99,9 @@
     "image_url": "/assets/places/alchi-monastery.jpg",
     "gallery_images": [],
     "alt_or_caption": "Alchi Monastery",
-    "id": 63004
+    "id": 63004,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "thiksey-monastery",
@@ -105,7 +113,7 @@
     "longitude": 77.667,
     "description": "Thiksey Monastery is a 15th-century Tibetan Buddhist monastery located on a hilltop approximately 19 km east of Leh along the Indus Valley. It belongs to the Gelugpa (Yellow Hat) order and is architecturally reminiscent of the Potala Palace in Lhasa.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -117,7 +125,9 @@
     "image_url": "/assets/places/thiksey-monastery.jpg",
     "gallery_images": [],
     "alt_or_caption": "Thiksey Monastery",
-    "id": 63005
+    "id": 63005,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hemis-monastery",
@@ -129,7 +139,7 @@
     "longitude": 77.795,
     "description": "Hemis Monastery, founded in the 17th century, is the largest and wealthiest monastery in Ladakh and lies about 45 km southeast of Leh. It follows the Drukpa lineage of Tibetan Buddhism and is renowned for its extensive collection of thangkas, murals, and ritual artefacts.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -141,7 +151,9 @@
     "image_url": "/assets/places/hemis-monastery.jpg",
     "gallery_images": [],
     "alt_or_caption": "Hemis Monastery",
-    "id": 63006
+    "id": 63006,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "khardung-la-pass",
@@ -153,7 +165,7 @@
     "longitude": 77.604,
     "description": "Khardung La (18,379 ft), often hailed as the \"Gateway to the Nubra and Shyok Valley,\" is one of the highest motorable passes in the world. Located on the Ladakh range, about 45 km from Leh, this iconic mountain pass offers panoramic views of the surrounding Himalayan peaks, making it a favourite among adventure enthusiasts.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -165,7 +177,9 @@
     "image_url": "/assets/places/khardung-la-pass.jpg",
     "gallery_images": [],
     "alt_or_caption": "Khardung La",
-    "id": 63007
+    "id": 63007,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "fotu-la",
@@ -177,7 +191,7 @@
     "longitude": 76.463,
     "description": "Photu La (13,478 ft), located along the Srinagar–Leh highway, is a scenic mountain pass known for its dramatic brown landscapes and sweeping views.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -189,7 +203,9 @@
     "image_url": "/assets/places/fotu-la.jpg",
     "gallery_images": [],
     "alt_or_caption": "Fotu La",
-    "id": 63008
+    "id": 63008,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chang-la",
@@ -201,7 +217,7 @@
     "longitude": 77.9658,
     "description": "Chang La (17,688 ft), the mountain pass serves as a vital link between Leh and the stunning Pangong Lake, making it a must-visit destination for adventurers and nature lovers alike.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -213,7 +229,9 @@
     "image_url": "/assets/places/chang-la.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chang La",
-    "id": 63009
+    "id": 63009,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nubra-valley",
@@ -225,7 +243,7 @@
     "longitude": 77.57,
     "description": "Nubra Valley is a high-altitude cold desert formed by the confluence of the Nubra and Shyok rivers and is accessed via the Khardung La Pass.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -237,7 +255,9 @@
     "image_url": "/assets/places/nubra-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nubra Valley",
-    "id": 63010
+    "id": 63010,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "suru-valley",
@@ -249,7 +269,7 @@
     "longitude": 75.9,
     "description": "Suru Valley, located in the Kargil district of Ladakh, is one of the region's most fertile and scenic valleys, sustained by the Suru River. Dominated by the towering peaks of Nun and Kun; the highest mountains in Ladakh, the valley is an important centre for mountaineering and high-altitude trekking.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -261,7 +281,9 @@
     "image_url": "/assets/places/suru-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Suru Valley",
-    "id": 63011
+    "id": 63011,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "zanskar-valley",
@@ -273,7 +295,7 @@
     "longitude": 76.9,
     "description": "Zanskar Valley is a remote and rugged high-altitude region characterized by deep gorges, extreme winters. Drained by the Zanskar River, the valley is internationally known for adventure activities such as the winter Chadar Trek.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -285,7 +307,9 @@
     "image_url": "/assets/places/zanskar-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Zanskar Valley",
-    "id": 63012
+    "id": 63012,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "aryan-valley",
@@ -297,7 +321,7 @@
     "longitude": 77.15,
     "description": "The Aryan Valley, encompassing villages such as Garkone, Darchik, Dah and Hanu along the Indus River, is home to the Brokpa (Dard) community, known for their distinct ethnicity, language, attire, and cultural traditions.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -309,7 +333,9 @@
     "image_url": "/assets/places/aryan-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Aryan Valley",
-    "id": 63013
+    "id": 63013,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sham-valley",
@@ -321,7 +347,7 @@
     "longitude": 77.3,
     "description": "Sham Valley lies along the lower Indus corridor west of Leh and is among the most accessible regions of Ladakh. Known for its fertile villages, apricot orchards, and long history of settlement, it hosts some of Ladakh's most important heritage sites, including Alchi, Likir, Tingmosgam and Basgo.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -333,7 +359,9 @@
     "image_url": "/assets/places/sham-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sham Valley",
-    "id": 63014
+    "id": 63014,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "mushkoh-valley",
@@ -345,7 +373,7 @@
     "longitude": 76.1,
     "description": "Mushkoo Valley, situated near Drass, is among the coldest inhabited valleys in Ladakh and is known for its expansive alpine meadows and seasonal pastoral landscapes. The valley forms part of the natural habitat of the Himalayan brown bear, making it ecologically significant within the region.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -357,7 +385,9 @@
     "image_url": "/assets/places/mushkoh-valley.jpg",
     "gallery_images": [],
     "alt_or_caption": "Mushkoh Valley",
-    "id": 63015
+    "id": 63015,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "nubra-rockart",
@@ -369,7 +399,7 @@
     "longitude": 77.6,
     "description": "The Nubra Valley hosts some of Ladakh's most distinctive petroglyphs, reflecting its importance as a trade route connected to the Silk Route. Rock carvings here prominently feature horses, camels, ritual anthropomorphic figures, and mask-like faces. The Ensa site near the Murgitokpo stream stands out with over 500 engraved boulders, making it one of the largest petroglyph clusters in South Asia.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -381,7 +411,9 @@
     "image_url": "/assets/places/nubra-rockart.jpg",
     "gallery_images": [],
     "alt_or_caption": "Nubra Rockart",
-    "id": 63016
+    "id": 63016,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "indus-valley-rockart",
@@ -393,7 +425,7 @@
     "longitude": 77.58,
     "description": "The Indus Valley in Ladakh is one of the richest corridors of prehistoric rock art, with petroglyphs scattered along riverbanks and ancient travel routes. Dating back to the Bronze and Iron Ages, these carvings depict wild animals such as yaks, deer, and wild sheep, along with hunting scenes and human figures.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -405,7 +437,9 @@
     "image_url": "/assets/places/indus-valley-rockart.jpg",
     "gallery_images": [],
     "alt_or_caption": "Indus Valley Rockart",
-    "id": 63017
+    "id": 63017,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "dhomkhar-rockart",
@@ -417,7 +451,7 @@
     "longitude": 77.4,
     "description": "Domkhar Sanctuary is renowned for its refined \"animal-style\" petroglyphs characterized by flowing lines, spiral hooks, and dynamic compositions. These Iron Age carvings often depict ibexes and other wild animals, reflecting a strong interaction between early communities and their natural environment.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -429,7 +463,9 @@
     "image_url": "/assets/places/dhomkhar-rockart.jpg",
     "gallery_images": [],
     "alt_or_caption": "Dhomkhar Rockart",
-    "id": 63018
+    "id": 63018,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chilling-rockart",
@@ -441,7 +477,7 @@
     "longitude": 77.35,
     "description": "Situated along the Zanskar River, Chilling is known for its distinctive and region-specific rock art traditions. The petroglyphs here feature unique anthropomorphic and animal forms, some found nowhere else in Ladakh. Historically located on ancient routes used by traders, pastoralists, and monks, Chilling's rock art highlights the spiritual and cultural exchanges that occurred along the Zanskar corridor.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -453,7 +489,9 @@
     "image_url": "/assets/places/chilling-rockart.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chilling Rockart",
-    "id": 63019
+    "id": 63019,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "zanskar-rockart",
@@ -465,7 +503,7 @@
     "longitude": 77.0,
     "description": "Rock art sites across the Zanskar region reveal traces of ancient routes once used by merchants, pastoralists, and religious scholars. The petroglyphs here illustrate animals, humans, and symbolic forms, underscoring Zanskar's role as a cultural crossroads in the western Himalayas.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -477,7 +515,9 @@
     "image_url": "/assets/places/zanskar-rockart.jpg",
     "gallery_images": [],
     "alt_or_caption": "Zanskar Rockart",
-    "id": 63020
+    "id": 63020,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "sham-valley-trek",
@@ -489,7 +529,7 @@
     "longitude": 77.3001,
     "description": "Often called the \"Baby Trek of Ladakh,\" the Sham Valley Trek is ideal for beginners and families looking to experience Ladakh's beauty without extreme altitude challenges. The trail winds through charming villages like Likir, Yangthang, and Hemis Shukpachan, where travellers can stay with local families, enjoy apricot orchards, and visit centuries-old monasteries.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -501,7 +541,9 @@
     "image_url": "/assets/places/sham-valley-trek.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sham Valley Trek",
-    "id": 63021
+    "id": 63021,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "rumtse-to-tso-moriri-trek",
@@ -513,7 +555,7 @@
     "longitude": 78.2,
     "description": "This challenging high-altitude trek crosses the Changthang plateau, passing through vast open landscapes, nomadic camps, and multiple passes above 5,000 metres before arriving at the stunning Tso Moriri Lake. The route offers encounters with Changpa nomads, sightings of kiang (Tibetan wild ass) and marmots, and some of the most remote and pristine scenery in all of Ladakh.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -525,7 +567,9 @@
     "image_url": "/assets/places/rumtse-to-tso-moriri-trek.jpg",
     "gallery_images": [],
     "alt_or_caption": "Rumtse to Tso Moriri Trek",
-    "id": 63022
+    "id": 63022,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "markha-valley-trek",
@@ -537,7 +581,7 @@
     "longitude": 77.55,
     "description": "The Markha Valley Trek is one of Ladakh's most famous routes, offering a perfect blend of dramatic landscapes, remote villages, and high-altitude adventure. The trail passes through Hemis National Park, crosses the challenging Kongmaru La pass at over 5,200 metres, and winds through traditional Ladakhi settlements where ancient Buddhist culture thrives.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -549,7 +593,9 @@
     "image_url": "/assets/places/markha-valley-trek.jpg",
     "gallery_images": [],
     "alt_or_caption": "Markha Valley Trek",
-    "id": 63023
+    "id": 63023,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "chadar-trek",
@@ -561,7 +607,7 @@
     "longitude": 77.4,
     "description": "The Chadar Trek is a legendary winter trek across the frozen Zanskar River, offering one of the most extreme and unforgettable adventures in the world. Undertaken in January and February when temperatures plunge to -30°C, trekkers walk on a sheet of ice (\"chadar\") through deep gorges, past frozen waterfalls, and alongside towering rock walls.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -573,7 +619,9 @@
     "image_url": "/assets/places/chadar-trek.jpg",
     "gallery_images": [],
     "alt_or_caption": "Chadar Trek",
-    "id": 63024
+    "id": 63024,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "changthang-wildlife-sanctuary",
@@ -585,7 +633,7 @@
     "longitude": 78.5,
     "description": "Stretching across eastern Ladakh, the Changthang Wildlife Sanctuary is one of the highest wildlife reserves in the world, sitting at altitudes above 4,000 metres. Its vast open plains and dramatic mountains are home to rare animals like the Tibetan wild ass (kiang), Snow Leopard, Tibetan wolf, and the graceful Black-necked Crane.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -597,7 +645,9 @@
     "image_url": "/assets/places/changthang-wildlife-sanctuary.jpg",
     "gallery_images": [],
     "alt_or_caption": "Changthang Wildlife Sanctuary",
-    "id": 63025
+    "id": 63025,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "tso-kar-basin",
@@ -609,7 +659,7 @@
     "longitude": 78.05,
     "description": "The Tso Kar Basin is a striking high-altitude wetland system known for its salt flats, marshes, and twin lakes, including the famous \"White Lake.\" Designated as a Ramsar site, it plays a crucial role in supporting migratory birds and wildlife such as kiang, marmots, and wolves. The lake gets its name from the thick salt deposits that turn its shores white in the dry season.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -621,7 +671,9 @@
     "image_url": "/assets/places/tso-kar-basin.jpg",
     "gallery_images": [],
     "alt_or_caption": "Tso Kar Basin",
-    "id": 63026
+    "id": 63026,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hemis-national-park",
@@ -633,7 +685,7 @@
     "longitude": 77.8,
     "description": "Hemis National Park is the largest national park in South Asia and one of Ladakh's most important wildlife sanctuaries, best known for its population of the elusive Snow Leopard. Spread across vast high-altitude landscapes, the park protects a rich diversity of wildlife, including Bharal (Blue Sheep), Asiatic Ibex, Tibetan Wolf, Eurasian Brown Bear, and Red Fox, along with alpine flora and rare Himalayan bird species…",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -645,7 +697,9 @@
     "image_url": "/assets/places/hemis-national-park.jpg",
     "gallery_images": [],
     "alt_or_caption": "Hemis National Park",
-    "id": 63027
+    "id": 63027,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hunder-sand-dunes",
@@ -657,7 +711,7 @@
     "longitude": 77.52,
     "description": "The surreal cold desert sand dunes of Hunder in Nubra Valley, home to double-humped Bactrian camels.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -669,7 +723,9 @@
     "image_url": "/assets/places/hunder-sand-dunes.jpg",
     "gallery_images": [],
     "alt_or_caption": "Sand Dunes, Hunder",
-    "id": 63028
+    "id": 63028,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "turtuk-village",
@@ -681,7 +737,7 @@
     "longitude": 76.84,
     "description": "A hidden gem near the Line of Control, offering Balti culture, apricot orchards, and breathtaking scenery.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -693,7 +749,9 @@
     "image_url": "/assets/places/turtuk-village.jpg",
     "gallery_images": [],
     "alt_or_caption": "Turtuk Village",
-    "id": 63029
+    "id": 63029,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "umling-la",
@@ -705,7 +763,7 @@
     "longitude": 79.25,
     "description": "The world's highest motorable pass at 19,024 ft, a bucket-list destination for adventurers.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -717,7 +775,9 @@
     "image_url": "/assets/places/umling-la.jpg",
     "gallery_images": [],
     "alt_or_caption": "Umling La",
-    "id": 63030
+    "id": 63030,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "gonbo-rangjon",
@@ -729,7 +789,7 @@
     "longitude": 76.9,
     "description": "A dramatic natural rock pinnacle revered as a sacred deity, rising from the Zanskar landscape.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -741,7 +801,9 @@
     "image_url": "/assets/places/gonbo-rangjon.jpg",
     "gallery_images": [],
     "alt_or_caption": "Gonbo Rangjon",
-    "id": 63031
+    "id": 63031,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "drass-war-memorial",
@@ -753,7 +815,7 @@
     "longitude": 75.495,
     "description": "A solemn tribute to the heroes of the Kargil War, located in one of the coldest inhabited places on Earth.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -765,7 +827,9 @@
     "image_url": "/assets/places/drass-war-memorial.jpg",
     "gallery_images": [],
     "alt_or_caption": "Drass War Memorial",
-    "id": 63032
+    "id": 63032,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hanle-village",
@@ -777,7 +841,7 @@
     "longitude": 78.98,
     "description": "Home to one of the world's highest astronomical observatories and pristine dark skies for stargazing.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -789,7 +853,9 @@
     "image_url": "/assets/places/hanle-village.jpg",
     "gallery_images": [],
     "alt_or_caption": "Hanle Village",
-    "id": 63033
+    "id": 63033,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "hunderman-village",
@@ -801,7 +867,7 @@
     "longitude": 76.9,
     "description": "India's last village before the LoC, a historic settlement frozen in time with stories of partition.",
     "how_to_reach": "Not yet documented.",
-    "practical_notes": "Not yet documented.",
+    "practical_notes": "Best time to visit (Ladakh Tourism, official source): Spring (March-April); Summer (May-September); Autumn (September-October); Winter (November-February).",
     "entry_fee": "Not yet documented.",
     "address": "Check locally for road access and seasonal visitor guidance.",
     "source_url": "https://tourism.ladakh.gov.in/",
@@ -813,7 +879,9 @@
     "image_url": "/assets/places/hunderman-village.jpg",
     "gallery_images": [],
     "alt_or_caption": "Hunderman Village",
-    "id": 63034
+    "id": 63034,
+    "verification_status": "verified",
+    "last_verified_at": "2026-12-21"
   },
   {
     "slug": "kargil-war-memorial",
