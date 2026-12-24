@@ -1387,9 +1387,36 @@ def test_dynamic_content_is_never_cached():
     assert 'must-revalidate' in headers['cache-control']
     assert headers['pragma'] == 'no-cache'
     assert headers['expires'] == '0'
+    security = {h['key'].lower(): h['value'].lower() for h in dynamic['headers']}
+    assert 'geolocation=(self)' in security['permissions-policy']
     assets = next(rule for rule in config['headers'] if rule['source'] == '/assets/(.*)')
     asset_headers = {h['key'].lower(): h['value'].lower() for h in assets['headers']}
     assert 'immutable' in asset_headers['cache-control']
+    versioned = next(rule for rule in config['headers'] if rule['source'] == '/(style\\.css|app\\.js)')
+    versioned_headers = {h['key'].lower(): h['value'].lower() for h in versioned['headers']}
+    assert 'immutable' in versioned_headers['cache-control']
+
+
+def test_leaflet_loaded_only_on_map_pages(client):
+    home = client.get('/').text
+    assert 'leaflet.js' not in home
+    assert 'MarkerCluster.css' not in home
+    for path in ('/explore', '/saved', '/circuit/bastar-waterfalls-and-heritage'):
+        page = client.get(path).text
+        assert 'leaflet.js' in page, path
+
+
+def test_responsive_images_are_additive(client):
+    home = client.get('/').text
+    assert '<picture><source type="image/webp" srcset=' in home
+    assert 'sizes=' in home
+    assert 'width="' in home and 'height="' in home
+    assert 'fetchpriority="high"' in home
+    assert 'src="/assets/places/amber-fort.jpg"' in home
+    assert 'image-set(' in home and 'puri-jagannath-temple-960.webp' in home
+    place = client.get('/place/puri-jagannath-temple').text
+    assert '<picture><source type="image/webp" srcset=' in place
+    assert 'src="/assets/places/puri-jagannath-temple.jpg"' in place
 
 
 def test_editorial_status(client):

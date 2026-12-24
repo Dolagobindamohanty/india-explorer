@@ -24,6 +24,38 @@ const documentedValue = value => {
 };
 const fallbackImage = state => state ? `/assets/states/${state}.jpg` : '/assets/state-cover.svg';
 const image = (url, state) => url || fallbackImage(state);
+// Additive WebP siblings are generated offline by scripts/build_webp.py; the
+// original JPEG/PNG src stays in place for attribution and older browsers.
+const webpVariant = url => (typeof url === 'string' && /^\/assets\/.+\.(jpe?g|png)$/i.test(url))
+  ? url.replace(/\.(jpe?g|png)$/i, '-960.webp') : '';
+const imgTag = (url, alt, attrs = '') => {
+  const webp = esc(webpVariant(url));
+  const tag = `<img src="${esc(url)}" alt="${esc(alt)}"${attrs ? ' ' + attrs : ''}>`;
+  return webp ? `<picture><source type="image/webp" srcset="${webp}">${tag}</picture>` : tag;
+};
+// Leaflet is loaded only on pages that show a map; client-side navigation
+// fetches it on demand so non-map pages never pay for it.
+const LEAFLET_ASSETS = [
+  ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'link'],
+  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css', 'link'],
+  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css', 'link'],
+  ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'script'],
+  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js', 'script']
+];
+let leafletPromise = null;
+function loadLeaflet() {
+  if (window.L && window.L.markerClusterGroup) return Promise.resolve();
+  if (leafletPromise) return leafletPromise;
+  leafletPromise = Promise.all(LEAFLET_ASSETS.map(([url, tag]) => new Promise((resolve, reject) => {
+    const el = document.createElement(tag);
+    if (tag === 'link') { el.rel = 'stylesheet'; el.href = url; }
+    else { el.src = url; el.async = true; }
+    el.onload = resolve;
+    el.onerror = reject;
+    document.head.appendChild(el);
+  }))).catch(error => { leafletPromise = null; throw error; });
+  return leafletPromise;
+}
 const readList = key => { try { const data = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(data) ? data.filter(x => typeof x === 'string') : []; } catch { return []; } };
 let saved = new Set(readList('india-locally-saved'));
 let recent = readList('india-locally-recent');
@@ -335,12 +367,12 @@ function placeCard(p) {
   const locationText = displayLocation(p);
   const locationDisplay = locationText ? `📍 ${esc(locationText)}` : '';
   const reason = p.reason ? `<p class="card-reason">${esc(p.reason)}</p>` : '';
-  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art"><img loading="lazy" src="${esc(placeArtwork)}" alt="${esc(p.name)} destination photo" onerror="this.onerror=null;this.src='/assets/places/${esc(p.slug)}.jpg'"><span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3>${reason}<p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
+  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art">${imgTag(placeArtwork, `${p.name} destination photo`, 'loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/assets/places/' + esc(p.slug) + '.jpg\'"')}<span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3>${reason}<p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
 }
 function regionCard(r, kind) {
   const initials = r.name.split(/\s+/).map(word => word[0]).slice(0, 2).join('');
   const cover = r.cover_image_url
-    ? `<div class="art"><img src="${esc(r.cover_image_url)}" alt="${esc(r.name)} destination image" loading="lazy" onerror="this.onerror=null;this.parentElement.classList.add('image-missing');this.remove()"></div>`
+    ? `<div class="art">${imgTag(r.cover_image_url, `${r.name} destination image`, 'loading="lazy" decoding="async" onerror="this.onerror=null;this.parentElement.classList.add(\'image-missing\');this.remove()"')}</div>`
     : `<div class="directory-art" aria-hidden="true"><strong>${esc(initials)}</strong></div>`;
   const sparse = r.place_count < 10;
   const sparseBadge = sparse ? '<span class="badge sparse-badge">Expanding coverage…</span>' : '';
@@ -593,7 +625,7 @@ async function statePage(slug) {
     }
     const marqueeCard = (p, hidden) => `
       <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1" inert' : ''} title="${esc(p.name)}">
-        <img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">
+        ${imgTag(p.image_url, p.name, 'loading="lazy" decoding="async"')}
         <div class="state-marquee-meta">
           <span class="state-marquee-title">${esc(p.name)}</span>
           <span class="state-marquee-sub">${esc(p.district || '')} · ${esc(categoryLabel(p.category))}</span>
@@ -604,7 +636,7 @@ async function statePage(slug) {
     const cardsDuplicate = items.map(p => marqueeCard(p, true)).join('');
     visualHtml = `<div class="state-marquee-wrap" aria-label="Attractions across ${esc(s.name)}"><div class="state-marquee-track">${cardsHtml}${cardsDuplicate}</div></div>`;
   } else {
-    visualHtml = `<div class="region-visual"><a href="${esc(cover)}" target="_blank" rel="noopener noreferrer"><img src="${esc(cover)}" alt="${esc(s.name)} scenic landmark" loading="eager"><span class="region-visual-caption">📍 ${esc(s.name)} · View Photo ↗</span></a></div>`;
+    visualHtml = `<div class="region-visual"><a href="${esc(cover)}" target="_blank" rel="noopener noreferrer">${imgTag(cover, `${s.name} scenic landmark`, 'loading="eager" decoding="async" fetchpriority="high"')}<span class="region-visual-caption">📍 ${esc(s.name)} · View Photo ↗</span></a></div>`;
   }
 
   return `${breadcrumb([['States', '/area'], [s.name]])}${headerHtml}${visualHtml}<div class="section-head"><div><p class="eyebrow">Administrative directory</p><h2>All districts in ${esc(s.name)}</h2></div><span class="meta">${s.districts.length} district entries</span></div><div class="districts">${s.districts.map(d => `<a href="/district/${esc(d.slug)}">${esc(d.name)} <span>↗</span></a>`).join('')}</div><section class="section" id="destinations"><div class="section-head"><div><p class="eyebrow">Curated field guide</p><h2>Places with a story</h2></div><span class="meta">${s.places.length} attractions</span></div>${categoryFilterHtml(s.places)}${cards(s.places)}</section>`;
@@ -625,7 +657,7 @@ async function districtPage(slug) {
     }
     const districtCard = (p, hidden) => `
       <a href="/place/${esc(p.slug)}" class="state-marquee-item"${hidden ? ' aria-hidden="true" tabindex="-1" inert' : ''} title="${esc(p.name)}">
-        <img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">
+        ${imgTag(p.image_url, p.name, 'loading="lazy" decoding="async"')}
         <div class="state-marquee-meta">
           <span class="state-marquee-title">${esc(p.name)}</span>
           <span class="state-marquee-sub">${esc(d.name)} · ${esc(categoryLabel(p.category))}</span>
@@ -636,7 +668,7 @@ async function districtPage(slug) {
     const cardsDuplicate = items.map(p => districtCard(p, true)).join('');
     visualHtml = `<div class="state-marquee-wrap" aria-label="Attractions in ${esc(d.name)}"><div class="state-marquee-track">${cardsHtml}${cardsDuplicate}</div></div>`;
   } else {
-    visualHtml = `<div class="region-visual"><a href="${esc(cover)}" target="_blank" rel="noopener noreferrer"><img src="${esc(cover)}" alt="${esc(d.name)} landmark photo" loading="eager"><span class="region-visual-caption">📍 ${esc(d.name)}, ${esc(d.state)} · View Photo ↗</span></a></div>`;
+    visualHtml = `<div class="region-visual"><a href="${esc(cover)}" target="_blank" rel="noopener noreferrer">${imgTag(cover, `${d.name} landmark photo`, 'loading="eager" decoding="async" fetchpriority="high"')}<span class="region-visual-caption">📍 ${esc(d.name)}, ${esc(d.state)} · View Photo ↗</span></a></div>`;
   }
 
   return `${breadcrumb([[d.state, '/state/' + d.state_slug], [d.name]])}${headerHtml}${visualHtml}<div class="band"><div><h3>A taste of the district</h3><p>${esc(d.food_notes)}</p></div><a class="source" href="${esc(d.source_url)}" target="_blank" rel="noopener noreferrer">Official information ↗</a></div><section class="section" id="destinations"><div class="section-head"><div><p class="eyebrow">Curated attractions</p><h2>Make a day of it</h2></div><span class="meta">${d.places.length} attractions in ${esc(d.name)}</span></div>${categoryFilterHtml(d.places)}${cards(d.places)}</section><section class="section"><h2>Local celebrations</h2><p>Typical months help with inspiration. Confirm the annual programme before making bookings.</p>${festivalCards(d.festivals)}</section>`;
@@ -691,10 +723,10 @@ async function placePage(slug) {
   if (galleryImages.length > 1) {
     const mainImg = galleryImages[0];
     const sideImgs = galleryImages.slice(1, 3);
-    gallery = `<section class="place-gallery" aria-label="Photo gallery for ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(mainImg.image_url)}" alt="${esc(mainImg.alt_text)}" loading="eager"><span class="place-gallery-caption">Photo 1 of ${galleryImages.length}</span></a><div class="place-gallery-side">${sideImgs.map((image, index) => `<a href="${esc(image.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(image.image_url)}" alt="${esc(image.alt_text)}" loading="lazy"><span class="place-gallery-caption">Photo ${index + 2} of ${galleryImages.length}</span></a>`).join('')}</div></section>`;
+    gallery = `<section class="place-gallery" aria-label="Photo gallery for ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer">${imgTag(mainImg.image_url, mainImg.alt_text, 'loading="eager" decoding="async" fetchpriority="high"')}<span class="place-gallery-caption">Photo 1 of ${galleryImages.length}</span></a><div class="place-gallery-side">${sideImgs.map((image, index) => `<a href="${esc(image.image_url)}" target="_blank" rel="noopener noreferrer">${imgTag(image.image_url, image.alt_text, 'loading="lazy" decoding="async"')}<span class="place-gallery-caption">Photo ${index + 2} of ${galleryImages.length}</span></a>`).join('')}</div></section>`;
   } else {
     const mainImg = galleryImages[0];
-    gallery = `<section class="place-gallery place-gallery-single" aria-label="Photo of ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(mainImg.image_url)}" alt="${esc(mainImg.alt_text)}" loading="eager"></a></section>`;
+    gallery = `<section class="place-gallery place-gallery-single" aria-label="Photo of ${esc(p.name)}"><a class="place-gallery-main" href="${esc(mainImg.image_url)}" target="_blank" rel="noopener noreferrer">${imgTag(mainImg.image_url, mainImg.alt_text, 'loading="eager" decoding="async" fetchpriority="high"')}</a></section>`;
   }
   return `${breadcrumb([[p.state,'/state/'+p.state_slug],[p.district,'/district/'+p.district_slug],[p.name]])}${placeHeader}${gallery}<div class="detail"><div><p class="lead">${esc(p.description)}</p>${unescoBox}<h2>How to reach</h2><p>${esc(p.how_to_reach)}</p><h2>Before you go &amp; practical notes</h2><p>${esc(p.practical_notes)}</p><div class="travel-tip-card"><strong>💡 Traveler’s Protocol:</strong> ${esc(tip)}</div><p class="notice">Pilot editorial entry · ${p.verification_status === 'verified' && p.last_verified_at ? 'Official-source verified · Last checked: '+esc(p.last_verified_at) : 'Source-linked editorial entry'}. Confirm access, fees and opening hours with the linked source.</p><a class="source" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>${correctionFormHtml(p.slug)}</div><aside>${feeBox}${addrBox}${seasonBox}${accessibilityBox}${accommodationBox}${weatherBox}<div class="aside-box"><h2>Coordinates</h2><p><a class="source" href="https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=14/${p.latitude}/${p.longitude}" target="_blank" rel="noopener noreferrer">Open on OpenStreetMap ↗</a></p>${saveButton(p)}</div></aside></div><section class="section"><h2>A little further along</h2><p>Nearby places sorted by straight-line distance, not road travel time.</p>${cards(p.nearby)}</section><section class="section"><h2>Similar places</h2><p>Ranked by stored description, category, tags and location fields — never paid placement.</p>${cards(p.similar || [])}</section>`;
 }
@@ -1020,7 +1052,7 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
                 }
                 return `
                   <div class="itinerary-stop">
-                    <img src="${esc(p.image_url || fallbackImage(p.state_slug))}" alt="${esc(p.name)}" class="stop-thumb">
+                    ${imgTag(p.image_url || fallbackImage(p.state_slug), p.name, 'class="stop-thumb" loading="lazy" decoding="async"')}
                     <div>
                       <span class="stop-time">${esc(stopTime(plan.meta, dIdx, pIdx))}</span>
                       <strong><a href="/place/${esc(p.slug)}">${esc(p.name)} ↗</a></strong>
@@ -1042,7 +1074,7 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
 function tripPlannerHtml(userPlaces) {
   const poolItems = userPlaces.map(p => `
     <div class="trip-stop" draggable="true" data-slug="${esc(p.slug)}">
-      <img src="${p.image_url || fallbackImage(p.state_slug)}" alt="${esc(p.name)}">
+      ${imgTag(p.image_url || fallbackImage(p.state_slug), p.name, 'loading="lazy" decoding="async"')}
       <div class="trip-stop-info"><strong>${esc(p.name)}</strong><span>${esc(p.district)}, ${esc(p.state)}</span></div>
       <button class="trip-stop-remove" type="button" data-remove="${esc(p.slug)}" aria-label="Remove from plan">×</button>
     </div>`).join('');
@@ -1185,7 +1217,7 @@ function initExploreMap() {
 
         const popupContent = `
           <div class="map-popup-card">
-            <img src="${p.image_url}" alt="${p.name}">
+            ${imgTag(p.image_url, p.name, 'loading="lazy" decoding="async"')}
             <div class="map-popup-body">
               <span class="badge">${(p.category || '').toUpperCase()}</span>
               <h4>${p.name}</h4>
@@ -1349,7 +1381,7 @@ function initSavedMap() {
       }).addTo(savedMapInstance);
       const popupContent = `
         <div class="map-popup-card">
-          <img src="${p.image_url}" alt="${p.name}">
+          ${imgTag(p.image_url, p.name, 'loading="lazy" decoding="async"')}
           <div class="map-popup-body">
             <span class="badge">${(p.category || '').toUpperCase()}</span>
             <h4>${p.name}</h4>
@@ -1480,7 +1512,7 @@ function initTripPlanner() {
     const p = placeOf(slug);
     if (!p) return '';
     return `<div class="trip-stop" draggable="true" data-slug="${esc(slug)}" data-day="${dayIdx}">
-      <img src="${p.image_url || fallbackImage(p.state_slug)}" alt="${esc(p.name)}">
+      ${imgTag(p.image_url || fallbackImage(p.state_slug), p.name, 'loading="lazy" decoding="async"')}
       <div class="trip-stop-info"><strong>${esc(p.name)}</strong><span>${esc(p.district)}, ${esc(p.state)}</span></div>
       <button class="trip-stop-remove" type="button" data-remove="${esc(slug)}" aria-label="Remove">×</button>
     </div>`;
@@ -1744,7 +1776,7 @@ function initCircuitMap() {
     const marker = L.marker([s.lat, s.lon], { icon: stopIcon, keyboard: false }).addTo(circuitMapInstance);
     const popupContent = `
       <div class="map-popup-card">
-        <img src="${s.image_url}" alt="${esc(s.name)}">
+        ${imgTag(s.image_url, s.name, 'loading="lazy" decoding="async"')}
         <div class="map-popup-body">
           <span class="badge">STOP ${s.order} · ${esc(s.category).toUpperCase()}</span>
           <h4>${esc(s.name)}</h4>
@@ -1849,12 +1881,17 @@ async function route() {
     else if (type === 'saved') html = await savedPage(query);
     else throw new Error('That page does not exist.');
     if (version !== routeVersion) return;
+    if (type === 'saved' || type === 'explore' || type === 'circuit') {
+      try { await loadLeaflet(); } catch { /* map degrades to the list view */ }
+    }
+    if (version !== routeVersion) return;
     root.innerHTML = html;
     initPictureSlideshows(root);
     if (!type) renderPersonalisedRow();
     if (type === 'saved') { renderProfile(); initSavedMap(); wireSavedBackup(); initTripPlanner(); }
     if (type === 'place') initPlaceEnhancements();
     if (type === 'explore') { initExploreMap(); initExploreLoadMore(); }
+    if (type === 'circuit') initCircuitMap();
     if (type === 'area') initAreaFilter();
     if (type === 'state' || type === 'district') initCategoryFilterStrip();
   } catch (error) {
@@ -1997,7 +2034,7 @@ function renderSpotlightResults(query) {
     html += `<div class="spotlight-group-title">Destinations (${matchedPlaces.length})</div>`;
     html += matchedPlaces.map(p => `
       <a href="/place/${esc(p.slug)}" class="spotlight-item" onclick="closeSpotlight()">
-        <img src="${esc(p.image_url || fallbackImage(p.state_slug))}" alt="" class="spotlight-thumb" loading="lazy">
+        ${imgTag(p.image_url || fallbackImage(p.state_slug), '', 'class="spotlight-thumb" loading="lazy" decoding="async"')}
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(p.name)} <span class="spotlight-cat-tag">${esc(p.category)}</span></div>
           <div class="spotlight-sub">${esc(p.district)}, ${esc(p.state)} ${documentedValue(p.entry_fee) ? `· 🎟 ${esc(p.entry_fee)}` : ''}</div>

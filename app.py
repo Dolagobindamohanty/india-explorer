@@ -36,6 +36,60 @@ def is_documented(value):
     return bool(value) and value.strip() != UNKNOWN_VALUE
 
 
+IMAGE_MANIFEST_PATH = ROOT / 'data' / 'image-manifest.json'
+try:
+    IMAGE_MANIFEST = json.loads(IMAGE_MANIFEST_PATH.read_text(encoding='utf-8')) if IMAGE_MANIFEST_PATH.exists() else {}
+except (OSError, ValueError):
+    IMAGE_MANIFEST = {}
+
+CARD_SIZES = '(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 30vw'
+GALLERY_SIZES = '(max-width: 760px) 100vw, 68vw'
+MARQUEE_SIZES = '260px'
+
+
+def image_variants(src):
+    """Return manifest (width, height, variants) for an indexed /assets/ path."""
+    if not isinstance(src, str) or not src.startswith('/assets/'):
+        return None
+    return IMAGE_MANIFEST.get(src.removeprefix('/assets/'))
+
+
+def responsive_img(src, alt, *, loading='lazy', sizes=CARD_SIZES, eager=False, fetchpriority=''):
+    """Emit intrinsic dimensions and additive WebP <picture> for indexed assets.
+
+    Original JPEG/PNG paths stay in the dataset so image attribution records and
+    existing URLs remain untouched; browsers with WebP support get smaller files.
+    """
+    safe_src = escape(src or '', quote=True)
+    safe_alt = escape(alt or '', quote=True)
+    attrs = f'loading="{"eager" if eager else loading}" decoding="async"'
+    if fetchpriority:
+        attrs += f' fetchpriority="{escape(fetchpriority, quote=True)}"'
+    entry = image_variants(src)
+    if entry:
+        width, height, variants = entry
+        attrs += f' width="{width}" height="{height}"'
+        srcset = ', '.join(f'{escape(url, quote=True)} {vw}w' for vw, _vh, url in variants)
+        return (
+            f'<picture><source type="image/webp" srcset="{srcset}" sizes="{escape(sizes, quote=True)}">'
+            f'<img src="{safe_src}" alt="{safe_alt}" {attrs}></picture>'
+        )
+    return f'<img src="{safe_src}" alt="{safe_alt}" {attrs}>'
+
+
+def hero_background(src, prefix=''):
+    """Prefer the 960w WebP derivative for CSS hero backgrounds when available."""
+    safe_src = escape(src or '', quote=True)
+    entry = image_variants(src)
+    if entry and entry[2]:
+        webp = escape(entry[2][-1][2], quote=True)
+        return (
+            f'url(\'{safe_src}\');background-image:{prefix}image-set('
+            f'url(\'{webp}\') type(\'image/webp\'),url(\'{safe_src}\') type(\'image/jpeg\'))'
+        )
+    return f'url(\'{safe_src}\')'
+
+
 # District slugs that predate the canonical directory naming.
 DISTRICT_SLUG_ALIASES = {
     'chandigarh-district': 'chandigarh',
@@ -1809,8 +1863,15 @@ def create_app(database_path=None):
     def insights_api():
         return insights_data()
 
-    def page_document(title, content, description='Explore states, districts, heritage, beaches, mountains, culture and festivals across India.', canonical_path='/', json_ld=None, og_image='/assets/state-cover.svg', noindex=False):
+    def page_document(title, content, description='Explore states, districts, heritage, beaches, mountains, culture and festivals across India.', canonical_path='/', json_ld=None, og_image='/assets/state-cover.svg', noindex=False, needs_map=False):
         counts = directory_counts()
+        leaflet_css = '''<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">''' if needs_map else ''
+        leaflet_js = '''<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>''' if needs_map else ''
+        hero_preload = ''
+        if canonical_path == '/':
+            hero_entry = IMAGE_MANIFEST.get('places/puri-jagannath-temple.jpg')
+            if hero_entry:
+                hero_preload = f'<link rel="preload" as="image" href="{escape(hero_entry[2][-1][2], quote=True)}" type="image/webp" fetchpriority="high">'
         canonical_url = SITE_URL + canonical_path
         robots_meta = '<meta name="robots" content="noindex, follow">' if noindex else ''
         # Avoid titles like "India Explorer · India Explorer" while keeping the
@@ -1829,7 +1890,7 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261204-itinerary1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"></head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#a7d3c9"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261225-perf1">{hero_preload}{leaflet_css}</head>
 <body data-app="india-explorer" data-server-rendered="true"><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><a href="/insights">Data insights</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
@@ -1848,10 +1909,10 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script><script src="/app.js?v=20261221-map1"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#f09a73"/><stop offset="0.5" stop-color="#a84524"/><stop offset="1" stop-color="#1e4536"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer>{leaflet_js}<script src="/app.js?v=20261225-perf1"></script></body></html>'''
 
     def server_place_card(item):
-        image_url = escape(item.get('image_url') or fallback_image(item.get('state_slug')), quote=True)
+        image_url = item.get('image_url') or fallback_image(item.get('state_slug'))
         category = escape(item.get('category') or 'Destination')
         desig = item.get('heritage_designation')
         if desig == 'world_heritage_site':
@@ -1870,7 +1931,7 @@ def create_app(database_path=None):
         generic_winter_months = {1, 2, 3, 10, 11, 12}
         timing = f'Best in {escape(months)}' if months and set(item.get('best_months', [])) != generic_winter_months else ''
         reason_html = f'<p class="card-reason">{escape(item["reason"])}</p>' if item.get('reason') else ''
-        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art"><img src="{image_url}" alt="{escape(item['name'])} destination photo" loading="lazy"><span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3>{reason_html}<p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" data-name="{escape(item['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
+        return f'''<article class="card place-card" data-category="{escape(item.get('category',''))}"><a href="/place/{escape(item['slug'])}" class="art">{responsive_img(image_url, f"{item['name']} destination photo")}<span class="badge">{escape(badge)}</span>{fee_badge}</a><div class="card-body"><div class="meta">{location_display}</div><h3><a href="/place/{escape(item['slug'])}">{escape(item['name'])}</a></h3>{reason_html}<p>{escape(item['description'])}</p><div class="card-bottom"><span>{timing}</span><button class="save" data-save="{escape(item['slug'])}" data-name="{escape(item['name'], quote=True)}" aria-pressed="false" aria-label="Save {escape(item['name'])}">♡ Save</button></div></div></article>'''
 
     def category_filter_strip(places_list):
         if len(places_list) < 4:
@@ -1894,7 +1955,7 @@ def create_app(database_path=None):
         name = escape(item['name'])
         image = item.get('image_url') or ''
         if kind == 'place' and image:
-            art = f'<a class="search-result-art" href="{url}"><img src="{escape(image, quote=True)}" alt="{escape(item["name"])} destination photo" loading="lazy"></a>'
+            art = f'<a class="search-result-art" href="{url}">{responsive_img(image, f"{item['name']} destination photo")}</a>'
         else:
             art = f'<span class="search-result-icon" aria-hidden="true">{icon}</span>'
         location = item.get('location') or ''
@@ -1929,7 +1990,7 @@ def create_app(database_path=None):
                 for j, slide in enumerate(slides)
             )
         slides_html = ''.join(
-            f'''<div class="hero-slide {'active' if i == 0 else ''}" style="background-image:linear-gradient(180deg,rgba(20,38,32,0.15) 0%,rgba(20,38,32,0.85) 100%),url('{escape(img, quote=True)}')" data-href="{escape(href, quote=True)}" data-picture-slide="true" aria-hidden="{'false' if i == 0 else 'true'}"{' inert' if i != 0 else ''}><div class="hero-art-caption"><a class="hero-art-state-link" href="{escape(state_href, quote=True)}">{escape(sub)}</a><a class="hero-art-place-link" href="{escape(href, quote=True)}">{escape(title)}</a><div class="hero-dots" aria-label="Slideshow navigation">{dots_html(i)}</div></div></div>'''
+            f'''<div class="hero-slide {'active' if i == 0 else ''}" style="background-image:{hero_background(img, 'linear-gradient(180deg,rgba(20,38,32,0.15) 0%,rgba(20,38,32,0.85) 100%),')}" data-href="{escape(href, quote=True)}" data-picture-slide="true" aria-hidden="{'false' if i == 0 else 'true'}"{' inert' if i != 0 else ''}><div class="hero-art-caption"><a class="hero-art-state-link" href="{escape(state_href, quote=True)}">{escape(sub)}</a><a class="hero-art-place-link" href="{escape(href, quote=True)}">{escape(title)}</a><div class="hero-dots" aria-label="Slideshow navigation">{dots_html(i)}</div></div></div>'''
             for i, (img, sub, title, href, state_href) in enumerate(slides)
         )
         id_attr = f' id="{escape(element_id, quote=True)}"' if element_id else ''
@@ -1968,10 +2029,10 @@ def create_app(database_path=None):
         return picture_slideshow_html(slides, 'hero-art', 'Featured destinations slideshow', element_id='hero-slideshow')
 
     def server_region_link(region):
-        cover = escape(region.get('cover_image_url') or fallback_image(region.get('slug')), quote=True)
+        cover = region.get('cover_image_url') or fallback_image(region.get('slug'))
         kind = escape(region['kind'].replace('_', ' ').title())
         places_badge = f"{region['place_count']} destinations covered" if region.get('place_count') else "Directory coverage"
-        return f'''<a class="card region-card" href="/state/{escape(region['slug'])}" data-name="{escape(region['name'].lower(), quote=True)}" data-places="{region.get('place_count', 0)}" data-districts="{region.get('district_count', 0)}"><div class="art"><img src="{cover}" alt="{escape(region['name'])} destination image" loading="lazy"></div><div class="card-body"><div class="meta">{kind} · {region['district_count']} administrative districts</div><h3>{escape(region['name'])} <span class="arrow">↗</span></h3><p>{escape(region['description'])}</p><div class="card-bottom"><span>📍 {places_badge}</span><span class="source">Explore ↗</span></div></div></a>'''
+        return f'''<a class="card region-card" href="/state/{escape(region['slug'])}" data-name="{escape(region['name'].lower(), quote=True)}" data-places="{region.get('place_count', 0)}" data-districts="{region.get('district_count', 0)}"><div class="art">{responsive_img(cover, f"{region['name']} destination image")}</div><div class="card-body"><div class="meta">{kind} · {region['district_count']} administrative districts</div><h3>{escape(region['name'])} <span class="arrow">↗</span></h3><p>{escape(region['description'])}</p><div class="card-bottom"><span>📍 {places_badge}</span><span class="source">Explore ↗</span></div></div></a>'''
 
     def server_festival_card(item):
         locations = []
@@ -2061,7 +2122,7 @@ def create_app(database_path=None):
             qs = urllib.parse.urlencode({k: v for k, v in query.items() if v})
             load_more = f'''<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">{len(initial)}</span> of {len(result)} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="{len(initial)}" data-total="{len(result)}" data-query="{escape(qs, quote=True)}">Show more places</button></div>'''
         content = f'''{breadcrumb_html('Destinations')}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p>{server_filters(query)}<div class="explore-toolbar"><p><strong>{len(result)}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles"><button type="button" class="view-toggle" id="explore-near-me" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn">Grid view</button><button type="button" class="view-toggle" id="view-map-btn">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="{escape(places_json, quote=True)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">{server_cards(initial)}</div>{load_more}'''
-        return page_document('Explore destinations', content, 'Search Indian destinations by state, season, category and UNESCO designation.', canonical_path='/explore')
+        return page_document('Explore destinations', content, 'Search Indian destinations by state, season, category and UNESCO designation.', canonical_path='/explore', needs_map=True)
 
     def breadcrumb_html(label, parent_label=None, parent_url=None):
         if parent_label and parent_url:
@@ -2071,7 +2132,7 @@ def create_app(database_path=None):
     def state_marquee_html(places, state_name, fallback_cover):
         with_img = [p for p in places if p.get('image_url')]
         if not with_img:
-            return f'''<div class="region-visual"><a href="{fallback_cover}" target="_blank" rel="noopener noreferrer"><img src="{fallback_cover}" alt="{escape(state_name)} scenic landmark" loading="eager"><span class="region-visual-caption">📍 {escape(state_name)} · View Photo ↗</span></a></div>'''
+            return f'''<div class="region-visual"><a href="{escape(fallback_cover, quote=True)}" target="_blank" rel="noopener noreferrer">{responsive_img(fallback_cover, f'{state_name} scenic landmark', sizes=GALLERY_SIZES, eager=True, fetchpriority='high')}<span class="region-visual-caption">📍 {escape(state_name)} · View Photo ↗</span></a></div>'''
         sample = with_img[:24]
         items = list(sample)
         while len(items) < 10:
@@ -2080,8 +2141,8 @@ def create_app(database_path=None):
             extra = ' aria-hidden="true" tabindex="-1" inert' if hidden else ''
             return (
                 f'''<a href="/place/{escape(p['slug'])}" class="state-marquee-item"{extra} title="{escape(p['name'])}">'''
-                f'''<img src="{escape(p['image_url'], quote=True)}" alt="{escape(p['name'])}" loading="lazy">'''
-                f'''<div class="state-marquee-meta"><span class="state-marquee-title">{escape(p['name'])}</span>'''
+                + responsive_img(p['image_url'], p['name'], sizes=MARQUEE_SIZES)
+                + f'''<div class="state-marquee-meta"><span class="state-marquee-title">{escape(p['name'])}</span>'''
                 f'''<span class="state-marquee-sub">{escape(p.get('district', ''))} · {escape(CATEGORY_BADGE_LABELS.get(p.get('category', ''), p.get('category', '').title()))}</span></div></a>'''
             )
         # The track repeats the card set once so the CSS marquee can loop seamlessly;
@@ -2158,7 +2219,8 @@ def create_app(database_path=None):
     @app.get('/place/{slug}', response_class=HTMLResponse)
     def rendered_place(slug: str):
         result = place(slug)
-        image_url = escape(result.get('image_url') or fallback_image(result.get('state_slug')), quote=True)
+        raw_image_url = result.get('image_url') or fallback_image(result.get('state_slug'))
+        image_url = escape(raw_image_url, quote=True)
         months_text = ', '.join(MONTH_NAMES[item - 1] for item in result['best_months'])
         month_pills = []
         if result['best_months']:
@@ -2240,13 +2302,13 @@ def create_app(database_path=None):
             main_image = gallery_images[0]
             side_images = gallery_images[1:3]
             side_html = ''.join(
-                f'''<a href="{escape(image['image_url'], quote=True)}" target="_blank" rel="noopener noreferrer"><img src="{escape(image['image_url'], quote=True)}" alt="{escape(image['alt_text'])}" loading="lazy"><span class="place-gallery-caption">Photo {index + 2} of {len(gallery_images)}</span></a>'''
+                f'''<a href="{escape(image['image_url'], quote=True)}" target="_blank" rel="noopener noreferrer">{responsive_img(image['image_url'], image['alt_text'] or '', sizes=GALLERY_SIZES)}<span class="place-gallery-caption">Photo {index + 2} of {len(gallery_images)}</span></a>'''
                 for index, image in enumerate(side_images)
             )
-            gallery_html = f'''<section class="place-gallery" aria-label="Photo gallery for {escape(result['name'])}"><a class="place-gallery-main" href="{escape(main_image['image_url'], quote=True)}" target="_blank" rel="noopener noreferrer"><img src="{escape(main_image['image_url'], quote=True)}" alt="{escape(main_image['alt_text'])}" loading="eager"><span class="place-gallery-caption">Photo 1 of {len(gallery_images)}</span></a><div class="place-gallery-side">{side_html}</div></section>'''
+            gallery_html = f'''<section class="place-gallery" aria-label="Photo gallery for {escape(result['name'])}"><a class="place-gallery-main" href="{escape(main_image['image_url'], quote=True)}" target="_blank" rel="noopener noreferrer">{responsive_img(main_image['image_url'], main_image['alt_text'] or '', sizes=GALLERY_SIZES, eager=True, fetchpriority='high')}<span class="place-gallery-caption">Photo 1 of {len(gallery_images)}</span></a><div class="place-gallery-side">{side_html}</div></section>'''
         else:
-            fallback_img = image_url
-            gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{fallback_img}" target="_blank" rel="noopener noreferrer"><img src="{fallback_img}" alt="{escape(result['name'])} destination photo" loading="eager"></a></section>'''
+            fallback_img = raw_image_url
+            gallery_html = f'''<section class="place-gallery place-gallery-single" aria-label="Photo of {escape(result['name'])}"><a class="place-gallery-main" href="{image_url}" target="_blank" rel="noopener noreferrer">{responsive_img(fallback_img, f"{result['name']} destination photo", sizes=GALLERY_SIZES, eager=True, fetchpriority='high')}</a></section>'''
 
         duplicate_notice = ''
         canonical_slug = result.get('canonical_slug') or result.get('slug')
@@ -2400,7 +2462,7 @@ def create_app(database_path=None):
                 {"@type": "ListItem", "position": 3, "name": c['name'], "item": f"{SITE_URL}/circuit/{slug}"},
             ],
         }
-        return page_document(c['name'], content, c['description'], canonical_path=f'/circuit/{slug}', json_ld=[trip_schema, breadcrumb_schema], og_image=c.get('cover_image_url') or '/assets/state-cover.svg')
+        return page_document(c['name'], content, c['description'], canonical_path=f'/circuit/{slug}', json_ld=[trip_schema, breadcrumb_schema], og_image=c.get('cover_image_url') or '/assets/state-cover.svg', needs_map=True)
 
     def festival_schema(festival_items, month):
         """Event markup only for dated, source-backed festival occurrences."""
@@ -2526,7 +2588,7 @@ def create_app(database_path=None):
     def rendered_saved():
         skeleton = '<div class="cards skeleton-cards" aria-hidden="true">' + ''.join('<div class="skeleton-card"><div class="skeleton skeleton-image"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div>' for _ in range(3)) + '</div>'
         content = f'''{breadcrumb_html('Saved places')}<p class="eyebrow">Trip planning &amp; favorites</p><h1>Your saved collection.</h1><p class="lead">Save destinations across India as you explore. Turn your collection into a day-by-day travel itinerary, see straight-line distance estimates, and share directly to WhatsApp.</p><div id="saved-itinerary-builder"><div class="skeleton skeleton-line" style="height:120px;margin:1rem 0"></div></div><div id="saved-cards-container" style="min-height:320px">{skeleton}</div>'''
-        return page_document('Saved places', content, 'Save and revisit destinations while planning your trip across India.', canonical_path='/saved', noindex=True)
+        return page_document('Saved places', content, 'Save and revisit destinations while planning your trip across India.', canonical_path='/saved', noindex=True, needs_map=True)
 
     @app.get('/area', response_class=HTMLResponse)
     def rendered_area():

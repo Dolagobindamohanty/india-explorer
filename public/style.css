@@ -31,6 +31,12 @@ body[data-theme="dark"] {
   box-sizing: border-box;
 }
 
+/* <picture> is an inline layout wrapper; let the nested <img> keep its original
+   box inside cards, galleries and marquees. */
+picture {
+  display: contents;
+}
+
 html {
   /* Prevents the sticky nav's full-bleed glass background (100vw includes the
      scrollbar width) from creating a horizontal scroll region that makes the
