@@ -4802,10 +4802,10 @@ body[data-theme="dark"] .trip-day-head { color: var(--ink); }
   --line: #ded7c8;
   --line-strong: #c7bda8;
   --green: #244b3c;
-  --orange: #b66b49;
+  --orange: #965335;
   --peach: #e9e5da;
   --terracotta: #b66b49;
-  --gold: #c9a66b;
+  --gold: #d8ba80;
   --slate: #244b3c;
   --taupe: #c9a66b;
   --tan: #c9a66b;
@@ -4827,20 +4827,20 @@ body[data-theme="dark"] {
   --surface-muted: #263c31;
   --ink: #f6f3ec;
   --heading: #f6f3ec;
-  --muted: #b9c3ba;
+  --muted: #c4cfc5;
   --line: #344c3e;
   --line-strong: #4a6655;
-  --green: #c9a66b;
-  --orange: #d98a67;
+  --green: #1b3b2d;
+  --orange: #e6a183;
   --peach: #263c31;
-  --terracotta: #d98a67;
-  --gold: #c9a66b;
+  --terracotta: #e6a183;
+  --gold: #e2c58d;
   --slate: #b9c3ba;
-  --taupe: #c9a66b;
-  --tan: #c9a66b;
-  --focus: #d98a67;
-  --on-primary: #15241d;
-  --on-peach: #15241d;
+  --taupe: #e2c58d;
+  --tan: #e2c58d;
+  --focus: #e6a183;
+  --on-primary: #f6f3ec;
+  --on-peach: #f6f3ec;
   --scrim: rgba(10, 20, 15, 0.88);
   --shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.7);
   color: var(--ink);
@@ -4922,11 +4922,13 @@ h1, h2, h3, .brand-text, .serif {
 .section-head h2 { font-size: var(--text-xl); color: var(--heading); }
 .section-head > a, .section-head .button { color: var(--orange); }
 
-footer {
+body:not([data-theme="dark"]) footer,
+body[data-theme="dark"] footer {
   background: var(--green);
   color: #f6f3ec;
 }
 footer a, footer p, footer small, footer h2, footer h3 { color: #f6f3ec; }
+footer .brand-highlight { color: var(--gold); }
 footer a:hover { color: var(--gold); }
 
 /* Focus & reduced motion stay consistent across the redesigned surface. */
@@ -5021,11 +5023,11 @@ footer a:hover { color: var(--gold); }
 }
 .hero-immersive-content .hero-search button {
   background: var(--green);
-  color: #f6f3ec;
+  color: var(--on-primary);
   border-radius: 10px;
   padding: 12px 26px;
 }
-.hero-immersive-content .hero-search button:hover { background: var(--orange); }
+.hero-immersive-content .hero-search button:hover { background: #163024; color: #f6f3ec; }
 .hero-immersive-content .hero-search-note {
   margin-top: 12px;
   color: rgba(246, 243, 236, 0.82);
@@ -5088,7 +5090,7 @@ footer a:hover { color: var(--gold); }
   font-size: 0.8rem;
   color: rgba(246, 243, 236, 0.66);
 }
-.stats-caption a { color: var(--gold); }
+.stats-caption a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Regional discovery tiles */
 .region-rail {
@@ -5533,6 +5535,15 @@ footer a:hover { color: var(--gold); }
   .region-hero, .place-editorial, .page-hero { transition: none; }
 }
 
+
+/* Dark-theme readable accents (green is a dark surface, gold is the accent) */
+body[data-theme="dark"] .brand-text,
+body[data-theme="dark"] .save { color: var(--gold); }
+body[data-theme="dark"] .save[aria-pressed="true"] {
+  background: var(--gold);
+  color: #15241d;
+  border-color: var(--gold);
+}
 
 /* Mobile filter drawer & large touch targets */
 .filter-drawer-toggle,
