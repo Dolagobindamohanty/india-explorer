@@ -1395,6 +1395,34 @@ def test_dynamic_content_is_never_cached():
     versioned = next(rule for rule in config['headers'] if rule['source'] == '/(style\\.css|app\\.js)')
     versioned_headers = {h['key'].lower(): h['value'].lower() for h in versioned['headers']}
     assert 'immutable' in versioned_headers['cache-control']
+    vendor = next(rule for rule in config['headers'] if rule['source'] == '/vendor/leaflet/(.*)')
+    vendor_headers = {h['key'].lower(): h['value'].lower() for h in vendor['headers']}
+    assert 'immutable' in vendor_headers['cache-control']
+    csp = security['content-security-policy']
+    assert "script-src 'self'" in csp
+    assert "'unsafe-inline'" not in csp.split('script-src')[1].split(';')[0]
+    assert 'unpkg.com' not in csp
+
+
+def test_self_hosted_leaflet_and_no_inline_handlers(client):
+    vendor = ASSETS / 'vendor' / 'leaflet'
+    for name in ('leaflet.css', 'leaflet.js', 'MarkerCluster.css',
+                 'MarkerCluster.Default.css', 'leaflet.markercluster.js'):
+        assert (vendor / name).is_file(), name
+    for name in ('marker-icon.png', 'marker-icon-2x.png', 'marker-shadow.png',
+                 'layers.png', 'layers-2x.png'):
+        assert (vendor / 'images' / name).is_file(), name
+    page = client.get('/explore?view=map').text
+    assert '/vendor/leaflet/leaflet.js' in page
+    assert '/vendor/leaflet/leaflet.markercluster.js' in page
+    assert 'unpkg.com' not in page
+    script = (ASSETS / 'app.js').read_text(encoding='utf-8')
+    assert 'https://unpkg.com' not in script
+    assert '/vendor/leaflet/leaflet.js' in script
+    assert not re.search(r'\son(?:click|error|load)=', script)
+    assert 'data-fallback-src=' in script
+    assert 'data-remove-on-error=' in script
+    assert 'data-print=' in script
 
 
 def test_leaflet_loaded_only_on_map_pages(client):

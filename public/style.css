@@ -4481,7 +4481,7 @@ body[data-theme="dark"] .card p.card-reason {
 
 
 /* ==========================================================================
-   Phase 2 ? Editorial design system ("Elsewhere" direction)
+   Phase 2 — Editorial design system ("Elsewhere" direction)
    Palette: #FBF9F8 canvas, #0D0E0D ink, #9D6752 terracotta, #FECFAD peach,
             #627B93 slate, #BAABA1 taupe hairlines.
    ========================================================================== */
@@ -4733,7 +4733,7 @@ body[data-theme="dark"] .card p.card-reason {
   }
 }
 
-/* Phase 2 polish pass ? hero proportions, detail/planner rhythm, drawer */
+/* Phase 2 polish pass — hero proportions, detail/planner rhythm, drawer */
 .hero-search-note a { color: var(--terracotta); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .hero-copy { max-width: 600px; }
 .hero-copy .eyebrow { margin-bottom: 18px; }

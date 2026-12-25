@@ -33,14 +33,30 @@ const imgTag = (url, alt, attrs = '') => {
   const tag = `<img src="${esc(url)}" alt="${esc(alt)}"${attrs ? ' ' + attrs : ''}>`;
   return webp ? `<picture><source type="image/webp" srcset="${webp}">${tag}</picture>` : tag;
 };
+// Capture-phase listener replaces inline onerror attributes so image fallbacks
+// work under a strict CSP without any executable inline markup.
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  if (img.dataset.fallbackSrc) {
+    const fallback = img.dataset.fallbackSrc;
+    delete img.dataset.fallbackSrc;
+    img.src = fallback;
+  } else if (img.dataset.removeOnError) {
+    img.parentElement?.classList.add('image-missing');
+    img.remove();
+  }
+}, true);
 // Leaflet is loaded only on pages that show a map; client-side navigation
 // fetches it on demand so non-map pages never pay for it.
+// Self-hosted copies of the exact upstream releases (Leaflet 1.9.4,
+// Leaflet.markercluster 1.5.3) so map pages need no third-party script/CSS origin.
 const LEAFLET_ASSETS = [
-  ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'link'],
-  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css', 'link'],
-  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css', 'link'],
-  ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'script'],
-  ['https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js', 'script']
+  ['/vendor/leaflet/leaflet.css', 'link'],
+  ['/vendor/leaflet/MarkerCluster.css', 'link'],
+  ['/vendor/leaflet/MarkerCluster.Default.css', 'link'],
+  ['/vendor/leaflet/leaflet.js', 'script'],
+  ['/vendor/leaflet/leaflet.markercluster.js', 'script']
 ];
 let leafletPromise = null;
 function loadLeaflet() {
@@ -367,12 +383,12 @@ function placeCard(p) {
   const locationText = displayLocation(p);
   const locationDisplay = locationText ? `📍 ${esc(locationText)}` : '';
   const reason = p.reason ? `<p class="card-reason">${esc(p.reason)}</p>` : '';
-  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art">${imgTag(placeArtwork, `${p.name} destination photo`, 'loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'/assets/places/' + esc(p.slug) + '.jpg\'"')}<span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3>${reason}<p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
+  return `<article class="card place-card" data-category="${esc(p.category)}"><a href="/place/${esc(p.slug)}" class="art">${imgTag(placeArtwork, `${p.name} destination photo`, 'loading="lazy" decoding="async" data-fallback-src="/assets/places/' + esc(p.slug) + '.jpg"')}<span class="badge">${esc(badge)}</span>${feeBadge}${accessibilityBadge}</a><div class="card-body"><div class="meta">${locationDisplay}</div><h3><a href="/place/${esc(p.slug)}">${esc(p.name)}</a></h3>${reason}<p>${esc(p.description)}</p><div class="card-bottom"><span>${timing}</span>${saveButton(p)}</div></div></article>`;
 }
 function regionCard(r, kind) {
   const initials = r.name.split(/\s+/).map(word => word[0]).slice(0, 2).join('');
   const cover = r.cover_image_url
-    ? `<div class="art">${imgTag(r.cover_image_url, `${r.name} destination image`, 'loading="lazy" decoding="async" onerror="this.onerror=null;this.parentElement.classList.add(\'image-missing\');this.remove()"')}</div>`
+    ? `<div class="art">${imgTag(r.cover_image_url, `${r.name} destination image`, 'loading="lazy" decoding="async" data-remove-on-error="true"')}</div>`
     : `<div class="directory-art" aria-hidden="true"><strong>${esc(initials)}</strong></div>`;
   const sparse = r.place_count < 10;
   const sparseBadge = sparse ? '<span class="badge sparse-badge">Expanding coverage…</span>' : '';
@@ -572,7 +588,7 @@ async function home() {
   const trending = places.slice(0, 6);
   const recentPlaces = recent.length ? recent.map(slug => places.find(place => place.slug === slug)).filter(Boolean) : [];
   const featuredStates = states.filter(s => ['odisha', 'goa', 'himachal-pradesh', 'arunachal-pradesh', 'karnataka', 'rajasthan'].includes(s.slug)).slice(0, 6);
-  return `<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore<br><span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p>${homeSearch()}<div class="hero-actions"><a class="button" href="/explore">Explore India ?</a><a class="button secondary" href="/explore?view=map">Open interactive map</a></div><p class="search-hint">Try “Odisha”, “Kerala”, “heritage”, or “beaches”</p></div>${heroSlidesHtml()}</section><section class="popular-section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips">${categoryChips()}</div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all <span class="arrow">↗</span></a></div><div class="cards editorial-grid">${cards(trending)}</div></section>${recentPlaces.length ? `<section class="section recent-section"><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Continue exploring</h2></div></div>${cards(recentPlaces)}</section>` : ''}<section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all ${states.length} states & ${territories.length} UTs ↗</a></div><div class="cards">${featuredStates.map(s => regionCard(s, 'State')).join('')}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All ${states.length} States & ${territories.length} Union Territories ↗</a></div></section>`;
+  return `<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore<br><span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p>${homeSearch()}<div class="hero-actions"><a class="button" href="/explore">Explore India ↗</a><a class="button secondary" href="/explore?view=map">Open interactive map</a></div><p class="search-hint">Try “Odisha”, “Kerala”, “heritage”, or “beaches”</p></div>${heroSlidesHtml()}</section><section class="popular-section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips">${categoryChips()}</div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all <span class="arrow">↗</span></a></div><div class="cards editorial-grid">${cards(trending)}</div></section>${recentPlaces.length ? `<section class="section recent-section"><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Continue exploring</h2></div></div>${cards(recentPlaces)}</section>` : ''}<section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all ${states.length} states & ${territories.length} UTs ↗</a></div><div class="cards">${featuredStates.map(s => regionCard(s, 'State')).join('')}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All ${states.length} States & ${territories.length} Union Territories ↗</a></div></section>`;
 }
 function categoryFilterHtml(placesList) {
   if (placesList.length < 4) return '';
@@ -793,7 +809,7 @@ async function explorePage(query) {
   const initial = places.slice(0, EXPLORE_BATCH);
   const remaining = places.length - initial.length;
   const loadMore = remaining > 0 ? `<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">${initial.length}</span> of ${places.length} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="${initial.length}" data-total="${places.length}">Show more places</button></div>` : '';
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>??</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p role="status" aria-live="polite"><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn" aria-pressed="true">Grid view</button><button type="button" class="view-toggle" id="view-map-btn" aria-pressed="false">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;" data-map-first="${params.get('view') === 'map'}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
+  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p role="status" aria-live="polite"><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn" aria-pressed="true">Grid view</button><button type="button" class="view-toggle" id="view-map-btn" aria-pressed="false">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;" data-map-first="${params.get('view') === 'map'}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
 }
 
 function circuitSlides(c) {
@@ -1030,11 +1046,11 @@ function generateItineraryHtml(userPlaces, shareUrl = `${location.origin}/saved`
         <div>
           <span class="eyebrow">Route planner</span>
           <h2>Your Custom ${days.length}-Day Route</h2>
-          <p><strong>${days.length} day${days.length === 1 ? '' : 's'}</strong> ? <strong>${totalStops} stop${totalStops === 1 ? '' : 's'}</strong>. Estimated times assume 90 minutes per stop and straight-line distances only; travel time between stops is not included.</p>
+          <p><strong>${days.length} day${days.length === 1 ? '' : 's'}</strong> · <strong>${totalStops} stop${totalStops === 1 ? '' : 's'}</strong>. Estimated times assume 90 minutes per stop and straight-line distances only; travel time between stops is not included.</p>
         </div>
         <div class="itinerary-actions">
           <a class="button" id="itinerary-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer">Share to WhatsApp</a>
-          <button class="button secondary" type="button" onclick="window.print()">Print / Save as PDF</button>
+          <button class="button secondary" type="button" data-print="true">Print / Save as PDF</button>
         </div>
       </div>
       <div class="itinerary-days">
@@ -2042,7 +2058,7 @@ function renderSpotlightResults(query) {
   if (matchedPlaces.length > 0) {
     html += `<div class="spotlight-group-title">Destinations (${matchedPlaces.length})</div>`;
     html += matchedPlaces.map(p => `
-      <a href="/place/${esc(p.slug)}" class="spotlight-item" onclick="closeSpotlight()">
+      <a href="/place/${esc(p.slug)}" class="spotlight-item">
         ${imgTag(p.image_url || fallbackImage(p.state_slug), '', 'class="spotlight-thumb" loading="lazy" decoding="async"')}
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(p.name)} <span class="spotlight-cat-tag">${esc(p.category)}</span></div>
@@ -2056,7 +2072,7 @@ function renderSpotlightResults(query) {
   if (matchedStates.length > 0) {
     html += `<div class="spotlight-group-title">States & Territories (${matchedStates.length})</div>`;
     html += matchedStates.map(s => `
-      <a href="/state/${esc(s.slug)}" class="spotlight-item" onclick="closeSpotlight()">
+      <a href="/state/${esc(s.slug)}" class="spotlight-item">
         <div class="spotlight-avatar" aria-hidden="true">🏛</div>
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(s.name)} <span class="spotlight-cat-tag">${esc(s.kind === 'union_territory' ? 'UT' : 'State')}</span></div>
@@ -2070,7 +2086,7 @@ function renderSpotlightResults(query) {
   if (matchedFestivals.length > 0) {
     html += `<div class="spotlight-group-title">Festivals (${matchedFestivals.length})</div>`;
     html += matchedFestivals.map(f => `
-      <a href="/festivals" class="spotlight-item" onclick="closeSpotlight()">
+      <a href="/festivals" class="spotlight-item">
         <div class="spotlight-avatar" aria-hidden="true">🎉</div>
         <div class="spotlight-info">
           <div class="spotlight-name">${esc(f.name)}</div>
@@ -2090,7 +2106,7 @@ function renderSpotlightResults(query) {
         ? `${idx > 24 ? '…' : ''}${note.slice(Math.max(0, idx - 24), idx + q.length + 70)}${idx + q.length + 70 < note.length ? '…' : ''}`
         : note.slice(0, 94);
       return `
-        <a href="/district/${esc(item.slug)}" class="spotlight-item" onclick="closeSpotlight()">
+        <a href="/district/${esc(item.slug)}" class="spotlight-item">
           <div class="spotlight-avatar" aria-hidden="true">🍲</div>
           <div class="spotlight-info">
             <div class="spotlight-name">${esc(item.district)} <span class="spotlight-cat-tag">${esc(item.state)}</span></div>
@@ -2102,7 +2118,7 @@ function renderSpotlightResults(query) {
     }).join('');
   }
 
-  const allResultsLink = `<a href="/search?q=${encodeURIComponent(query.trim())}" class="spotlight-item spotlight-all" onclick="closeSpotlight()">
+  const allResultsLink = `<a href="/search?q=${encodeURIComponent(query.trim())}" class="spotlight-item spotlight-all">
         <div class="spotlight-avatar" aria-hidden="true">⌕</div>
         <div class="spotlight-info">
           <div class="spotlight-name">Search all matches for “${esc(query.trim())}”</div>
@@ -2177,6 +2193,9 @@ document.addEventListener('click', e => {
     closeSpotlight();
     return;
   }
+  if (e.target.closest('#spotlight-results .spotlight-item')) {
+    closeSpotlight();
+  }
 });
 
 const spotlightInput = document.getElementById('spotlight-input');
@@ -2220,6 +2239,8 @@ document.addEventListener('submit', async event => {
 });
 
 root.addEventListener('click', event => {
+  const printBtn = event.target.closest('[data-print]');
+  if (printBtn) { window.print(); return; }
   const sharedSave = event.target.closest('#save-shared');
   if (sharedSave) {
     const slugs = (sharedSave.dataset.shared || '').split(',').filter(Boolean);
