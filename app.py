@@ -1890,7 +1890,7 @@ def create_app(database_path=None):
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:image" content="{escape(SITE_URL + og_image, quote=True)}"><meta property="og:url" content="{escape(canonical_url, quote=True)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="{escape(canonical_url, quote=True)}">{robots_meta}{json_ld_html}
-<title>{escape(page_title)}</title><meta name="theme-color" content="#fbf9f8"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261225-phase2c">{hero_preload}{leaflet_css}</head>
+<title>{escape(page_title)}</title><meta name="theme-color" content="#244b3c"><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css?v=20261225-redesign1">{hero_preload}{leaflet_css}</head>
 <body data-app="india-explorer" data-server-rendered="true"><a class="skip-link" href="#app">Skip to content</a><header class="nav"><div class="nav-left"><button class="profile-toggle" id="profile-toggle" type="button" aria-label="Open traveler profile" aria-expanded="false" aria-controls="profile-drawer"><span class="profile-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span></button><a class="brand" href="/" aria-label="IndiaExplorer home"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGrad)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#fecfad"/><stop offset="0.5" stop-color="#9d6752"/><stop offset="1" stop-color="#627b93"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a></div><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="/explore">Explore</a><a href="/area">States</a><a href="/circuits">Travel trails</a><a href="/festivals">Festival calendar</a><a href="/insights">Data insights</a><button type="button" class="nav-search-link" id="spotlight-btn" aria-label="⌕ Search ⌘K destinations">⌕ <span>Search</span> <kbd class="kbd-hint">⌘K</kbd></button><a href="/saved">♡ Favorites <span id="saved-count">0</span></a><a href="/about">About</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light theme">☀ <span>Light</span></button></nav></header>
 <div class="profile-scrim" id="profile-scrim" hidden></div>
@@ -1909,7 +1909,7 @@ def create_app(database_path=None):
 <div class="profile-actions"><button class="profile-action" id="profile-theme" type="button">☾ Switch to dark mode</button><button class="profile-action profile-reset" id="profile-reset" type="button">Reset local data</button></div>
 <p class="profile-footnote">No account needed. Your name, favorites and history stay in this browser only.</p>
 </aside>
-<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#fecfad"/><stop offset="0.5" stop-color="#9d6752"/><stop offset="1" stop-color="#627b93"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer>{leaflet_js}<script src="/app.js?v=20261225-phase2c"></script></body></html>'''
+<main id="app" tabindex="-1">{content}</main><div id="spotlight-overlay" class="spotlight-overlay" aria-hidden="true" inert style="display:none;"><div class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Search destinations" aria-describedby="spotlight-hint-text"><div class="spotlight-input-wrap"><span class="spotlight-icon" aria-hidden="true">⌕</span><label class="visually-hidden" for="spotlight-input">Search destinations, districts, states, festivals and local food</label><input type="text" id="spotlight-input" placeholder="Type a destination, district, state, festival or dish... (Esc to close)" autocomplete="off" spellcheck="false" aria-label="Search destinations, districts, states, festivals and local food"><button type="button" id="spotlight-close" class="spotlight-close-btn" aria-label="Close search">✕</button></div><div class="spotlight-tags-strip" aria-label="Trending searches"><span id="spotlight-hint-text">Trending:</span><button type="button" class="spotlight-tag" data-q="Taj Mahal">Taj Mahal</button><button type="button" class="spotlight-tag" data-q="Chandigarh">Chandigarh</button><button type="button" class="spotlight-tag" data-q="Puri">Puri</button><button type="button" class="spotlight-tag" data-q="Goa">Goa</button><button type="button" class="spotlight-tag" data-q="Spiti">Spiti</button><button type="button" class="spotlight-tag" data-q="Sikkim">Sikkim</button></div><div id="spotlight-results" class="spotlight-results" role="region" aria-live="polite" aria-label="Search results"><div class="spotlight-hint">Instant live search across all {counts['places']} destinations, {counts['districts']} districts, {counts['states'] + counts['union_territories']} regions, foods & trails across India...</div></div></div></div><button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</button><footer><div class="footer-inner"><div><a class="brand" href="/"><svg class="brand-emblem" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.25"/><circle cx="16" cy="16" r="12" fill="currentColor" fill-opacity="0.06"/><path d="M16 3L18.2 12.8L28 15L18.2 17.2L16 27L13.8 17.2L4 15L13.8 12.8L16 3Z" fill="url(#brandGradF)"/><circle cx="16" cy="16" r="3" fill="var(--surface)"/><circle cx="16" cy="16" r="1.6" fill="var(--orange)"/><defs><linearGradient id="brandGradF" x1="4" y1="3" x2="28" y2="27" gradientUnits="userSpaceOnUse"><stop stop-color="#fecfad"/><stop offset="0.5" stop-color="#9d6752"/><stop offset="1" stop-color="#627b93"/></linearGradient></defs></svg><span class="brand-text">India<span class="brand-highlight">Explorer</span></span></a><p>Find a place to visit. Find a place to belong.</p></div><nav class="footer-links" aria-label="Footer"><a href="/explore">Explore</a><a href="/search">Search</a><a href="/area">States & UTs</a><a href="/circuits">Travel trails</a><a href="/festivals">Festivals</a><a href="/saved">Favorites</a><a href="/about">About</a></nav><small>{counts['states']} states · {counts['union_territories']} union territories · {counts['districts']} district entries · {counts['places']} detailed places<br>Editorial sample: verify schedules and practical details with official sources.</small></div></footer>{leaflet_js}<script src="/app.js?v=20261225-redesign1"></script></body></html>'''
 
     def server_place_card(item):
         image_url = item.get('image_url') or fallback_image(item.get('state_slug'))
@@ -2087,6 +2087,74 @@ def create_app(database_path=None):
         month_options = '<option value="">Any month</option>' + ''.join(f'''<option value="{n}" {'selected' if params.get('month') == str(n) else ''}>{name}</option>''' for n, name in enumerate(MONTH_NAMES, 1))
         return f'''<form method="get" action="/explore" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places or districts" value="{escape(params.get('q', ''), quote=True)}"></div><select name="state" aria-label="State">{options}</select><select name="month" aria-label="Best travel month">{month_options}</select><select name="category" aria-label="Interest">{category_options}</select><label class="check"><input type="checkbox" name="unesco" value="true" {'checked' if params.get('unesco') == 'true' else ''}> UNESCO only</label><button class="button">Find places</button></form>'''
 
+
+    REDESIGN_REGIONS = [
+        ('North', 'himachal-pradesh', 'Mountains & valleys'),
+        ('South', 'karnataka', 'Heritage & coast'),
+        ('East', 'odisha', 'Temples & coastline'),
+        ('West', 'goa', 'Beaches & culture'),
+        ('North-East', 'arunachal-pradesh', 'Himalayan frontiers'),
+    ]
+    REDESIGN_EXPERIENCES = [
+        ('heritage', 'Heritage', 'amber-fort', 'Monuments & forts'),
+        ('nature', 'Nature', 'alappuzha-backwaters', 'Valleys & water'),
+        ('beach', 'Beaches', 'palolem-beach', 'Coastlines'),
+        ('wildlife', 'Wildlife', 'khangchendzonga-national-park', 'Parks & sanctuaries'),
+        ('spiritual', 'Spiritual', 'jakhu-temple', 'Temples & traditions'),
+        ('culture', 'Culture', 'fontainhas', 'Art & local life'),
+    ]
+
+    def redesign_bg(img_path):
+        webp = img_path.rsplit('.', 1)[0] + '-960.webp'
+        return f"background-image:image-set(url('{webp}') type('image/webp'), url('{img_path}') type('image/jpeg'));"
+
+    def redesign_region_rail():
+        tiles = []
+        for label, slug, tagline in REDESIGN_REGIONS:
+            region = next((r for r in states() if r['slug'] == slug), None)
+            name = region['name'] if region else slug.replace('-', ' ').title()
+            cover = (region or {}).get('cover_image_url') or fallback_image(slug)
+            tiles.append(
+                f'<a class="region-tile" href="/state/{escape(slug)}" style="{redesign_bg(cover)}">'
+                f'<small>{escape(label)}</small><strong>{escape(name)}</strong>'
+                f'<span>{escape(tagline)}</span></a>'
+            )
+        return '<div class="region-rail">' + ''.join(tiles) + '</div>'
+
+    def redesign_experience_grid():
+        tiles = []
+        for category, label, place_slug, tagline in REDESIGN_EXPERIENCES:
+            cover = f'/assets/places/{place_slug}.jpg'
+            tiles.append(
+                f'<a class="experience-tile" href="/explore?category={category}" style="{redesign_bg(cover)}">'
+                f'<span><strong>{escape(label)}</strong><small>{escape(tagline)}</small></span></a>'
+            )
+        return '<div class="experience-grid">' + ''.join(tiles) + '</div>'
+
+    def redesign_filter_chips(query):
+        labels = [('q', 'Search'), ('state', 'State'), ('month', 'Month'), ('category', 'Interest'), ('unesco', 'UNESCO')]
+        chips = []
+        for key, label in labels:
+            value = query.get(key, '')
+            if not value:
+                continue
+            if key == 'state':
+                match = next((r['name'] for r in states() if r['slug'] == value), value)
+            elif key == 'month':
+                match = MONTH_NAMES[int(value) - 1] if value.isdigit() and 1 <= int(value) <= 12 else value
+            elif key == 'unesco':
+                match = 'World Heritage only'
+            else:
+                match = value
+            remaining = {k: v for k, v in query.items() if v and k != key}
+            qs = urllib.parse.urlencode(remaining)
+            href = '/explore' + (f'?{qs}' if qs else '')
+            chips.append(f'<a class="filter-chip" href="{escape(href, quote=True)}">{escape(label)}: {escape(match)} <span aria-hidden="true">?</span></a>')
+        if chips:
+            chips.append('<a class="filter-chip clear" href="/explore">Clear all filters</a>')
+            return '<div class="filter-chips" aria-label="Active filters">' + ''.join(chips) + '</div>'
+        return ''
+
     @app.get('/', response_class=HTMLResponse)
     def rendered_home():
         regions = states()
@@ -2095,7 +2163,36 @@ def create_app(database_path=None):
         state_cards = ''.join(server_region_link(r) for r in featured_states)
         hero_slideshow = server_hero_slideshow()
 
-        content = f'''<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore <span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p><form method="get" action="/explore" class="hero-search"><span>⌕</span><input name="q" placeholder="Search destinations, states or districts…"><button>Search</button></form><div class="hero-actions"><a class="button" href="/explore">Explore India ↗</a><a class="button secondary" href="/explore?view=map">Open interactive map</a></div><p class="hero-search-note"><a href="/search">Ask the directory →</a> Grounded answers with citations.</p></div>{hero_slideshow}</section><section class="section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips"><a class="category-chip" href="/explore?category=heritage">🏛 Heritage</a><a class="category-chip" href="/explore?category=beach">🏖 Beaches</a><a class="category-chip" href="/explore?category=nature">🌿 Nature</a><a class="category-chip" href="/explore?category=spiritual">🙏 Spiritual</a><a class="category-chip" href="/explore?category=culture">🎨 Culture</a></div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all ↗</a></div><div class="cards editorial-grid">{server_cards(featured)}</div></section><section class="section recent-section" id="recent-places-section" hidden><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Recently viewed destinations</h2></div></div><div class="cards" id="recent-places-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all 28 States & 8 UTs ↗</a></div><div class="cards">{state_cards}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All 28 States & 8 Union Territories ↗</a></div></section>'''
+        counts = directory_counts()
+        featured_festivals = [f for f in festivals(month=None, district='') if f.get('source_url')][:4]
+        featured_circuits = api_circuits()[:3]
+        region_rail = redesign_region_rail()
+        experience_grid = redesign_experience_grid()
+        content = f'''<section class="hero hero-immersive">
+  {hero_slideshow}
+  <div class="hero-immersive-content">
+    <p class="eyebrow">Discover India, beautifully</p>
+    <h1>Discover Incredible<br><span>India.</span></h1>
+    <p class="hero-lead">Every destination has a story.</p>
+    <form method="get" action="/explore" class="hero-search" id="home-search"><span>⌕</span><input name="q" placeholder="Search places, states, districts…" aria-label="Search places, states or districts"><button type="submit">Search</button></form>
+    <p class="hero-search-note"><a href="/search">Ask the directory →</a> Grounded answers with citations.</p>
+    <a class="hero-scroll" href="#explore-regions">Explore India ↓</a>
+  </div>
+</section>
+<section class="stats-strip" aria-label="Directory coverage"><div class="stats-grid">
+  <div class="stat-item"><strong>{counts['states']}</strong><span>States</span></div>
+  <div class="stat-item"><strong>{counts['union_territories']}</strong><span>Union Territories</span></div>
+  <div class="stat-item"><strong>{counts['districts']}</strong><span>Districts</span></div>
+  <div class="stat-item"><strong>{counts['places']}</strong><span>Destinations</span></div>
+</div><p class="stats-caption">{counts['places']} detailed places, {len(featured_festivals)} featured festivals and {len(featured_circuits)} travel trails · <a href="/insights">source-backed directory insights</a></p></section>
+<section class="section" id="explore-regions"><div class="section-head"><div><p class="eyebrow">Explore India</p><h2>Find your region.</h2></div><a href="/area">All {counts['states']} states & {counts['union_territories']} UTs ↗</a></div>{region_rail}</section>
+<section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">Featured destinations</p><h2>Places worth the journey.</h2></div><a href="/explore">View all ↗</a></div><div class="cards featured-mosaic">{''.join(server_place_card(item) for item in featured)}</div></section>
+<section class="section recent-section" id="recent-places-section" hidden><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Recently viewed destinations</h2></div></div><div class="cards" id="recent-places-cards"></div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">Explore by experience</p><h2>Travel your way.</h2></div><a href="/explore">Browse all interests ↗</a></div>{experience_grid}</section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">Festivals & culture</p><h2>Celebrations across India.</h2></div><a href="/festivals">Festival calendar ↗</a></div><div class="cards two">{''.join(server_festival_card(f) for f in featured_festivals)}</div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">Travel inspiration</p><h2>Curated journeys.</h2></div><a href="/circuits">All travel trails ↗</a></div><div class="cards two">{''.join(server_circuit_card(c) for c in featured_circuits)}</div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow">The complete directory</p><h2>Explore every state & territory.</h2></div><a href="/area">View full directory ↗</a></div><div class="cards">{state_cards}</div></section>'''
         website_schema = {
             "@context": "https://schema.org",
             "@type": "WebSite",
@@ -2122,7 +2219,27 @@ def create_app(database_path=None):
         if remaining > 0:
             qs = urllib.parse.urlencode({k: v for k, v in query.items() if v})
             load_more = f'''<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">{len(initial)}</span> of {len(result)} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="{len(initial)}" data-total="{len(result)}" data-query="{escape(qs, quote=True)}">Show more places</button></div>'''
-        content = f'''{breadcrumb_html('Destinations')}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p>{server_filters(query)}<div class="explore-toolbar"><p role="status" aria-live="polite"><strong>{len(result)}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle {'active' if not map_first else ''}" id="view-grid-btn" aria-pressed="{'false' if map_first else 'true'}">Grid view</button><button type="button" class="view-toggle {'active' if map_first else ''}" id="view-map-btn" aria-pressed="{'true' if map_first else 'false'}">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:{'block' if map_first else 'none'};" data-map-first="{'true' if map_first else 'false'}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="{escape(places_json, quote=True)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container" style="display:{'none' if map_first else 'block'};">{server_cards(initial)}</div>{load_more}'''
+        chips = redesign_filter_chips(query)
+        content = f'''<section class="explore-header">
+  <p class="eyebrow">Explore India</p>
+  <h1>Find your next destination.</h1>
+  <div class="explore-tabs" aria-label="Browse by record type">
+    <a class="explore-tab {"active" if not q else ""}" href="/explore">All places</a>
+    <a class="explore-tab" href="/search?kind=state">States & UTs</a>
+    <a class="explore-tab" href="/search?kind=district">Districts</a>
+    <a class="explore-tab" href="/explore">Places</a>
+  </div>
+</section>
+<div class="explore-layout">
+  <aside class="filters-sidebar" aria-label="Destination filters"><h2>Refine your search</h2>{server_filters(query)}</aside>
+  <div class="explore-results">
+    {chips}
+    <div class="explore-toolbar"><p role="status" aria-live="polite"><strong>{len(result)}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="explore-controls"><label class="visually-hidden" for="explore-sort">Sort results</label><select id="explore-sort" class="sort-select"><option value="default">Sort: Directory order</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle {"active" if not map_first else ""}" id="view-grid-btn" aria-pressed="{"false" if map_first else "true"}">Grid view</button><button type="button" class="view-toggle" id="view-list-btn" aria-pressed="false">List view</button><button type="button" class="view-toggle {"active" if map_first else ""}" id="view-map-btn" aria-pressed="{"true" if map_first else "false"}">Map view</button></div></div></div>
+    <div id="explore-map-container" class="explore-map-wrap" style="display:{"block" if map_first else "none"};" data-map-first="{"true" if map_first else "false"}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="{escape(places_json, quote=True)}"></div></div>
+    <h2 class="visually-hidden">Matching destinations</h2>
+    <div id="explore-grid-container" class="cards" style="display:{"none" if map_first else "block"};">{''.join(server_place_card(item) for item in initial)}</div>{load_more}
+  </div>
+</div>'''
         return page_document('Explore destinations', content, 'Search Indian destinations by state, season, category and UNESCO designation.', canonical_path='/explore', needs_map=True)
 
     def breadcrumb_html(label, parent_label=None, parent_url=None):

@@ -792,7 +792,7 @@ def test_website_and_health(client):
     assert 'Featured destinations' in homepage
     assert 'href="/explore"' in homepage
     assert 'href="/state/' in homepage
-    assert 'Featured States' in homepage
+    assert 'Find your region.' in homepage
     assert client.get('/app.js').status_code == 200
     assert client.get('/style.css').status_code == 200
     assert client.get('/assets/state-cover.svg').status_code == 200
@@ -805,7 +805,7 @@ def test_website_and_health(client):
 
 def test_server_rendered_routes_are_crawlable(client):
     explore = client.get('/explore').text
-    assert 'Find your kind of place' in explore
+    assert 'Find your next destination.' in explore
     assert 'class="art"' in explore
     assert 'explore-load-more' in explore
     assert 'Alappuzha Backwaters' in client.get('/explore?q=Alappuzha').text

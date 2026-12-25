@@ -583,13 +583,35 @@ function initPictureSlideshows(scope = document) {
   });
 }
 
+const REDESIGN_REGIONS = [("North", "himachal-pradesh", "Mountains & valleys"), ("South", "karnataka", "Heritage & coast"), ("East", "odisha", "Temples & coastline"), ("West", "goa", "Beaches & culture"), ("North-East", "arunachal-pradesh", "Himalayan frontiers")];
+const REDESIGN_EXPERIENCES = [("heritage", "Heritage", "amber-fort", "Monuments & forts"), ("nature", "Nature", "alappuzha-backwaters", "Valleys & water"), ("beach", "Beaches", "palolem-beach", "Coastlines"), ("wildlife", "Wildlife", "khangchendzonga-national-park", "Parks & sanctuaries"), ("spiritual", "Spiritual", "jakhu-temple", "Temples & traditions"), ("culture", "Culture", "fontainhas", "Art & local life")];
+function redesignBg(imgPath) {
+  const webp = imgPath.replace(/\.[^.]+$/, '-960.webp');
+  return `background-image:image-set(url('${webp}') type('image/webp'), url('${imgPath}') type('image/jpeg'));`;
+}
+
 async function home() {
-  const [states, territories, places] = await Promise.all([api('states'), api('union-territories'), loadPlaces()]);
+  const [states, territories, places, festivalList, circuitList] = await Promise.all([
+    api('states'), api('union-territories'), loadPlaces(), api('festivals'), api('circuits')
+  ]);
   const trending = places.slice(0, 6);
   const recentPlaces = recent.length ? recent.map(slug => places.find(place => place.slug === slug)).filter(Boolean) : [];
-  const featuredStates = states.filter(s => ['odisha', 'goa', 'himachal-pradesh', 'arunachal-pradesh', 'karnataka', 'rajasthan'].includes(s.slug)).slice(0, 6);
-  return `<section class="hero hero-search-first"><div class="hero-copy"><p class="eyebrow">Your next Indian story starts here</p><h1>Explore<br><span>India.</span></h1><p class="hero-lead">Discover states, cities, monuments and culture—one curious search at a time.</p>${homeSearch()}<div class="hero-actions"><a class="button" href="/explore">Explore India ↗</a><a class="button secondary" href="/explore?view=map">Open interactive map</a></div><p class="search-hint">Try “Odisha”, “Kerala”, “heritage”, or “beaches”</p></div>${heroSlidesHtml()}</section><section class="popular-section"><div class="section-head"><div><p class="eyebrow">Start with a feeling</p><h2>What are you looking for?</h2></div></div><div class="category-chips">${categoryChips()}</div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">A curated starting point</p><h2>Featured destinations</h2></div><a href="/explore">View all <span class="arrow">↗</span></a></div><div class="cards editorial-grid">${cards(trending)}</div></section>${recentPlaces.length ? `<section class="section recent-section"><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Continue exploring</h2></div></div>${cards(recentPlaces)}</section>` : ''}<section class="section"><div class="section-head"><div><p class="eyebrow">Explore by region</p><h2>Featured States</h2><p>A glimpse into India’s diverse states. Explore them district by district.</p></div><a class="button secondary" href="/area">View all ${states.length} states & ${territories.length} UTs ↗</a></div><div class="cards">${featuredStates.map(s => regionCard(s, 'State')).join('')}</div><div style="margin-top:28px;text-align:center;"><a class="button" href="/area">Explore All ${states.length} States & ${territories.length} Union Territories ↗</a></div></section>`;
+  const featuredFestivals = (festivalList || []).filter(f => f.source_url).slice(0, 4);
+  const featuredCircuits = (circuitList || []).slice(0, 3);
+  const regionTiles = REDESIGN_REGIONS.map(([label, slug, tagline]) => {
+    const st = states.find(s => s.slug === slug);
+    const name = st ? st.name : slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    const cover = (st && st.cover_image_url) || fallbackImage(slug);
+    return `<a class="region-tile" href="/state/${esc(slug)}" style="${redesignBg(cover)}"><small>${esc(label)}</small><strong>${esc(name)}</strong><span>${esc(tagline)}</span></a>`;
+  }).join('');
+  const experienceTiles = REDESIGN_EXPERIENCES.map(([category, label, slug, tagline]) =>
+    `<a class="experience-tile" href="/explore?category=${category}" style="${redesignBg('/assets/places/' + slug + '.jpg')}"><span><strong>${esc(label)}</strong><small>${esc(tagline)}</small></span></a>`
+  ).join('');
+  const festivalCards = featuredFestivals.map(f => `<article class="card festival-card"><a class="art" href="/festivals">${imgTag(f.image_url || fallbackImage(f.state_slug), f.name, 'loading="lazy" decoding="async"')}<span class="badge">Festival</span></a><div class="card-body"><h3><a href="/festivals">${esc(f.name)}</a></h3><p>${esc(f.description || '')}</p><div class="card-bottom"><span>${esc(f.source_label || 'See official source')}</span><a href="${esc(f.source_url)}" target="_blank" rel="noopener noreferrer">Official info ↗</a></div></div></article>`).join('');
+  const circuitCards = featuredCircuits.map(c => `<article class="card circuit-card"><div class="art">${circuitSlideshowHtml(c, 'art circuit-art')}</div><div class="card-body"><div class="meta">Trail · ${c.stops.length} curated stops</div><h3><a href="/circuit/${esc(c.slug)}">${esc(c.name)} ↗</a></h3><p>${esc(c.description)}</p><div class="card-bottom"><span>Confirm route details locally</span><a class="button secondary compact" href="/circuit/${esc(c.slug)}">Explore trail ↗</a></div></div></article>`).join('');
+  return `<section class="hero hero-immersive">${heroSlidesHtml()}<div class="hero-immersive-content"><p class="eyebrow">Discover India, beautifully</p><h1>Discover Incredible<br><span>India.</span></h1><p class="hero-lead">Every destination has a story.</p>${homeSearch()}<p class="hero-search-note"><a href="/search">Ask the directory →</a> Grounded answers with citations.</p><a class="hero-scroll" href="#explore-regions">Explore India ↓</a></div></section><section class="stats-strip" aria-label="Directory coverage"><div class="stats-grid"><div class="stat-item"><strong>${states.length}</strong><span>States</span></div><div class="stat-item"><strong>${territories.length}</strong><span>Union Territories</span></div><div class="stat-item"><strong>792</strong><span>Districts</span></div><div class="stat-item"><strong>${places.length}</strong><span>Destinations</span></div></div><p class="stats-caption">${places.length} detailed places, ${featuredFestivals.length} featured festivals and ${featuredCircuits.length} travel trails · <a href="/insights">source-backed directory insights</a></p></section><section class="section" id="explore-regions"><div class="section-head"><div><p class="eyebrow">Explore India</p><h2>Find your region.</h2></div><a href="/area">All ${states.length} states & ${territories.length} UTs ↗</a></div><div class="region-rail">${regionTiles}</div></section><section class="section personalised-section" id="personalised-section" hidden><div class="section-head"><div><p class="eyebrow">Based on your traveler profile</p><h2 id="personalised-heading">Picked for your interests</h2></div><a href="/explore">View all ↗</a></div><div class="cards" id="personalised-cards"></div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Featured destinations</p><h2>Places worth the journey.</h2></div><a href="/explore">View all ↗</a></div><div class="cards featured-mosaic">${trending.map(placeCard).join('')}</div></section>${recentPlaces.length ? `<section class="section recent-section"><div class="section-head"><div><p class="eyebrow">Pick up where you left off</p><h2>Recently viewed destinations</h2></div></div>${cards(recentPlaces)}</section>` : ''}<section class="section"><div class="section-head"><div><p class="eyebrow">Explore by experience</p><h2>Travel your way.</h2></div><a href="/explore">Browse all interests ↗</a></div><div class="experience-grid">${experienceTiles}</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Festivals & culture</p><h2>Celebrations across India.</h2></div><a href="/festivals">Festival calendar ↗</a></div><div class="cards two">${festivalCards}</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">Travel inspiration</p><h2>Curated journeys.</h2></div><a href="/circuits">All travel trails ↗</a></div><div class="cards two">${circuitCards}</div></section><section class="section"><div class="section-head"><div><p class="eyebrow">The complete directory</p><h2>Explore every state & territory.</h2></div><a href="/area">View full directory ↗</a></div><div class="cards">${states.filter(s => ['odisha', 'goa', 'himachal-pradesh', 'arunachal-pradesh', 'karnataka', 'rajasthan'].includes(s.slug)).map(s => regionCard(s, 'State')).join('')}</div></section>`;
 }
+
 function categoryFilterHtml(placesList) {
   if (placesList.length < 4) return '';
   const cats = [...new Set(placesList.map(p => p.category).filter(Boolean))].sort();
@@ -773,7 +795,7 @@ function initExploreLoadMore() {
       btn.textContent = 'Loading…';
       try {
         const batch = await api(`places${qs}`);
-        grid.insertAdjacentHTML('beforeend', cards(batch));
+        grid.insertAdjacentHTML('beforeend', batch.map(placeCard).join(''));
         offset += batch.length;
         if (batch.length < EXPLORE_BATCH) { btn.closest('.explore-load-more')?.remove(); return; }
       } catch {
@@ -808,8 +830,20 @@ async function explorePage(query) {
   })));
   const initial = places.slice(0, EXPLORE_BATCH);
   const remaining = places.length - initial.length;
+  const mapFirst = params.get('view') === 'map';
   const loadMore = remaining > 0 ? `<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">${initial.length}</span> of ${places.length} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="${initial.length}" data-total="${places.length}">Show more places</button></div>` : '';
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p role="status" aria-live="polite"><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn" aria-pressed="true">Grid view</button><button type="button" class="view-toggle" id="view-map-btn" aria-pressed="false">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;" data-map-first="${params.get('view') === 'map'}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
+  const chipDefs = [['q', 'Search'], ['state', 'State'], ['month', 'Month'], ['category', 'Interest'], ['unesco', 'UNESCO'], ['accessibility', 'Accessibility']];
+  const chips = chipDefs.filter(([key]) => params.get(key)).map(([key, label]) => {
+    const next = new URLSearchParams(params);
+    next.delete('view');
+    next.delete(key);
+    const qs = next.toString();
+    const value = key === 'unesco' ? 'World Heritage only' : params.get(key);
+    return `<a class="filter-chip" href="/explore${qs ? '?' + esc(qs) : ''}">${label}: ${esc(value)} <span aria-hidden="true">×</span></a>`;
+  });
+  const chipsHtml = chips.length ? `<div class="filter-chips" aria-label="Active filters">${chips.join('')}<a class="filter-chip clear" href="/explore">Clear all filters</a></div>` : '';
+  const filtersHtml = `<form method="get" action="/explore" class="filters"><div class="filter-search"><span>⌕</span><input name="q" placeholder="Search places or districts" aria-label="Search places or districts" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${esc(label)}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form>`;
+  return `<section class="explore-header"><p class="eyebrow">Explore India</p><h1>Find your next destination.</h1><div class="explore-tabs" aria-label="Browse by record type"><a class="explore-tab ${params.get('q') ? '' : 'active'}" href="/explore">All places</a><a class="explore-tab" href="/search?kind=state">States & UTs</a><a class="explore-tab" href="/search?kind=district">Districts</a><a class="explore-tab" href="/explore">Places</a></div></section><div class="explore-layout"><aside class="filters-sidebar" aria-label="Destination filters"><h2>Refine your search</h2>${filtersHtml}</aside><div class="explore-results">${chipsHtml}<div class="explore-toolbar"><p role="status" aria-live="polite"><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="explore-controls"><label class="visually-hidden" for="explore-sort">Sort results</label><select id="explore-sort" class="sort-select"><option value="default">Sort: Directory order</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle ${mapFirst ? '' : 'active'}" id="view-grid-btn" aria-pressed="${mapFirst ? 'false' : 'true'}">Grid view</button><button type="button" class="view-toggle" id="view-list-btn" aria-pressed="false">List view</button><button type="button" class="view-toggle ${mapFirst ? 'active' : ''}" id="view-map-btn" aria-pressed="${mapFirst ? 'true' : 'false'}">Map view</button></div></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:${mapFirst ? 'block' : 'none'};" data-map-first="${mapFirst}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container" class="cards" style="display:${mapFirst ? 'none' : 'block'};">${initial.map(placeCard).join('')}</div>${loadMore}</div></div>`;
 }
 
 function circuitSlides(c) {
@@ -1178,6 +1212,59 @@ async function areaPage() {
 }
 function aboutPage() { return `${breadcrumb([['About']])}<p class="eyebrow">Built for curious travellers</p><h1>Travel deeper,<br>one district at a time.</h1><p class="lead">India Explorer helps you move beyond a checklist of famous landmarks. Find the local context, heritage, celebrations and practical starting points that make a destination memorable.</p><div class="about-grid"><div><h3>Explore with context</h3><p>Browse India’s states and union territories, then follow the directory into districts and detailed places.</p></div><div><h3>Save your ideas</h3><p>Favorites and recently viewed places stay on this device, so planning feels personal without an account.</p></div><div><h3>Travel responsibly</h3><p>Tourism details and festival dates can change. Use the linked official sources to confirm plans before you go.</p></div></div>`; }
 
+function initExploreControls() {
+  const grid = document.getElementById('explore-grid-container');
+  const gridBtn = document.getElementById('view-grid-btn');
+  const listBtn = document.getElementById('view-list-btn');
+  const mapBtn = document.getElementById('view-map-btn');
+  const mapWrap = document.getElementById('explore-map-container');
+  const sort = document.getElementById('explore-sort');
+  if (!grid) return;
+
+  function setMode(mode) {
+    if (listBtn) {
+      listBtn.classList.toggle('active', mode === 'list');
+      listBtn.setAttribute('aria-pressed', String(mode === 'list'));
+    }
+    if (gridBtn) {
+      gridBtn.classList.toggle('active', mode === 'grid');
+      gridBtn.setAttribute('aria-pressed', String(mode === 'grid'));
+    }
+    if (mapBtn) {
+      mapBtn.classList.toggle('active', mode === 'map');
+      mapBtn.setAttribute('aria-pressed', String(mode === 'map'));
+    }
+    if (mode === 'map') {
+      grid.style.display = 'none';
+      if (mapWrap) mapWrap.style.display = 'block';
+      if (window.initExploreMapView) window.initExploreMapView();
+    } else {
+      grid.classList.toggle('list-view', mode === 'list');
+      grid.style.display = 'block';
+      if (mapWrap) mapWrap.style.display = 'none';
+    }
+  }
+
+  if (gridBtn) gridBtn.onclick = () => setMode('grid');
+  if (listBtn) listBtn.onclick = () => setMode('list');
+  if (mapBtn) mapBtn.onclick = () => setMode('map');
+  if (sort) {
+    sort.onchange = () => {
+      const cards = Array.from(grid.children).filter(el => el.classList.contains('place-card'));
+      if (!cards.length) return;
+      const mode = sort.value;
+      if (mode === 'default') return;
+      cards.sort((a, b) => {
+        const an = (a.querySelector('h3')?.textContent || '').trim().toLowerCase();
+        const bn = (b.querySelector('h3')?.textContent || '').trim().toLowerCase();
+        return mode === 'name-desc' ? bn.localeCompare(an) : an.localeCompare(bn);
+      });
+      cards.forEach(card => grid.appendChild(card));
+    };
+  }
+  window.__exploreSetMode = setMode;
+}
+
 let exploreMapInstance = null;
 
 function initExploreMap() {
@@ -1225,8 +1312,8 @@ function initExploreMap() {
         bounds.push([p.lat, p.lon]);
         const marker = L.circleMarker([p.lat, p.lon], {
           radius: 8,
-          fillColor: '#9d6752',
-          color: '#fbf9f8',
+          fillColor: '#b66b49',
+          color: '#f6f3ec',
           weight: 2,
           opacity: 1,
           fillOpacity: 0.95
@@ -1259,7 +1346,7 @@ function initExploreMap() {
     if (noteEl && userLocation) noteEl.textContent = 'Nearest places are based on your device location and stored place coordinates (straight-line distance). Distances are not travel times.';
 
     if (userLocation) {
-      const you = L.circleMarker([userLocation.lat, userLocation.lon], { radius: 7, fillColor: '#627b93', color: '#fbf9f8', weight: 2, fillOpacity: 1 }).addTo(exploreMapInstance);
+      const you = L.circleMarker([userLocation.lat, userLocation.lon], { radius: 7, fillColor: '#244b3c', color: '#f6f3ec', weight: 2, fillOpacity: 1 }).addTo(exploreMapInstance);
       you.bindPopup('<strong>Your location</strong><p class="muted" style="margin:.25rem 0 0;">Used only to find nearby stored destinations on this map.</p>');
       bounds.push([userLocation.lat, userLocation.lon]);
     }
@@ -1269,28 +1356,40 @@ function initExploreMap() {
     }
   }
 
-    if (gridBtn && mapBtn) {
-      gridBtn.onclick = () => {
-        gridBtn.classList.add('active');
-        gridBtn.setAttribute('aria-pressed', 'true');
-        mapBtn.classList.remove('active');
-        mapBtn.setAttribute('aria-pressed', 'false');
-        if (gridWrap) gridWrap.style.display = 'block';
-        if (mapWrap) mapWrap.style.display = 'none';
-      };
+    window.initExploreMapView = () => {
+      setupMap();
+      setTimeout(() => {
+        if (exploreMapInstance) exploreMapInstance.invalidateSize();
+      }, 150);
+    };
 
-      mapBtn.onclick = () => {
-        mapBtn.classList.add('active');
-        mapBtn.setAttribute('aria-pressed', 'true');
-        gridBtn.classList.remove('active');
-        gridBtn.setAttribute('aria-pressed', 'false');
-        if (gridWrap) gridWrap.style.display = 'none';
-        if (mapWrap) mapWrap.style.display = 'block';
-        setupMap();
-        setTimeout(() => {
-          if (exploreMapInstance) exploreMapInstance.invalidateSize();
-        }, 150);
-      };
+    if (gridBtn && mapBtn) {
+      if (window.__exploreSetMode) {
+        gridBtn.onclick = () => window.__exploreSetMode('grid');
+        mapBtn.onclick = () => window.__exploreSetMode('map');
+      } else {
+        gridBtn.onclick = () => {
+          gridBtn.classList.add('active');
+          gridBtn.setAttribute('aria-pressed', 'true');
+          mapBtn.classList.remove('active');
+          mapBtn.setAttribute('aria-pressed', 'false');
+          if (gridWrap) gridWrap.style.display = 'block';
+          if (mapWrap) mapWrap.style.display = 'none';
+        };
+
+        mapBtn.onclick = () => {
+          mapBtn.classList.add('active');
+          mapBtn.setAttribute('aria-pressed', 'true');
+          gridBtn.classList.remove('active');
+          gridBtn.setAttribute('aria-pressed', 'false');
+          if (gridWrap) gridWrap.style.display = 'none';
+          if (mapWrap) mapWrap.style.display = 'block';
+          setupMap();
+          setTimeout(() => {
+            if (exploreMapInstance) exploreMapInstance.invalidateSize();
+          }, 150);
+        };
+      }
 
       if (mapWrap && mapWrap.dataset.mapFirst === 'true') mapBtn.click();
 
@@ -1307,7 +1406,7 @@ function initExploreMap() {
           nearMeBtn.textContent = 'Locating...';
           navigator.geolocation.getCurrentPosition((pos) => {
             const loc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-            mapBtn.click();
+            if (window.__exploreSetMode) window.__exploreSetMode('map'); else mapBtn.click();
             setupMap(loc);
             setTimeout(() => { if (exploreMapInstance) exploreMapInstance.invalidateSize(); }, 150);
             nearMeBtn.textContent = 'Near me';
@@ -1915,7 +2014,7 @@ async function route() {
     if (!type) renderPersonalisedRow();
     if (type === 'saved') { renderProfile(); initSavedMap(); wireSavedBackup(); initTripPlanner(); }
     if (type === 'place') initPlaceEnhancements();
-    if (type === 'explore') { initExploreMap(); initExploreLoadMore(); }
+    if (type === 'explore') { initExploreControls(); initExploreMap(); initExploreLoadMore(); }
     if (type === 'circuit') initCircuitMap();
     if (type === 'area') initAreaFilter();
     if (type === 'state' || type === 'district') initCategoryFilterStrip();
@@ -2404,6 +2503,7 @@ updateThemeButtons();
 updateCount();
 syncSavedButtons();
 initPictureSlideshows();
+initExploreControls();
 initExploreMap();
 initExploreLoadMore();
 initAreaFilter();
