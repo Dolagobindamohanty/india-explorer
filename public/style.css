@@ -4946,12 +4946,12 @@ footer a:hover { color: var(--gold); }
 /* Immersive destination hero */
 .hero-immersive {
   position: relative;
-  min-height: clamp(420px, 58vh, 620px);
+  min-height: clamp(340px, 46vh, 500px);
   display: grid;
   place-items: center;
   overflow: hidden;
   background: var(--green);
-  border-radius: 0 0 28px 28px;
+  border-radius: 0 0 24px 24px;
 }
 .hero-immersive .hero-art {
   position: absolute;
@@ -4992,61 +4992,62 @@ footer a:hover { color: var(--gold); }
 .hero-immersive-content {
   position: relative;
   z-index: 2;
-  max-width: 760px;
-  padding: 56px 24px 64px;
+  max-width: 680px;
+  padding: 40px 20px 44px;
   text-align: center;
   color: #f6f3ec;
 }
 .hero-immersive-content .eyebrow {
   color: var(--gold);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  font-size: 0.68rem;
 }
 .hero-immersive-content h1 {
   margin: 0;
   color: #f6f3ec;
-  font-size: clamp(2.2rem, 4.8vw, 4rem);
-  line-height: 1.06;
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.08;
 }
 .hero-immersive-content h1 span { color: var(--gold); font-style: italic; }
 .hero-immersive-content .hero-lead {
-  margin: 18px auto 0;
-  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  margin: 12px auto 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   color: rgba(246, 243, 236, 0.9);
 }
 .hero-immersive-content .hero-search {
-  max-width: 680px;
-  margin: 30px auto 0;
+  max-width: 580px;
+  margin: 22px auto 0;
   background: #f6f3ec;
-  border-radius: 14px;
-  padding: 8px;
-  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.5);
 }
 .hero-immersive-content .hero-search button {
   background: var(--green);
   color: var(--on-primary);
-  border-radius: 10px;
-  padding: 12px 26px;
+  border-radius: 9px;
+  padding: 10px 22px;
 }
 .hero-immersive-content .hero-search button:hover { background: #163024; color: #f6f3ec; }
 .hero-immersive-content .hero-search-note {
-  margin-top: 12px;
-  color: rgba(246, 243, 236, 0.82);
-  font-size: 0.85rem;
+  margin-top: 10px;
+  color: rgba(246, 243, 236, 0.8);
+  font-size: 0.8rem;
 }
 .hero-immersive-content .hero-search-note a { color: var(--gold); }
 .hero-immersive-content .hero-scroll {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 28px;
+  margin-top: 18px;
   color: #f6f3ec;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid var(--gold);
-  padding-bottom: 6px;
+  padding-bottom: 5px;
 }
 .hero-immersive-content .hero-scroll:hover { color: var(--gold); }
 
