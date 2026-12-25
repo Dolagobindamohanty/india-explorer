@@ -489,7 +489,7 @@ function pictureSlideshowHtml(slides, options = {}) {
   const { id = '', className = 'hero-art', label = 'Picture slideshow', badge = '' } = options;
   const safeSlides = slides.length ? slides : [{ img: '/assets/state-cover.svg', sub: 'India', title: 'India', href: '/explore', stateHref: '/area' }];
   const idAttr = id ? ` id="${esc(id)}"` : '';
-  const slidesHtml = safeSlides.map((s, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image:linear-gradient(180deg,rgba(20,38,32,0.15) 0%,rgba(20,38,32,0.85) 100%),url('${esc(s.img)}')" data-href="${esc(s.href)}" data-picture-slide="true" aria-hidden="${i === 0 ? 'false' : 'true'}"${i === 0 ? '' : ' inert'}><div class="hero-art-caption"><a class="hero-art-state-link" href="${esc(s.stateHref)}">${esc(s.sub)}</a><a class="hero-art-place-link" href="${esc(s.href)}">${esc(s.title)}</a><div class="hero-dots" aria-label="Slideshow navigation">${safeSlides.map((slide, index) => `<button type="button" class="hero-dot ${i === index ? 'active' : ''}" data-slide-index="${index}" data-picture-slide-dot="true" aria-label="Show slide ${index + 1}: ${esc(slide.title)}"></button>`).join('')}</div></div></div>`).join('');
+  const slidesHtml = safeSlides.map((s, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image:linear-gradient(180deg,rgba(13,14,13,0.14) 0%,rgba(13,14,13,0.82) 100%),url('${esc(s.img)}')" data-href="${esc(s.href)}" data-picture-slide="true" aria-hidden="${i === 0 ? 'false' : 'true'}"${i === 0 ? '' : ' inert'}><div class="hero-art-caption"><a class="hero-art-state-link" href="${esc(s.stateHref)}">${esc(s.sub)}</a><a class="hero-art-place-link" href="${esc(s.href)}">${esc(s.title)}</a><div class="hero-dots" aria-label="Slideshow navigation">${safeSlides.map((slide, index) => `<button type="button" class="hero-dot ${i === index ? 'active' : ''}" data-slide-index="${index}" data-picture-slide-dot="true" aria-label="Show slide ${index + 1}: ${esc(slide.title)}"></button>`).join('')}</div></div></div>`).join('');
   return `<div${idAttr} class="${esc(className)}" data-picture-slideshow="true" role="region" aria-label="${esc(label)}"><div class="hero-slides">${slidesHtml}</div>${badge}</div>`;
 }
 
@@ -782,6 +782,7 @@ function initExploreLoadMore() {
 async function explorePage(query) {
   const params = new URLSearchParams(query || '');
   const placeParams = new URLSearchParams(params);
+  placeParams.delete('view');
   placeParams.set('canonical_only', 'true');
   const [states, places] = await Promise.all([api('states'), api('places?' + placeParams.toString())]);
   exploreAllPlaces = places;
@@ -792,7 +793,7 @@ async function explorePage(query) {
   const initial = places.slice(0, EXPLORE_BATCH);
   const remaining = places.length - initial.length;
   const loadMore = remaining > 0 ? `<div class="explore-load-more" id="explore-load-more"><p class="muted">Showing <span id="explore-shown-count">${initial.length}</span> of ${places.length} places.</p><button type="button" class="button secondary" id="explore-load-more-btn" data-offset="${initial.length}" data-total="${places.length}">Show more places</button></div>` : '';
-  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>??</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles"><button type="button" class="view-toggle" id="explore-near-me" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn">Grid view</button><button type="button" class="view-toggle" id="view-map-btn">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
+  return `${breadcrumb([['Destinations']])}<p class="eyebrow">Follow your curiosity</p><h1>Find your kind of place.</h1><p>Browse our directory by season, state and interest.</p><form id="filters" class="filters"><div class="filter-search"><span>??</span><input name="q" placeholder="Search places or districts" aria-label="Search places" value="${esc(params.get('q') || '')}"></div><select name="state" aria-label="State"><option value="">All states and UTs</option>${states.map(s => `<option value="${esc(s.slug)}" ${params.get('state') === s.slug ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select name="month" aria-label="Best travel month"><option value="">Any month</option>${months.map((m,i) => `<option value="${i+1}" ${params.get('month') === String(i+1) ? 'selected' : ''}>${m}</option>`).join('')}</select><select name="category" aria-label="Interest"><option value="">Any interest</option>${categories.map(([value,, label]) => `<option value="${value}" ${params.get('category') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><select name="accessibility" aria-label="Accessibility"><option value="">Any accessibility</option>${[['unknown', 'Not yet documented'], ['accessible', 'Wheelchair accessible'], ['partial', 'Partial / assisted access'], ['not_accessible', 'Not wheelchair accessible']].map(([value, label]) => `<option value="${value}" ${params.get('accessibility') === value ? 'selected' : ''}>${label}</option>`).join('')}</select><label class="check"><input type="checkbox" name="unesco" value="true" ${params.get('unesco') === 'true' ? 'checked' : ''}> UNESCO only</label><button class="button">Find places</button></form><div class="explore-toolbar"><p role="status" aria-live="polite"><strong>${places.length}</strong> detailed places found <span class="muted" id="explore-map-count" style="font-weight:400;"></span></p><div class="view-toggles" role="group" aria-label="Explore view"><button type="button" class="view-toggle" id="explore-near-me" aria-pressed="false" title="Use your location to show nearby places on the map (stored coordinates only)">Near me</button><button type="button" class="view-toggle active" id="view-grid-btn" aria-pressed="true">Grid view</button><button type="button" class="view-toggle" id="view-map-btn" aria-pressed="false">Interactive map</button></div></div><div id="explore-map-container" class="explore-map-wrap" style="display:none;" data-map-first="${params.get('view') === 'map'}"><p class="muted" id="explore-map-note" style="margin:0 0 .75rem;">Map shows places matching the current filters using stored coordinates. Select a marker to open the destination.</p><div id="explore-leaflet-map" class="explore-leaflet-map" data-places="${esc(placesJson)}"></div></div><h2 class="visually-hidden">Matching destinations</h2><div id="explore-grid-container">${cards(initial)}</div>${loadMore}`;
 }
 
 function circuitSlides(c) {
@@ -1208,8 +1209,8 @@ function initExploreMap() {
         bounds.push([p.lat, p.lon]);
         const marker = L.circleMarker([p.lat, p.lon], {
           radius: 8,
-          fillColor: '#d46a3b',
-          color: '#ffffff',
+          fillColor: '#9d6752',
+          color: '#fbf9f8',
           weight: 2,
           opacity: 1,
           fillOpacity: 0.95
@@ -1242,7 +1243,7 @@ function initExploreMap() {
     if (noteEl && userLocation) noteEl.textContent = 'Nearest places are based on your device location and stored place coordinates (straight-line distance). Distances are not travel times.';
 
     if (userLocation) {
-      const you = L.circleMarker([userLocation.lat, userLocation.lon], { radius: 7, fillColor: '#1a6b8a', color: '#fff', weight: 2, fillOpacity: 1 }).addTo(exploreMapInstance);
+      const you = L.circleMarker([userLocation.lat, userLocation.lon], { radius: 7, fillColor: '#627b93', color: '#fbf9f8', weight: 2, fillOpacity: 1 }).addTo(exploreMapInstance);
       you.bindPopup('<strong>Your location</strong><p class="muted" style="margin:.25rem 0 0;">Used only to find nearby stored destinations on this map.</p>');
       bounds.push([userLocation.lat, userLocation.lon]);
     }
@@ -1255,14 +1256,18 @@ function initExploreMap() {
     if (gridBtn && mapBtn) {
       gridBtn.onclick = () => {
         gridBtn.classList.add('active');
+        gridBtn.setAttribute('aria-pressed', 'true');
         mapBtn.classList.remove('active');
+        mapBtn.setAttribute('aria-pressed', 'false');
         if (gridWrap) gridWrap.style.display = 'block';
         if (mapWrap) mapWrap.style.display = 'none';
       };
 
       mapBtn.onclick = () => {
         mapBtn.classList.add('active');
+        mapBtn.setAttribute('aria-pressed', 'true');
         gridBtn.classList.remove('active');
+        gridBtn.setAttribute('aria-pressed', 'false');
         if (gridWrap) gridWrap.style.display = 'none';
         if (mapWrap) mapWrap.style.display = 'block';
         setupMap();
@@ -1271,7 +1276,10 @@ function initExploreMap() {
         }, 150);
       };
 
+      if (mapWrap && mapWrap.dataset.mapFirst === 'true') mapBtn.click();
+
       const nearMeBtn = document.getElementById('explore-near-me');
+      if (nearMeBtn) nearMeBtn.setAttribute('aria-pressed', 'false');
       if (nearMeBtn) {
         nearMeBtn.onclick = () => {
           if (!navigator.geolocation) {
@@ -1287,6 +1295,7 @@ function initExploreMap() {
             setupMap(loc);
             setTimeout(() => { if (exploreMapInstance) exploreMapInstance.invalidateSize(); }, 150);
             nearMeBtn.textContent = 'Near me';
+            nearMeBtn.setAttribute('aria-pressed', 'true');
             nearMeBtn.disabled = false;
           }, () => {
             const note = document.getElementById('explore-map-note');
@@ -1768,7 +1777,7 @@ function initCircuitMap() {
     latlngs.push([s.lat, s.lon]);
     const stopIcon = L.divIcon({
       className: 'circuit-stop-marker',
-      html: `<div style="background:#a84524;color:#ffffff;font-weight:700;font-size:12px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);">${s.order}</div>`,
+      html: `<div style="background:#9d6752;color:#fbf9f8;font-weight:700;font-size:12px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fbf9f8;box-shadow:0 2px 8px rgba(13,14,13,0.35);">${s.order}</div>`,
       iconSize: [26, 26],
       iconAnchor: [13, 13]
     });
@@ -1790,7 +1799,7 @@ function initCircuitMap() {
 
   if (latlngs.length > 1) {
     L.polyline(latlngs, {
-      color: '#a84524',
+      color: '#627b93',
       weight: 4,
       dashArray: '8, 8',
       opacity: 0.85
