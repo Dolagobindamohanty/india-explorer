@@ -302,7 +302,8 @@ function setBackgroundInert(inert) {
   const drawer = document.querySelector('#profile-drawer');
   const scrim = document.querySelector('#profile-scrim');
   [...document.body.children].forEach(element => {
-    if (element === drawer || element === scrim || !['HEADER', 'MAIN', 'FOOTER', 'DIV', 'BUTTON'].includes(element.tagName)) return;
+    if (element === drawer || element === scrim || !['MAIN', 'FOOTER', 'DIV'].includes(element.tagName)) return;
+    // Keep the header interactive so the profile toggle (which becomes the close "X") still works.
     element.inert = inert;
   });
 }

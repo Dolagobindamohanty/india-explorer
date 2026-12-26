@@ -3229,7 +3229,7 @@ body[data-theme="dark"] .profile-toggle {
 .profile-scrim {
   position: fixed;
   inset: 0;
-  z-index: 55;
+  z-index: 45;
   background: var(--scrim-soft);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
