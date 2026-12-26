@@ -4766,7 +4766,16 @@ body[data-theme="dark"] .trip-day-head { color: var(--ink); }
 
 /* Spotlight/profile drawer polish */
 .spotlight-dialog, .spotlight-panel { background: var(--surface); border: 1px solid var(--line); }
-.profile-drawer { background: var(--paper); border-left: 1px solid var(--line); }
+/* Keep the drawer's identity/name below the sticky header (z-index 80), which
+   stays interactive so the top-left hamburger/X can also close the drawer. */
+.profile-drawer {
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  padding-top: calc(var(--nav-height, 85px) + 18px);
+}
+@media (max-width: 640px) {
+  .profile-drawer { padding-top: calc(71px + 18px); }
+}
 .profile-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
 
 @media (max-width: 900px) {
