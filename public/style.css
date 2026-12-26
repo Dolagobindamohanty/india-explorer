@@ -1007,7 +1007,7 @@ body[data-theme="dark"] .art .fee-badge {
   right: auto;
   bottom: auto;
   background: var(--scrim);
-  color: var(--slate);
+  color: var(--on-primary);
   border: 1px solid rgba(159, 182, 201, 0.45);
   font-size: 11px;
   z-index: 3;
@@ -4907,7 +4907,11 @@ h1, h2, h3, .brand-text, .serif {
   background: var(--green);
   color: var(--on-primary);
 }
-.art .badge { background: color-mix(in srgb, var(--green) 92%, transparent); }
+.art .badge {
+  background: color-mix(in srgb, var(--green) 94%, transparent);
+  color: var(--on-primary);
+  border-color: rgba(246, 243, 236, 0.28);
+}
 .fee-badge { background: var(--gold) !important; color: #244b3c !important; }
 
 .eyebrow {
