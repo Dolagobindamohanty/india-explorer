@@ -852,7 +852,7 @@ body[data-theme="dark"] .button.secondary:hover {
 }
 
 .section {
-  margin-top: clamp(42px, 6vw, 76px);
+  margin-top: clamp(28px, 4vw, 48px);
 }
 
 .section-head {
@@ -4943,15 +4943,14 @@ footer a:hover { color: var(--gold); }
    Homepage & Explore structural redesign (blueprint Phase 2)
    ========================================================================== */
 
-/* Immersive destination hero */
+/* Immersive destination hero — compact banner */
 .hero-immersive {
   position: relative;
-  min-height: clamp(340px, 46vh, 500px);
+  grid-template-columns: 1fr;
   display: grid;
   place-items: center;
   overflow: hidden;
   background: var(--green);
-  border-radius: 0 0 24px 24px;
 }
 .hero-immersive .hero-art {
   position: absolute;
@@ -4981,10 +4980,11 @@ footer a:hover { color: var(--gold); }
   position: absolute;
   z-index: 3;
   right: var(--gutter);
-  bottom: 24px;
+  bottom: 12px;
   left: auto;
   text-align: right;
-  max-width: 320px;
+  max-width: 260px;
+  font-size: 0.75rem;
 }
 .hero-immersive .hero-art-caption a { color: #f6f3ec; }
 .hero-immersive .hero-art-caption .hero-art-state-link { color: var(--gold); }
@@ -4992,71 +4992,58 @@ footer a:hover { color: var(--gold); }
 .hero-immersive-content {
   position: relative;
   z-index: 2;
-  max-width: 680px;
-  padding: 40px 20px 44px;
+  width: min(100%, 720px);
+  padding: 28px 20px 22px;
   text-align: center;
   color: #f6f3ec;
 }
 .hero-immersive-content .eyebrow {
   color: var(--gold);
-  margin-bottom: 10px;
-  font-size: 0.68rem;
+  margin-bottom: 6px;
+  font-size: 0.65rem;
 }
 .hero-immersive-content h1 {
   margin: 0;
   color: #f6f3ec;
-  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
-  line-height: 1.08;
+  font-size: clamp(1.55rem, 3.1vw, 2.35rem);
+  line-height: 1.12;
 }
 .hero-immersive-content h1 span { color: var(--gold); font-style: italic; }
 .hero-immersive-content .hero-lead {
-  margin: 12px auto 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  margin: 6px auto 0;
+  font-size: 0.9rem;
   color: rgba(246, 243, 236, 0.9);
 }
 .hero-immersive-content .hero-search {
-  max-width: 580px;
-  margin: 22px auto 0;
+  max-width: 520px;
+  margin: 14px auto 0;
   background: #f6f3ec;
-  border-radius: 12px;
-  padding: 6px;
-  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 12px 26px -20px rgba(0, 0, 0, 0.5);
 }
+.hero-immersive-content .hero-search input { font-size: 0.9rem; padding: 8px 10px; }
 .hero-immersive-content .hero-search button {
   background: var(--green);
   color: var(--on-primary);
-  border-radius: 9px;
-  padding: 10px 22px;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 0.88rem;
 }
 .hero-immersive-content .hero-search button:hover { background: #163024; color: #f6f3ec; }
 .hero-immersive-content .hero-search-note {
-  margin-top: 10px;
+  margin-top: 8px;
   color: rgba(246, 243, 236, 0.8);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 .hero-immersive-content .hero-search-note a { color: var(--gold); }
-.hero-immersive-content .hero-scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  color: #f6f3ec;
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 5px;
-}
-.hero-immersive-content .hero-scroll:hover { color: var(--gold); }
 
 /* Database-backed coverage strip */
 .stats-strip {
   background: var(--green);
   color: #f6f3ec;
-  padding: 26px var(--gutter);
-  border-radius: 0 0 24px 24px;
+  padding: 14px var(--gutter);
+  border-radius: 0 0 20px 20px;
 }
 .stats-grid {
   max-width: 1200px;
@@ -5072,23 +5059,23 @@ footer a:hover { color: var(--gold); }
 .stat-item strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   font-weight: 400;
   color: var(--gold);
   line-height: 1;
 }
 .stat-item span {
   display: block;
-  margin-top: 6px;
-  font-size: 0.78rem;
+  margin-top: 4px;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(246, 243, 236, 0.85);
 }
 .stats-caption {
   max-width: 1200px;
-  margin: 16px auto 0;
-  font-size: 0.8rem;
+  margin: 10px auto 0;
+  font-size: 0.74rem;
   color: rgba(246, 243, 236, 0.66);
 }
 .stats-caption a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
@@ -5187,7 +5174,8 @@ footer a:hover { color: var(--gold); }
   .experience-grid, .region-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .stat-item { border-left: none; border-top: 1px solid rgba(201, 166, 107, 0.45); padding: 12px 0 0; }
-  .hero-immersive-content { padding: 56px 18px 72px; }
+  .hero-immersive-content { padding: 24px 16px 20px; }
+  .hero-immersive .hero-art-caption { display: none; }
 }
 
 /* Explore two-column discovery layout */
