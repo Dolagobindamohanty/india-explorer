@@ -33,6 +33,17 @@ ANNOUNCEMENT_TOKENS = ('press-release', '/post/', 'news.', 'rajbhavan')
 TOURISM_INDEX_PATHS = {
     '', '/en', '/en/home', '/festivals', '/festival', '/en/festivals', '/en/festival',
 }
+# State-portal event calendars, festival round-ups and promotional indexes that
+# bundle many unrelated festivals. They belong to the state tourism site, not
+# to a specific festival, even when the path contains a festival token.
+GENERIC_TOURISM_LISTING_PATHS = TOURISM_INDEX_PATHS | {
+    '/en/events', '/events', '/up-coming-events', '/en/up-coming-events',
+    '/festivals-in-manipur', '/theyyamcalendar', '/bihu-festival.php',
+    '/jyotisarevents', '/home/aboutfestivals',
+    '/jharkhand-tourism/jharkhand-overview/jharkhand-festivals.html',
+    '/page/festivals-and-fairs', '/promotionalevents.html',
+    '/monsoon-event-index-2025',
+}
 
 
 def festival_source_kind(source_url):
@@ -41,10 +52,13 @@ def festival_source_kind(source_url):
         return 'state_tourism'
     parts = urlsplit(source_url)
     lowered = source_url.lower()
+    host = parts.netloc.lower().removeprefix('www.')
+    if 'festival' in host:
+        return 'official_festival'
     if any(token in lowered for token in ANNOUNCEMENT_TOKENS):
         return 'official_announcement'
     path = parts.path.rstrip('/').lower()
-    if path in TOURISM_INDEX_PATHS:
+    if path in GENERIC_TOURISM_LISTING_PATHS:
         return 'state_tourism'
     target = f'{path}?{parts.query.lower()}'
     if any(token in target for token in FESTIVAL_PAGE_TOKENS):
@@ -1442,6 +1456,12 @@ def seed(db):
                        (source_url, source_kind, festival_id))
         else:
             db.execute('UPDATE festivals SET source_kind=? WHERE id=?', (source_kind, festival_id))
+    # Curated overrides can still point at a generic state-portal events index
+    # or festival round-up; never label those as festival-specific pages.
+    for festival_id, source_url in db.execute(
+            "SELECT id, source_url FROM festivals WHERE source_kind='official_festival'").fetchall():
+        if festival_source_kind(source_url) == 'state_tourism':
+            db.execute("UPDATE festivals SET source_kind='state_tourism' WHERE id=?", (festival_id,))
     # Festivals imported with newer state datasets carry no explicit override.
     # Label what their existing URL actually points at instead of leaving the
     # generic "Source" fallback.

@@ -489,8 +489,9 @@ def test_festival_source_links_are_labelled_by_kind(client):
     retained = [f for f in festivals if f['source_kind'] == 'state_tourism']
     assert retained
     assert all(f['source_label'] == 'State tourism site ↗' for f in retained)
+    from seed import GENERIC_TOURISM_LISTING_PATHS
     assert all(
-        urllib.parse.urlparse(f['source_url']).path.rstrip('/') in ('', '/en', '/festivals', '/festival')
+        urllib.parse.urlparse(f['source_url']).path.rstrip('/').lower() in GENERIC_TOURISM_LISTING_PATHS
         for f in retained
     )
     references = [f for f in festivals if f['source_kind'] == 'reference']
@@ -500,6 +501,10 @@ def test_festival_source_links_are_labelled_by_kind(client):
     # destination pages so no link is overstated.
     from seed import festival_source_kind
     assert festival_source_kind('https://www.uttarakhandtourism.gov.in/festivals') == 'state_tourism'
+    assert festival_source_kind('https://odishatourism.gov.in/en/events') == 'state_tourism'
+    assert festival_source_kind('https://manipurtourism.gov.in/festivals-in-manipur') == 'state_tourism'
+    assert festival_source_kind('https://www.keralatourism.org/theyyamcalendar/') == 'state_tourism'
+    assert festival_source_kind('https://jaisalmerdesertfestival.rajasthan.gov.in/') == 'official_festival'
     assert festival_source_kind('https://tripuratourism.gov.in/tour/27?type=festivals') == 'official_festival'
     assert festival_source_kind('https://himachaltourism.gov.in/destination/shimla/') == 'reference'
     assert festival_source_kind('https://rajbhavansikkim.gov.in/press-release/x') == 'official_announcement'
