@@ -14,7 +14,7 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 | Browser-local profile | interests, saved places, recently viewed, collections, theme |
 | Browser-local planner | saved-place order, days, start times, notes |
 
-## Phase 1 — Directory insights dashboard (started)
+## Phase 1 — Directory insights dashboard (implemented)
 
 **Outcome:** a live `/insights` page and `/api/insights` endpoint.
 
@@ -52,7 +52,7 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 
 **Skills demonstrated:** text retrieval, TF-IDF/cosine ranking, retrieval-augmented answer grounding, citation design, guardrails, evaluation.
 
-## Phase 4 — Itinerary optimizer
+## Phase 4 — Itinerary optimizer (implemented)
 
 **Outcome:** draft day-wise plans from saved places.
 
@@ -65,7 +65,7 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 
 **Skills demonstrated:** geospatial analysis, clustering, optimization heuristics, product-focused ML.
 
-## Phase 5 — Data-quality pipeline
+## Phase 5 — Data-quality pipeline (implemented)
 
 **Outcome:** repeatable report for editorial review.
 
@@ -77,6 +77,40 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 **Evaluation:** duplicate recall, false-positive rate, number of records improved, review time saved.
 
 **Skills demonstrated:** data cleaning, anomaly detection, NLP-assisted labelling, human-in-the-loop workflow.
+
+## Evaluation results (2026-12-30)
+
+Reproduce with `python scripts/evaluate_models.py`, which writes
+`reports/model-evaluation.json` and `reports/model-evaluation.md`. All labels
+come from stored directory fields or documented reviewed coordinate groups; no
+user-edit telemetry or synthetic popularity is invented. Full protocol,
+definitions and limitations are recorded in the report.
+
+| Phase | Metric | Result |
+|---|---|---|
+| 2 — Recommendations | Interest precision@3 / @6 / @12 | 0.9583 / 0.9167 / 0.8333 |
+| 2 | Held-out saved-seed precision@3 / @6 / @12 | 0.5093 / 0.3241 / 0.1667 |
+| 2 | Held-out seed recovery rate (top-18) | 0.3333 |
+| 2 | Catalog coverage (18 evaluation requests) | 0.0227 |
+| 2 | Mean category diversity@6 / diversity-cap compliance | 3.75 / 1.0 |
+| 2 | Grounded reason rate / cold-start source+image rate | 1.0 / 1.0 |
+| 3 — Search | Name-query recall@1 / @3 / @10 (51 queries) | 0.9804 / 1.0 / 1.0 |
+| 3 | Citation correctness / citation route 200 rate | 1.0 / 1.0 |
+| 3 | Name-substring false-positive rate / `Onam`↛`Poonam` | 0.0909 / pass |
+| 3 | Unsupported-query refusal rate | 1.0 |
+| 3 | Latency p50 / p95 / max (warm in-process) | ~53 ms / ~74 ms / ~95 ms |
+| 4 — Itinerary | Mean straight-line distance reduction vs input order | 0.5166 |
+| 4 | Plans improved / invalid plans / caveat rate | 1.0 / 0.0 / 1.0 |
+| 4 | Mean day-stop imbalance / day-distance CV | 0.5 / 0.3234 |
+| 5 — Data quality | Reviewed coordinate-duplicate recall / FP rate | 1.0 / 0.0 |
+| 5 | Near-duplicate name candidate recall (>=0.80) / FP rate | 0.1429 / 0.0 |
+| 5 | Unreviewed duplicate coordinate groups | 0 |
+
+**Not measurable offline:** user edits before/after itinerary optimization,
+editorial records improved, and review time saved — the browser-local planner
+and editorial workflow collect no such telemetry. Search latency excludes
+network and cold starts; interest and saved-seed relevance are offline proxies
+derived from stored tags, category and district rather than observed user saves.
 
 ## Delivery order
 
@@ -91,4 +125,4 @@ Goal: add intermediate-level, source-grounded data science and AI features witho
 - Never invent dates, fees, seasons, accessibility, routes or travel times.
 - Keep `unknown` as `unknown` in model features and UI copy.
 - Every recommendation or answer links back to a stored record and its source.
-- Run `pytest`, `validate_data.py`, `scripts/verify_data.py` and production read-only QA after each phase.
+- Run `pytest`, `validate_data.py`, `scripts/verify_data.py`, `scripts/evaluate_models.py` and production read-only QA after each phase.

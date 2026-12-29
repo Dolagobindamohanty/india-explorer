@@ -730,6 +730,44 @@ def test_data_quality_report_builds_review_report():
     assert isinstance(report['category_inconsistencies'], list)
 
 
+def test_model_evaluation_report_covers_all_phases(client):
+    import importlib.util
+    script = Path(__file__).resolve().parents[1] / 'scripts' / 'evaluate_models.py'
+    spec = importlib.util.spec_from_file_location('evaluate_models', script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    report = module.build_evaluation(client)
+    assert report['catalog_places'] == 3562
+    assert set(report['phases']) == {'phase_2', 'phase_3', 'phase_4', 'phase_5'}
+
+    rec = report['phases']['phase_2']['metrics']
+    assert 0 < rec['interest_precision_at_3'] <= 1
+    assert 0 <= rec['held_out_saved_precision_at_6'] <= 1
+    assert rec['diversity_cap_compliance'] == 1.0
+    assert rec['grounded_reason_rate'] == 1.0
+    assert rec['cold_start_source_and_image_rate'] == 1.0
+
+    search = report['phases']['phase_3']['metrics']
+    assert search['name_query_recall_at_3'] == 1.0
+    assert search['citation_correctness'] == 1.0
+    assert search['unsupported_query_refusal_rate'] == 1.0
+    assert search['explicit_onam_poonam_guardrail'] is True
+    assert search['latency_p95_ms'] > 0
+
+    itinerary = report['phases']['phase_4']['metrics']
+    assert itinerary['mean_straight_line_distance_reduction'] > 0
+    assert itinerary['invalid_plan_rate'] == 0.0
+    assert itinerary['straight_line_caveat_rate'] == 1.0
+    assert itinerary['user_edits_before_after'] == 'not_measurable'
+
+    quality = report['phases']['phase_5']['metrics']
+    assert quality['reviewed_coordinate_duplicate_recall'] == 1.0
+    assert quality['coordinate_duplicate_false_positive_rate'] == 0.0
+    assert quality['unreviewed_duplicate_coordinate_groups'] == 0
+    assert quality['records_improved'] == 'not_measurable'
+
+
 def test_itinerary_optimizer_api_builds_grounded_day_plan(client):
     response = client.get('/api/itinerary/optimize?slugs=amber-fort,jantar-mantar,taj-mahal,hawa-mahal&days=2')
     assert response.status_code == 200
